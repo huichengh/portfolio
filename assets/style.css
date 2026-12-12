@@ -240,6 +240,24 @@ p {
   line-height: 1.55;
 }
 
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px !important;
+}
+.cert img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: block;
+}
+.cert span {
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 20ch;
+}
+
 /* ---------- section head ---------- */
 
 .section {

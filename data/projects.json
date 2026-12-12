@@ -10,5 +10,36 @@
     "now": "河海大学 · 工商管理（项目管理方向）"
   },
   "categories": ["全部", "AI 应用", "学习工具", "实验作品"],
-  "projects": []
+  "projects": [
+    {
+      "slug": "smartpark-ai-prototype",
+      "num": "01",
+      "title": "园智汇",
+      "kicker": "研究原型 / AI Agent",
+      "category": "AI 应用",
+      "year": "2026",
+      "summary": "把产业园区供电迁改的全流程拆成一个能跑的多角色原型：立项、进度、风险、材料到场、结算闭环，每一步都有对应的角色和单据。",
+      "stack": ["Python", "FastAPI", "React", "SQLite", "RBAC"],
+      "links": [
+        { "label": "在线体验", "url": "https://smartpark-prototype.app.workbuddy.host/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/smartpark-ai-prototype" }
+      ]
+    },
+    {
+      "slug": "suguo-ai",
+      "num": "02",
+      "title": "苏果智选",
+      "kicker": "AI 应用 / 零售",
+      "category": "AI 应用",
+      "year": "2026",
+      "award": "江苏省研究生 AI 赋能企业管理大赛 · 二等奖",
+      "summary": "以华润苏果江宁黄金海岸广场店为样本，做社区商超的智能选品与品类优化：品类—小类—SKU 三级对比、Apriori 关联陈列、ABC 分类与货架优化。",
+      "stack": ["Python", "FastAPI", "React", "Apriori"],
+      "links": [
+        { "label": "在线体验", "url": "https://suguo-assortment-ai.app.workbuddy.host/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/suguoxuanpin-ai" },
+        { "label": "获奖证书", "url": "works/awards/jiangsu-ai-2026-second.jpg" }
+      ]
+    }
+  ]
 }

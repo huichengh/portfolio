@@ -38,6 +38,7 @@ assets/               样式与脚本
   "kicker": "类型 / 领域",
   "category": "AI 应用",
   "year": "2026",
+  "award": "获奖信息（可选，没有就删掉这行）",
   "summary": "一两句话说明它解决什么问题。",
   "stack": ["Python", "React"],
   "cover": "works/covers/my-project.png",
@@ -52,6 +53,9 @@ assets/               样式与脚本
 否则筛选栏里点不到。要加新分类，同时在 `categories` 数组里加一项。
 
 `cover` 可以留空，页面会用排版封面兜底。
+
+`award` 有值时会在卡片里显示一枚奖项标签。证书图片放进 `works/awards/`，
+然后在 `links` 里加一条 `{ "label": "获奖证书", "url": "works/awards/xxx.jpg" }` 即可。
 
 ## 往分库里加素材
 

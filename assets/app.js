@@ -33,15 +33,19 @@ function projectCard(p) {
 
   const links = (p.links || [])
     .filter((l) => l.url)
-    .map(
-      (l) =>
-        `<a class="btn${l.solid ? " btn--solid" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
-    )
+    .map((l) => {
+      const href = /^https?:|^mailto:/i.test(l.url) ? l.url : BASE + l.url;
+      return `<a class="btn${l.solid ? " btn--solid" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
+    })
     .join("");
 
   const stack = (p.stack || [])
     .map((s) => `<span>${esc(s)}</span>`)
     .join("");
+
+  const award = p.award
+    ? `<span class="award">${esc(p.award)}</span>`
+    : "";
 
   return `
     <article class="card" data-cat="${esc(p.category)}">
@@ -55,6 +59,7 @@ function projectCard(p) {
         </span>
       </a>
       <div class="card-body">
+        ${award}
         <p>${esc(p.summary)}</p>
         <div class="stack">${stack}</div>
         <div class="card-links">${links}</div>

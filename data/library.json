@@ -1,0 +1,29 @@
+{
+  "note": "素材库按平台分库。新增平台：复制一个 library/<slug>/index.html，改 data-platform，再在这里加一条。",
+  "libraries": [
+    {
+      "slug": "muse",
+      "name": "Muse",
+      "mark": "M",
+      "color": "#4A5A6A",
+      "desc": "Muse 产出的素材，按项目归档。",
+      "items": []
+    },
+    {
+      "slug": "antigravity",
+      "name": "Antigravity",
+      "mark": "A",
+      "color": "#2F5D7C",
+      "desc": "Antigravity 产出的素材，按项目归档。",
+      "items": []
+    },
+    {
+      "slug": "flow",
+      "name": "Google Flow",
+      "mark": "F",
+      "color": "#A85D3A",
+      "desc": "Google Flow 产出的素材，按项目归档。",
+      "items": []
+    }
+  ]
+}

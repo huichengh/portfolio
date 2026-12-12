@@ -1,0 +1,113 @@
+{
+  "profile": {
+    "name": "黄晖铖",
+    "role": "项目管理 · 产品原型",
+    "intro": "项目管理出身，习惯先把流程想清楚，再动手把它做成能跑的东西。下面这些系统和原型，大多是从真实业务问题里长出来的。",
+    "email": "huicheng_h@163.com",
+    "github": "huichengh",
+    "githubUrl": "https://github.com/huichengh",
+    "location": "南京",
+    "now": "河海大学 · 工商管理（项目管理方向）"
+  },
+  "categories": ["全部", "AI 应用", "学习工具", "实验作品"],
+  "projects": [
+    {
+      "slug": "smartpark-ai-prototype",
+      "num": "01",
+      "title": "园智汇",
+      "kicker": "研究原型 / AI Agent",
+      "category": "AI 应用",
+      "year": "2026",
+      "summary": "把产业园区供电迁改的全流程拆成一个能跑的多角色原型：立项、进度、风险、材料到场、结算闭环，每一步都有对应的角色和单据。",
+      "stack": ["Python", "FastAPI", "React", "SQLite", "RBAC"],
+      "links": [
+        { "label": "在线体验", "url": "https://smartpark-prototype.app.workbuddy.host/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/smartpark-ai-prototype" }
+      ]
+    },
+    {
+      "slug": "suguoxuanpin-ai",
+      "num": "02",
+      "title": "苏果智选",
+      "kicker": "AI 应用 / 零售",
+      "category": "AI 应用",
+      "year": "2026",
+      "summary": "社区商超的智能选品与品类优化：品类—小类—SKU 三级对比、Apriori 关联陈列、ABC 分类和货架优化，14 个页面跑通一条完整链路。",
+      "stack": ["Python", "FastAPI", "React", "Apriori", "SQLite"],
+      "links": [
+        { "label": "在线体验", "url": "https://suguo-assortment-ai.app.workbuddy.host/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/suguoxuanpin-ai" }
+      ]
+    },
+    {
+      "slug": "suguo-ai",
+      "num": "03",
+      "title": "苏果智选 · 参赛版",
+      "kicker": "竞赛作品",
+      "category": "AI 应用",
+      "year": "2025",
+      "summary": "讯飞星辰平台参赛版本。用需求预测和品类健康度评分给选品建议，后端接口 57 个，还在迭代。",
+      "stack": ["FastAPI", "React", "需求预测", "ECharts"],
+      "links": [
+        { "label": "在线演示", "url": "https://huichengh.github.io/suguo-ai/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/suguo-ai" }
+      ]
+    },
+    {
+      "slug": "paper-hub",
+      "num": "04",
+      "title": "Paper Hub",
+      "kicker": "科研工具",
+      "category": "学习工具",
+      "year": "2026",
+      "summary": "上传 PDF 自动解析元数据，按主题归类，勾选几篇并排比方法、比数据集、比结论。写文献综述时省掉手工建表那一步。",
+      "stack": ["JavaScript", "PDF.js", "IndexedDB"],
+      "links": [
+        { "label": "在线体验", "url": "https://huichengh.github.io/paper-hub/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/paper-hub" }
+      ]
+    },
+    {
+      "slug": "gd-gongkao-quiz",
+      "num": "05",
+      "title": "广东省考刷题",
+      "kicker": "学习工具",
+      "category": "学习工具",
+      "year": "2025",
+      "summary": "1200 道常识与政治理论、848 条成语、68 张知识点卡、46 道数量关系。单文件网页，进度存在云端，换设备接着刷。",
+      "stack": ["HTML", "JavaScript", "Cloud Sync"],
+      "links": [
+        { "label": "在线刷题", "url": "https://huichengh.github.io/gd-gongkao-quiz/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/gd-gongkao-quiz" }
+      ]
+    },
+    {
+      "slug": "luofengchun",
+      "num": "06",
+      "title": "洛逢春 · 四海豪客",
+      "kicker": "实验作品 / 角色对话",
+      "category": "实验作品",
+      "year": "2025",
+      "summary": "《燕云十六声》里的角色对话页。她记得你说过的话，会接着上一轮的语境往下聊，整个东西是一个单文件 HTML。",
+      "stack": ["HTML", "JavaScript", "叙事设计"],
+      "links": [
+        { "label": "在线试玩", "url": "https://huichengh.github.io/luofengchun/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/luofengchun" }
+      ]
+    },
+    {
+      "slug": "tiangou-platform",
+      "num": "07",
+      "title": "舔狗平台",
+      "kicker": "实验作品",
+      "category": "实验作品",
+      "year": "2025",
+      "summary": "关系投入失衡自测，配了语录库、24 小时冷静期和树洞。一个周末写完的小东西，笑过之后有点真。",
+      "stack": ["HTML", "JavaScript", "LocalStorage"],
+      "links": [
+        { "label": "在线体验", "url": "https://huichengh.github.io/tiangou-platform/", "solid": true },
+        { "label": "源码", "url": "https://github.com/huichengh/tiangou-platform" }
+      ]
+    }
+  ]
+}

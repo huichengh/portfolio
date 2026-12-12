@@ -277,6 +277,9 @@ p {
   gap: 8px;
   margin-bottom: 28px;
 }
+.filters[hidden] {
+  display: none;
+}
 .filter {
   appearance: none;
   border: 1px solid var(--line-strong);

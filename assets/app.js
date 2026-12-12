@@ -68,6 +68,15 @@ function renderProjects(data, activeCat = "全部") {
   const list = data.projects.filter(
     (p) => activeCat === "全部" || p.category === activeCat
   );
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <strong>作品还在整理</strong>
+        之后会陆续放上来。
+      </div>`;
+    grid.dataset.ready = "1";
+    return;
+  }
   grid.innerHTML = list.map(projectCard).join("");
   grid.dataset.ready = "1";
 }
@@ -89,6 +98,9 @@ async function initProjects() {
         `<button class="filter" type="button" aria-pressed="${c === "全部"}" data-cat="${esc(c)}">${esc(c)}</button>`
     )
     .join("");
+
+  // 还没有作品时不显示筛选栏
+  filters.hidden = data.projects.length === 0;
 
   renderProjects(data, "全部");
 

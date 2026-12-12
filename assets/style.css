@@ -399,10 +399,10 @@ p {
 }
 .cover-ghost {
   position: absolute;
-  right: -6px;
-  top: -14px;
+  right: 6px;
+  top: 10px;
   font-family: var(--mono);
-  font-size: 104px;
+  font-size: 82px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.06em;

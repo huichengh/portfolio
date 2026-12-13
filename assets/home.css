@@ -690,27 +690,45 @@ body.home {
 .hh-fact {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px 18px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.9);
+  gap: 9px;
+  padding: 16px 20px 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(40, 70, 150, 0.1);
+  box-shadow: 0 1px 2px rgba(12, 29, 66, 0.04), 0 12px 26px -20px rgba(12, 29, 66, 0.45);
 }
 .hh-fact-tag {
   font-family: var(--mono);
   font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   color: var(--hh-blue);
 }
+.hh-fact-value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 33px;
+}
 .hh-fact-num {
-  font-size: clamp(21px, 2.2vw, 27px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
   color: var(--ink);
+}
+.hh-fact-num.is-accent {
+  color: var(--hh-blue);
+}
+.hh-fact-unit {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 .hh-fact-note {
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -751,88 +769,157 @@ body.home {
 
 /* ---------- 认证徽章 ---------- */
 
+.hh-badges-sec {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 56px;
+}
+.hh-head-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: none;
+  margin-bottom: 20px;
+}
+.hh-head-inline h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(18px, 1.7vw, 21px);
+  letter-spacing: -0.01em;
+}
+.hh-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  margin-right: 3px;
+  background: var(--hh-blue);
+}
+.hh-eyebrow-inline {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #93a2bd;
+  margin-left: 4px;
+  padding-top: 2px;
+}
+.hh-head-hint {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--hh-blue);
+  opacity: 0.85;
+}
+
 .hh-badges {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 .hh-badge {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 16px;
-  border-radius: 14px;
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.5;
+  align-items: center;
+  gap: 11px;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid rgba(40, 70, 150, 0.1);
+  box-shadow: 0 1px 2px rgba(12, 29, 66, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.hh-badge.is-link:hover {
+  border-color: rgba(40, 70, 150, 0.28);
+  box-shadow: 0 8px 20px -14px rgba(12, 29, 66, 0.55);
+  transform: translateY(-1px);
 }
 .hh-badge-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(40, 70, 150, 0.07);
-  border: 1px solid var(--line);
+  color: #fff;
   overflow: hidden;
-  margin-bottom: 8px;
-  flex: none;
+  background: linear-gradient(150deg, #3f74ec 0%, #26499a 58%, #1b356f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 5px 12px -8px rgba(27, 53, 111, 0.9);
 }
-.hh-badge-icon img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  margin: 0;
+.hh-badge-icon svg {
+  display: block;
+  width: 21px;
+  height: 21px;
 }
-.hh-badge-icon .hh-mark {
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 12px;
+.hh-badge-icon.is-gold {
+  color: #ffd276;
+  background: linear-gradient(150deg, #2f5cd0 0%, #1d3d8c 55%, #162d63 100%);
+}
+.hh-badge-icon.is-gold svg {
+  width: 23px;
+  height: 23px;
+}
+.hh-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.hh-badge-text b {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hh-badge-text em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--hh-blue);
+  margin-left: 2px;
 }
 .hh-badge-note {
+  font-size: 11.5px;
+  line-height: 1.35;
   color: var(--muted);
-}
-.hh-badge-more {
   white-space: nowrap;
-  color: var(--hh-blue);
-  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.hh-badge b {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  line-height: 1.4;
+.hh-badge-go {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(40, 70, 150, 0.36);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
-
-.hh-mark {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
+.hh-badge.is-link:hover .hh-badge-go {
   color: var(--hh-blue);
-  letter-spacing: 0.01em;
+  transform: translateY(-50%) translate(1px, -1px);
 }
 .hh-badge-link {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 11px;
   width: 100%;
-  flex: 1;
-}
-.hh-badge-link .hh-badge-icon {
-  margin-bottom: 8px;
-}
-.hh-badge-link span {
-  color: var(--muted);
+  padding-right: 12px;
+  color: inherit;
+  text-decoration: none;
 }
 .hh-badge-link:hover b {
   color: var(--hh-blue);
@@ -1229,8 +1316,16 @@ body.home {
   .hh-hero-grid {
     gap: 34px;
   }
+  /* 5 张卡排成 3 + 2，用 6 列网格让第二行两张各占一半，不留空格 */
   .hh-badges {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .hh-badge {
+    grid-column: span 2;
+  }
+  .hh-badge:nth-child(4),
+  .hh-badge:nth-child(5) {
+    grid-column: span 3;
   }
 }
 
@@ -1250,7 +1345,10 @@ body.home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hh-badges {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+  .hh-badge {
+    grid-column: auto;
   }
   .hh-case {
     grid-template-columns: 1fr;
@@ -1358,38 +1456,36 @@ body.home {
     padding: 10px;
   }
   .hh-facts {
-    padding: 24px 0;
+    padding: 20px 0 24px;
   }
   .hh-fact {
-    padding: 16px 14px;
+    padding: 15px 16px 16px;
+  }
+  .hh-fact-num {
+    font-size: 26px;
+  }
+  .hh-badges-sec {
+    padding: 24px 0 40px;
+  }
+  .hh-head-inline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .hh-head-inline h2 {
+    font-size: 18px;
   }
   .hh-badges {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
   .hh-badge {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 14px 16px;
+    min-height: 62px;
+    padding: 11px 13px;
   }
-  .hh-badge-icon,
-  .hh-badge-link .hh-badge-icon {
-    margin-bottom: 0;
-  }
-  .hh-badge b {
-    font-size: 14px;
-  }
-  .hh-badge span:last-child {
-    flex-basis: 100%;
-    padding-left: 0;
-    margin-top: -6px;
-  }
-  .hh-badge-link {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+  .hh-badge-text b {
+    font-size: 13px;
   }
   .hh-case-body,
   .hh-module {

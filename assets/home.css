@@ -290,6 +290,9 @@ body.home {
   padding: 6px 14px 6px 11px;
   margin-bottom: 22px;
 }
+.hh-status-x {
+  margin-left: 2px;
+}
 .hh-status i {
   font-style: normal;
   color: var(--line-strong);
@@ -1223,6 +1226,17 @@ body.home {
   }
   .hh-links a {
     padding: 7px 9px;
+  }
+  .hh-status {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    padding: 6px 11px 6px 10px;
+  }
+  .hh-status-x {
+    display: none;
+  }
+  .hh-status i {
+    display: none;
   }
   .hh-name {
     font-size: clamp(46px, 15vw, 62px);

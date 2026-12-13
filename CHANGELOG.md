@@ -9,6 +9,10 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚的 vX.Y.Z，并打同名 git tag。
 
+## 3.1.1 — 2026-12-13 · 素材库卡片一行排开
+
+- 首页素材库卡片列数改为自适应（auto-fit，最小 320px），Muse / 图片库 / 视频库一行排开，不再右侧留空格子
+
 ## 3.1.0 — 2026-12-13 · 新建视频库，移除 Gemini 分库
 
 - 移除空的 Gemini 素材分库（library/gemini/），首页待归档列表只剩 Antigravity 与 Google Flow

@@ -10,6 +10,12 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.2.4 — 2026-12-14 · 首屏大名字改宋体并缩小一档
+
+- 首屏「黄晖铖」三个大字从默认无衬线换成宋体：新增 --serif 变量，按 Songti SC / STSong / SimSun / 思源宋体 / Noto Serif SC 顺序回退
+- 字号整体缩小一档：桌面 clamp(52px,7.6vw,92px) → clamp(42px,5.9vw,72px)，移动端 clamp(46px,15vw,62px) → clamp(34px,10.4vw,46px)
+- 配合宋体调整排版：负字距 -0.045em 改 0.015em、行高 0.98 改 1.08、字重 700 改 600（宋体笔画细，负字距会粘连、合成粗体容易糊字）
+
 ## 1.3.2.3 — 2026-12-14 · 换封面、清掉不再引用的旧渲染
 
 - 《小鹿水母》MV 完整版的封面从 cover.jpg 换成从视频 3 分 30 秒处抽的一帧（854×480，小鹿低头饮水的画面），抽帧存为 xiaolu-shuimu-full-poster.jpg

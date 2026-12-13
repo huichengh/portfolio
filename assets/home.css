@@ -604,6 +604,17 @@ body.home {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  transition: opacity 0.23s ease, transform 0.23s ease;
+}
+/* 轮放：先淡出左移，换内容后用无过渡的右移起点复位，再滑进来 */
+.hh-strip-grid.is-out {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+.hh-strip-grid.is-in {
+  transition: none;
+  opacity: 0;
+  transform: translateX(10px);
 }
 .hh-tile {
   position: relative;

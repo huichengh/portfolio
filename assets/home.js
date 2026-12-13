@@ -221,29 +221,103 @@
     // 图片优先取带 AI 标记的库
     imgs.sort((a, b) => Number(!b.l.ai) - Number(!a.l.ai));
 
-    const picks = [vids[0], vids[1], imgs[0]].filter(Boolean);
-    if (!picks.length) {
+    // 视频与图片交替排成一池，轮放用（各取 8 条，免得一直放同一批写真）
+    const pool = [];
+    for (let k = 0; k < 8; k++) {
+      if (vids[k]) pool.push(vids[k]);
+      if (imgs[k]) pool.push(imgs[k]);
+    }
+    if (!pool.length) {
       box.innerHTML = "";
       return;
     }
-    box.innerHTML = picks
-      .map(({ it, l }) => {
-        const src = it.poster || it.file;
-        const tag =
-          it.type === "video"
-            ? `▶ ${it.duration || "视频"}`
-            : l.ai
-            ? "AI 图"
-            : "图片";
-        const title = it.title;
-        return `
+
+    const tile = ({ it, l }) => {
+      const src = it.poster || it.file;
+      const tag =
+        it.type === "video"
+          ? `▶ ${it.duration || "视频"}`
+          : l.ai
+          ? "AI 图"
+          : "图片";
+      return `
         <a class="hh-tile" href="${BASE}library/${esc(l.slug)}/" title="${esc(it.title)}">
           <img src="${BASE}${esc(src)}" alt="${esc(it.title)}" />
           <span class="hh-tile-tag">${esc(tag)}</span>
-          <span class="hh-tile-title">${esc(title)}</span>
+          <span class="hh-tile-title">${esc(it.title)}</span>
         </a>`;
-      })
-      .join("");
+    };
+
+    const per = Math.min(3, pool.length);
+    const paint = (start) => {
+      box.innerHTML = Array.from({ length: per }, (_, k) =>
+        tile(pool[(start + k) % pool.length])
+      ).join("");
+    };
+    paint(0);
+
+    // 静态降级：减少动效偏好、或素材不足一屏
+    if (reduce || pool.length <= per) return;
+
+    // 预取下一屏，轮放时不闪白
+    const prefetch = (start) => {
+      for (let k = 0; k < per; k++) {
+        const p = pool[(start + k) % pool.length];
+        const im = new Image();
+        im.src = BASE + (p.it.poster || p.it.file);
+      }
+    };
+
+    let idx = 0;
+    let timer = 0;
+    let busy = false;
+    let hovered = false;
+    let visible = true;
+    let hidden = false;
+
+    const swap = () => {
+      if (busy || hovered) return;
+      busy = true;
+      prefetch(idx + 1);
+      box.classList.add("is-out");
+      setTimeout(() => {
+        idx = (idx + 1) % pool.length;
+        paint(idx);
+        box.classList.remove("is-out");
+        box.classList.add("is-in");
+        void box.offsetWidth;
+        // 用定时器而非 rAF 收尾：后台标签页 rAF 会被暂停，避免停在透明态
+        setTimeout(() => {
+          box.classList.remove("is-in");
+          busy = false;
+        }, 24);
+      }, 230);
+    };
+    const start = () => {
+      if (!timer) timer = setInterval(swap, 4600);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+    const sync = () => {
+      if (visible && !hidden) start();
+      else stop();
+    };
+
+    sync();
+    box.addEventListener("pointerenter", () => { hovered = true; }, { passive: true });
+    box.addEventListener("pointerleave", () => { hovered = false; }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      hidden = document.hidden;
+      sync();
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (es) => es.forEach((e) => { visible = e.isIntersecting; sync(); }),
+        { threshold: 0.2 }
+      ).observe(box);
+    }
   }
 
   /* ---------- 作品 Case Study ---------- */

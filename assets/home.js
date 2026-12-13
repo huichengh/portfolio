@@ -31,7 +31,7 @@
     const cv = $("#hh-waves");
     if (!cv) return;
     const ctx = cv.getContext("2d");
-    let w = 0, h = 0, raf = 0, t = 0;
+    let w = 0, h = 0, raf = 0, t = 0, last = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -46,10 +46,11 @@
     };
 
     // 3 层：淡蓝填充 + 略深描边，白底上清晰可见但不抢字
+    // speed 为弧度/秒，t 也按秒计，与屏幕刷新率无关
     const layers = [
-      { amp: 16, len: 0.0052, speed: 0.00016, y: 0.58, fill: "rgba(40, 70, 150, 0.065)", stroke: "rgba(40, 70, 150, 0.24)" },
-      { amp: 26, len: 0.0036, speed: 0.00011, y: 0.72, fill: "rgba(59, 108, 230, 0.065)", stroke: "rgba(59, 108, 230, 0.22)" },
-      { amp: 38, len: 0.0024, speed: 0.00007, y: 0.86, fill: "rgba(40, 70, 150, 0.055)", stroke: "rgba(40, 70, 150, 0.2)" },
+      { amp: 16, len: 0.0052, speed: 0.45, y: 0.58, fill: "rgba(40, 70, 150, 0.065)", stroke: "rgba(40, 70, 150, 0.24)" },
+      { amp: 26, len: 0.0036, speed: 0.32, y: 0.72, fill: "rgba(59, 108, 230, 0.065)", stroke: "rgba(59, 108, 230, 0.22)" },
+      { amp: 38, len: 0.0024, speed: 0.20, y: 0.86, fill: "rgba(40, 70, 150, 0.055)", stroke: "rgba(40, 70, 150, 0.2)" },
     ];
 
     const draw = () => {
@@ -59,8 +60,8 @@
         for (let x = 0; x <= w; x += 6) {
           const y =
             h * L.y +
-            Math.sin(x * L.len + t * L.speed * 1000) * L.amp +
-            Math.sin(x * L.len * 2.3 + t * L.speed * 1600) * (L.amp * 0.35);
+            Math.sin(x * L.len + t * L.speed) * L.amp +
+            Math.sin(x * L.len * 2.1 - t * L.speed * 0.7) * (L.amp * 0.32);
           pts.push([x, y]);
         }
 
@@ -87,9 +88,23 @@
       }
     };
 
-    const tick = () => {
-      t += 16;
+    const tick = (now) => {
+      if (!last) last = now;
+      // 以真实时间差推进：60Hz / 144Hz / 掉帧都算同一个速度；单帧最多走 50ms
+      t += Math.min((now - last) / 1000, 0.05);
+      last = now;
       draw();
+      raf = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    };
+
+    const start = () => {
+      stop();
       raf = requestAnimationFrame(tick);
     };
 
@@ -98,12 +113,12 @@
       draw();
       return;
     }
-    tick();
+    start();
     window.addEventListener("resize", () => { resize(); if (reduce) draw(); }, { passive: true });
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(raf);
-      else if (!reduce) tick();
-    });
+      if (document.hidden) stop();
+      else if (!reduce) start();
+    }, { passive: true });
   }
 
   /* ---------- 玻璃卡：鼠标聚光灯 ---------- */

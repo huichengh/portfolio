@@ -61,17 +61,15 @@ body.home {
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.hh-logo {
+.hh-avatar {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--hh-deep-grad);
-  box-shadow: 0 4px 12px -4px rgba(40, 70, 150, 0.55);
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(40, 70, 150, 0.18),
+    0 4px 12px -4px rgba(40, 70, 150, 0.5);
 }
 .hh-brand-text {
   font-size: 15px;
@@ -286,6 +284,17 @@ body.home {
   grid-column: span 6;
   display: grid;
   gap: 14px;
+}
+
+.hh-school {
+  display: flex;
+  align-items: center;
+  margin: 0 0 10px 2px;
+}
+.hh-school img {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .hh-status {

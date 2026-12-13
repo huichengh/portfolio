@@ -10,6 +10,12 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.2.5 — 2026-12-14 · 顶栏换成头像，首屏加河海校徽
+
+- 顶栏品牌左侧的「H」方块换成头像：取自素材「蓝发精灵 · 雪中侧脸（无水印）」，裁 380×380 见方、提亮后存 works/avatar-hhc.webp，30px 圆形 + 1px 淡蓝描边，顺序变成 头像 → 黄晖铖 / PORTFOLIO
+- 首屏「河海大学 工商管理（项目管理）'27」状态胶囊上方新增一行河海大学校徽：官方 1024px 透明 PNG 缩到 96px 存 works/badges/hhu.png，页面显示 22px
+- 删掉不再使用的 .hh-logo（H 方块）样式，改为 .hh-avatar
+
 ## 1.3.2.4 — 2026-12-14 · 首屏大名字改宋体并缩小一档
 
 - 首屏「黄晖铖」三个大字从默认无衬线换成宋体：新增 --serif 变量，按 Songti SC / STSong / SimSun / 思源宋体 / Noto Serif SC 顺序回退

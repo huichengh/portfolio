@@ -363,6 +363,81 @@
       "color": "#3F6CB0",
       "desc": "Gemini 产出的素材，按项目归档。",
       "items": []
+    },
+    {
+      "slug": "pictures",
+      "name": "图片库",
+      "mark": "P",
+      "color": "#6B6152",
+      "desc": "静态插画与图片素材，按系列归档。",
+      "items": [
+        {
+          "title": "银发狼耳 · 黑色风衣",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-01.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "白发黑角 · 蓝光侧脸",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-02.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "黑发猫耳 · 电贝斯",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-03.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "虎耳少年 · 红黑夹克",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-04.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "银黑挑染 · 蹲姿",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-05.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "白发兽耳 · 白虎",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-06.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "蓝发 · 白毛领侧脸",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-07.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "浅蓝发 · 仰视白裙",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-08.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "银发络腮胡 · 毛领",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-09.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "蓝发金瞳 · 光影",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-10.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "银白长发 · 蓝眼",
+          "type": "image",
+          "file": "library/pictures/arknights/arknights-11.webp",
+          "date": "2026-12-13"
+        }
+      ]
     }
   ]
 }

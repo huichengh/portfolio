@@ -551,8 +551,8 @@ p {
 
 .lib-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+  gap: 18px;
 }
 
 .lib-card {
@@ -626,7 +626,7 @@ p {
   border-color: var(--line-strong);
 }
 .asset-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   background: var(--tile);
   display: grid;
   place-items: center;

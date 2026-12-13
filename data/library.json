@@ -420,30 +420,6 @@
       ]
     },
     {
-      "slug": "antigravity",
-      "name": "Antigravity",
-      "mark": "A",
-      "color": "#2F5D7C",
-      "desc": "Antigravity 产出的素材，按项目归档。",
-      "items": []
-    },
-    {
-      "slug": "flow",
-      "name": "Google Flow",
-      "mark": "F",
-      "color": "#A85D3A",
-      "desc": "Google Flow 产出的素材，按项目归档。",
-      "items": []
-    },
-    {
-      "slug": "gemini",
-      "name": "Gemini",
-      "mark": "G",
-      "color": "#3F6CB0",
-      "desc": "Gemini 产出的素材，按项目归档。",
-      "items": []
-    },
-    {
       "slug": "pictures",
       "name": "图片库",
       "mark": "P",
@@ -565,6 +541,42 @@
           "date": "2026-12-13"
         }
       ]
+    },
+    {
+      "slug": "video",
+      "name": "视频库",
+      "mark": "V",
+      "color": "#284696",
+      "desc": "AI 生成的视频素材，按项目归档。",
+      "ai": true,
+      "note": "本库视频均由 AI 生成，封面为视频截帧。",
+      "items": [
+        {
+          "title": "明日方舟 cos 现场 · 长镜头",
+          "category": "Gemini",
+          "type": "video",
+          "file": "library/video/gemini-short-01.mp4",
+          "poster": "library/video/gemini-short-01-poster.jpg",
+          "duration": "0:10",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "slug": "antigravity",
+      "name": "Antigravity",
+      "mark": "A",
+      "color": "#2F5D7C",
+      "desc": "Antigravity 产出的素材，按项目归档。",
+      "items": []
+    },
+    {
+      "slug": "flow",
+      "name": "Google Flow",
+      "mark": "F",
+      "color": "#A85D3A",
+      "desc": "Google Flow 产出的素材，按项目归档。",
+      "items": []
     }
   ]
 }

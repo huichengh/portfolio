@@ -668,6 +668,20 @@ p {
   background: var(--accent-2);
   flex: none;
 }
+.asset-dur {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(12, 29, 66, 0.72);
+  border-radius: 5px;
+  padding: 4px 6px;
+  backdrop-filter: blur(6px);
+}
 .asset-media img,
 .asset-media video {
   width: 100%;

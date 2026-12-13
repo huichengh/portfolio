@@ -228,11 +228,15 @@ function assetCard(item, ai) {
   }
 
   const badge = ai ? `<span class="asset-ai">AI</span>` : "";
+  const dur =
+    item.type === "video" && item.duration
+      ? `<span class="asset-dur">▶ ${esc(item.duration)}</span>`
+      : "";
 
   const href = item.url || src || "#";
   return `
     <a class="asset" href="${esc(href)}" target="_blank" rel="noopener">
-      <div class="asset-media">${media}${badge}</div>
+      <div class="asset-media">${media}${badge}${dur}</div>
       <div class="asset-cap">
         <span class="asset-title">${esc(item.title)}</span>
         ${item.date ? `<span class="asset-date">${esc(item.date)}</span>` : ""}

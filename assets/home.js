@@ -331,7 +331,10 @@
         ].filter(Boolean).join(" · ");
         return `
         <a class="hh-lib hh-glass" href="${BASE}library/${esc(l.slug)}/">
-          <span class="hh-lib-thumbs">${thumbs
+          <span class="hh-lib-thumbs" style="grid-template-columns:repeat(${Math.max(
+            thumbs.length,
+            1
+          )},minmax(0,1fr))">${thumbs
             .map((s) => `<img src="${BASE}${esc(s)}" alt="" loading="lazy" />`)
             .join("")}</span>
           <span class="hh-lib-body">

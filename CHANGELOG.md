@@ -9,6 +9,14 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚的 vX.Y.Z，并打同名 git tag。
 
+## 3.1.0 — 2026-12-13 · 新建视频库，移除 Gemini 分库
+
+- 移除空的 Gemini 素材分库（library/gemini/），首页待归档列表只剩 Antigravity 与 Google Flow
+- 新增视频库 /library/video/，专门放 AI 生成的视频，当前收录 1 条
+- 入库 Gemini 生成短片（1280×720，10 秒，6.4MB），封面取视频第 2.5 秒画面并压到 130KB
+- 视频条目带时长字段，素材卡片与首页视觉条显示真实时长
+- 素材库卡片缩略图按实际张数排布（1 张时占满），视频素材卡左下角显示时长角标
+
 ## 3.0.1 — 2026-12-13 · 首屏与细节精修
 
 - 原型控制台改为单行头部：左侧 LIVE PROTOTYPE 声呐点，右侧紧凑切换按钮（选中实心河海蓝）

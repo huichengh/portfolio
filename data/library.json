@@ -7,7 +7,338 @@
       "mark": "M",
       "color": "#4A5A6A",
       "desc": "Muse 产出的素材，按项目归档。",
-      "items": []
+      "items": [
+        {
+          "title": "乡土中国 · 宣传片 30s",
+          "type": "video",
+          "file": "library/muse/promo/rural-china/rural-china-30s.mp4",
+          "poster": "library/muse/promo/rural-china/rural-china-30s-poster.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "明日方舟 × 流浪地球3 · 联动宣传片 v3",
+          "type": "video",
+          "file": "library/muse/promo/arknights-x-wandering-earth/arknights-we3-v3-30s.mp4",
+          "poster": "library/muse/promo/arknights-x-wandering-earth/arknights-we3-v3-30s-poster.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "《小鹿水母》MV 0:00–4:00",
+          "type": "video",
+          "file": "library/muse/mv/xiaolu-shuimu/xiaolu-shuimu-0-240s.mp4",
+          "poster": "library/muse/mv/xiaolu-shuimu/cover.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "《小鹿水母》封面",
+          "type": "image",
+          "file": "library/muse/mv/xiaolu-shuimu/cover.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "《红尘客栈》MV Part 1",
+          "type": "video",
+          "file": "library/muse/mv/hongchen-kezhan/hongchen-kezhan-part1-60s.mp4",
+          "poster": "library/muse/mv/hongchen-kezhan/poster.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "《红尘客栈》海报",
+          "type": "image",
+          "file": "library/muse/mv/hongchen-kezhan/poster.jpg",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "西湖男友视角 · 白天 JK 椭圆脸",
+          "type": "video",
+          "file": "library/muse/shorts/westlake-boyfriend-pov/day-jk-oval-v2.mp4",
+          "poster": "library/muse/shorts/westlake-boyfriend-pov/day-jk-oval-v2-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "西湖男友视角 · 夜晚 JK 椭圆脸",
+          "type": "video",
+          "file": "library/muse/shorts/westlake-boyfriend-pov/night-jk-oval-v2.mp4",
+          "poster": "library/muse/shorts/westlake-boyfriend-pov/night-jk-oval-v2-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "西湖男友视角 · 白天 JK 第一版",
+          "type": "video",
+          "file": "library/muse/shorts/westlake-boyfriend-pov/day-jk-oval-v1.mp4",
+          "poster": "library/muse/shorts/westlake-boyfriend-pov/day-jk-oval-v1-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 一天时间线 30s",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/ep3-30s.mp4",
+          "poster": "library/muse/shorts/istj-entp/ep3-30s-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 睡前聊天",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/bedtime-chat.mp4",
+          "poster": "library/muse/shorts/istj-entp/bedtime-chat-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 奶茶记账拌嘴（一）",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/milk-tea-bicker-1.mp4",
+          "poster": "library/muse/shorts/istj-entp/milk-tea-bicker-1-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 奶茶记账拌嘴（二）",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/milk-tea-bicker-2.mp4",
+          "poster": "library/muse/shorts/istj-entp/milk-tea-bicker-2-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 记账本纸条",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/account-book-note.mp4",
+          "poster": "library/muse/shorts/istj-entp/account-book-note-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 加班晚归",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/overtime-homecoming.mp4",
+          "poster": "library/muse/shorts/istj-entp/overtime-homecoming-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 咖啡馆情侣版",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/cafe-couple.mp4",
+          "poster": "library/muse/shorts/istj-entp/cafe-couple-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "ISTJ × ENTP · 办公室版",
+          "type": "video",
+          "file": "library/muse/shorts/istj-entp/office.mp4",
+          "poster": "library/muse/shorts/istj-entp/office-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "轮船女生 · 海的那一边你也在看我吧",
+          "type": "video",
+          "file": "library/muse/shorts/ship-girl/ship-girl-line.mp4",
+          "poster": "library/muse/shorts/ship-girl/ship-girl-line-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "路上女生加微信 · 白天街道版",
+          "type": "video",
+          "file": "library/muse/shorts/street-wechat/day-street-wechat.mp4",
+          "poster": "library/muse/shorts/street-wechat/day-street-wechat-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "路上女生加微信 · 商场广场夜晚版",
+          "type": "video",
+          "file": "library/muse/shorts/street-wechat/night-mall-plaza-wechat.mp4",
+          "poster": "library/muse/shorts/street-wechat/night-mall-plaza-wechat-poster.jpg",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风女主套图 1",
+          "type": "image",
+          "file": "library/muse/images/gufeng-female/01.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风女主套图 2",
+          "type": "image",
+          "file": "library/muse/images/gufeng-female/02.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风女主套图 3",
+          "type": "image",
+          "file": "library/muse/images/gufeng-female/03.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风女主套图 4",
+          "type": "image",
+          "file": "library/muse/images/gufeng-female/04.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风男主套图 1",
+          "type": "image",
+          "file": "library/muse/images/gufeng-male/01.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风男主套图 2",
+          "type": "image",
+          "file": "library/muse/images/gufeng-male/02.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风男主套图 3",
+          "type": "image",
+          "file": "library/muse/images/gufeng-male/03.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "古风男主套图 4",
+          "type": "image",
+          "file": "library/muse/images/gufeng-male/04.webp",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "昆曲旦角套图 1",
+          "type": "image",
+          "file": "library/muse/images/kunqu-dan/01.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "昆曲旦角套图 2",
+          "type": "image",
+          "file": "library/muse/images/kunqu-dan/02.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "昆曲旦角套图 3",
+          "type": "image",
+          "file": "library/muse/images/kunqu-dan/03.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "昆曲旦角套图 4",
+          "type": "image",
+          "file": "library/muse/images/kunqu-dan/04.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "古风游园套图 1",
+          "type": "image",
+          "file": "library/muse/images/gufeng-yuanyuan/01.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "古风游园套图 2",
+          "type": "image",
+          "file": "library/muse/images/gufeng-yuanyuan/02.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "古风游园套图 3",
+          "type": "image",
+          "file": "library/muse/images/gufeng-yuanyuan/03.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "古风游园套图 4",
+          "type": "image",
+          "file": "library/muse/images/gufeng-yuanyuan/04.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 港风 1",
+          "type": "image",
+          "file": "library/muse/images/star-hongkong/01.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 港风 2",
+          "type": "image",
+          "file": "library/muse/images/star-hongkong/02.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 港风 3",
+          "type": "image",
+          "file": "library/muse/images/star-hongkong/03.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 港风 4",
+          "type": "image",
+          "file": "library/muse/images/star-hongkong/04.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 日系校园 1",
+          "type": "image",
+          "file": "library/muse/images/star-japanese-campus/01.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 日系校园 2",
+          "type": "image",
+          "file": "library/muse/images/star-japanese-campus/02.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 日系校园 3",
+          "type": "image",
+          "file": "library/muse/images/star-japanese-campus/03.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 日系校园 4",
+          "type": "image",
+          "file": "library/muse/images/star-japanese-campus/04.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 古风白衣 1",
+          "type": "image",
+          "file": "library/muse/images/star-gufeng/01.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 古风白衣 2",
+          "type": "image",
+          "file": "library/muse/images/star-gufeng/02.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 古风白衣 3",
+          "type": "image",
+          "file": "library/muse/images/star-gufeng/03.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 古风白衣 4",
+          "type": "image",
+          "file": "library/muse/images/star-gufeng/04.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 古风剑客",
+          "type": "image",
+          "file": "library/muse/images/star-other-styles/01-gufeng.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 民国少帅",
+          "type": "image",
+          "file": "library/muse/images/star-other-styles/02-minguo.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 韩系清爽",
+          "type": "image",
+          "file": "library/muse/images/star-other-styles/03-korean.webp",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "本人写真 · 武侠黑衣",
+          "type": "image",
+          "file": "library/muse/images/star-other-styles/04-wuxia.webp",
+          "date": "2026-12-11"
+        }
+      ]
     },
     {
       "slug": "antigravity",

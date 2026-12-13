@@ -646,10 +646,19 @@ p {
   font-size: 13.5px;
   border-top: 1px solid var(--line);
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 10px;
 }
-.asset-cap span {
+.asset-title {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.asset-date {
+  flex: none;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 11px;

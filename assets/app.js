@@ -149,7 +149,7 @@ function assetCard(item) {
   let media;
 
   if (item.type === "video") {
-    media = `<video src="${esc(src)}" muted loop playsinline preload="metadata" ${
+    media = `<video src="${esc(src)}" muted loop playsinline preload="none" ${
       item.poster ? `poster="${BASE}${esc(item.poster)}"` : ""
     }></video>`;
   } else if (item.type === "image") {
@@ -165,8 +165,8 @@ function assetCard(item) {
     <a class="asset" href="${esc(href)}" target="_blank" rel="noopener">
       <div class="asset-media">${media}</div>
       <div class="asset-cap">
-        <span style="color:var(--ink)">${esc(item.title)}</span>
-        ${item.date ? `<span>${esc(item.date)}</span>` : ""}
+        <span class="asset-title">${esc(item.title)}</span>
+        ${item.date ? `<span class="asset-date">${esc(item.date)}</span>` : ""}
       </div>
     </a>`;
 }
@@ -202,6 +202,22 @@ async function initLibraryPage() {
 
   grid.innerHTML = items.map(assetCard).join("");
   $("#count").textContent = `${items.length} 项`;
+
+  // 视频默认不加载，指针进入卡片时才开始播，离开即停
+  grid.addEventListener("pointerenter", (ev) => {
+    const v = ev.target.closest(".asset")?.querySelector("video");
+    if (!v || v.dataset.on) return;
+    v.dataset.on = "1";
+    v.preload = "auto";
+    v.load();
+    v.play().catch(() => {});
+  }, true);
+
+  grid.addEventListener("pointerleave", (ev) => {
+    const v = ev.target.closest(".asset")?.querySelector("video");
+    if (!v || !v.dataset.on) return;
+    v.pause();
+  }, true);
 }
 
 /* ---------- 通用 ---------- */

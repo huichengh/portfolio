@@ -419,10 +419,12 @@
         },
         {
           "title": "雪漫江苏 · 如果明天雪漫整个江苏省",
+          "category": "短片",
           "type": "video",
           "file": "library/muse/shorts/jiangsu-snow/jiangsu-snow-longing.mp4",
           "poster": "library/muse/shorts/jiangsu-snow/jiangsu-snow-longing-poster.jpg",
-          "date": "2026-12-13"
+          "date": "2026-12-13",
+          "duration": "0:10"
         }
       ]
     },

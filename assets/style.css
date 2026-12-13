@@ -1253,6 +1253,68 @@ p {
   }
 }
 
+/* 关于：会用的工具 */
+.about-tools {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.about-tools h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.tools {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+.tools-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tools-row:last-child {
+  border-bottom: 0;
+}
+.tools dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.tools dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tools dd span {
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 5px 13px;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.tools dd span:hover {
+  border-color: var(--accent-2);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .tools-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 940px) {

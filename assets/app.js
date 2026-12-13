@@ -274,8 +274,50 @@ async function initLibraryPage() {
     return;
   }
 
-  grid.innerHTML = items.map((it) => assetCard(it, lib.ai)).join("");
-  $("#count").textContent = `${items.length} 项`;
+  // 分类：取每条素材的 category，按首次出现的顺序排
+  const catOf = (it) => it.category || "未分类";
+  const cats = [];
+  for (const it of items) if (!cats.includes(catOf(it))) cats.push(catOf(it));
+  const countOf = (c) =>
+    c === "全部" ? items.length : items.filter((it) => catOf(it) === c).length;
+
+  const render = (cat) => {
+    const list = cat === "全部" ? items : items.filter((it) => catOf(it) === cat);
+    grid.innerHTML = list.map((it) => assetCard(it, lib.ai)).join("");
+    const countEl = $("#count");
+    countEl.textContent = `${list.length} 项`;
+    const label = countEl.parentNode.firstChild;
+    if (label && label.nodeType === 3) label.textContent = (cat === "全部" ? "全部素材" : cat) + " ";
+  };
+
+  const hashCat = decodeURIComponent(location.hash.slice(1));
+  const start = cats.includes(hashCat) ? hashCat : "全部";
+
+  // 只有一类时不显示分类按钮
+  if (cats.length > 1) {
+    const bar = document.createElement("div");
+    bar.className = "filters";
+    bar.setAttribute("aria-label", "按分类筛选");
+    bar.innerHTML = ["全部", ...cats]
+      .map(
+        (c) =>
+          `<button class="filter" type="button" aria-pressed="${c === start}" data-cat="${esc(c)}">${esc(c)}<span class="filter-n">${countOf(c)}</span></button>`
+      )
+      .join("");
+    grid.before(bar);
+    bar.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".filter");
+      if (!btn) return;
+      $$(".filter", bar).forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn))
+      );
+      const c = btn.dataset.cat;
+      history.replaceState(null, "", c === "全部" ? location.pathname : "#" + encodeURIComponent(c));
+      render(c);
+    });
+  }
+
+  render(start);
 
   // 视频默认不加载，指针进入卡片时才开始播，离开即停
   grid.addEventListener("pointerenter", (ev) => {

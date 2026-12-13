@@ -8,10 +8,15 @@ const BASE = document.body.dataset.base || "";
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-async function loadJSON(path) {
-  const res = await fetch(BASE + path, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`${path} ${res.status}`);
-  return res.json();
+const _cache = {};
+function loadJSON(path) {
+  if (!_cache[path]) {
+    _cache[path] = fetch(BASE + path, { cache: "no-cache" }).then((res) => {
+      if (!res.ok) throw new Error(`${path} ${res.status}`);
+      return res.json();
+    });
+  }
+  return _cache[path];
 }
 
 function esc(s) {
@@ -24,13 +29,16 @@ function esc(s) {
   }[c]));
 }
 
+// 素材的缩略图：图片取自身，视频取海报
+function thumbOf(item) {
+  if (item.type === "image" && item.file) return item.file;
+  if (item.type === "video" && item.poster) return item.poster;
+  return "";
+}
+
 /* ---------- 作品 ---------- */
 
 function projectCard(p) {
-  const cover = p.cover
-    ? `<img class="cover-img" src="${BASE}${esc(p.cover)}" alt="" loading="lazy" />`
-    : "";
-
   const links = (p.links || [])
     .filter((l) => l.url)
     .map((l) => {
@@ -48,22 +56,18 @@ function projectCard(p) {
     : "";
 
   return `
-    <article class="card" data-cat="${esc(p.category)}">
-      <a class="cover" href="${esc((p.links[0] || {}).url || "#")}" target="_blank" rel="noopener" aria-label="${esc(p.title)}">
-        ${cover}
-        <span class="cover-kicker">${esc(p.kicker)}</span>
-        <span class="cover-ghost" aria-hidden="true">${esc(p.num)}</span>
-        <span class="cover-foot">
-          <span class="cover-name">${esc(p.title)}</span>
-          <span class="cover-num">${esc(p.year)}</span>
-        </span>
-      </a>
-      <div class="card-body">
+    <article class="work" data-cat="${esc(p.category)}">
+      <div class="work-side">
+        <span class="work-num" aria-hidden="true">${esc(p.num)}</span>
+        <span class="work-meta">${esc(p.kicker)}<br />${esc(p.year)}</span>
+      </div>
+      <div class="work-main">
+        <h3>${esc(p.title)}</h3>
         ${award}
         <p>${esc(p.summary)}</p>
         <div class="stack">${stack}</div>
-        <div class="card-links">${links}</div>
       </div>
+      <div class="work-links">${links}</div>
     </article>`;
 }
 
@@ -75,7 +79,7 @@ function renderProjects(data, activeCat = "全部") {
   );
   if (list.length === 0) {
     grid.innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
+      <div class="empty">
         <strong>作品还在整理</strong>
         之后会陆续放上来。
       </div>`;
@@ -104,8 +108,8 @@ async function initProjects() {
     )
     .join("");
 
-  // 还没有作品时不显示筛选栏
-  filters.hidden = data.projects.length === 0;
+  // 作品少于 4 个时筛选没有意义，先不显示
+  filters.hidden = data.projects.length < 4;
 
   renderProjects(data, "全部");
 
@@ -119,6 +123,57 @@ async function initProjects() {
   });
 }
 
+/* ---------- 首页：素材墙与统计 ---------- */
+
+async function initHome() {
+  const wall = $("#hero-wall");
+  const stat = $("#stat-assets");
+  if (!wall && !stat) return;
+
+  const data = await loadJSON("data/library.json");
+  const libs = data.libraries || [];
+
+  if (stat) {
+    stat.textContent = libs.reduce((n, l) => n + (l.items || []).length, 0);
+  }
+
+  if (!wall) return;
+
+  // 每个库各自去重后排队，轮流取，凑满 6 张
+  const pools = libs
+    .map((lib) => {
+      const seen = new Set();
+      const list = [];
+      for (const it of lib.items || []) {
+        const src = thumbOf(it);
+        if (!src || seen.has(src)) continue;
+        seen.add(src);
+        list.push({ src, title: it.title, slug: lib.slug, ai: lib.ai });
+      }
+      return list;
+    })
+    .filter((l) => l.length);
+
+  const picks = [];
+  let i = 0;
+  while (picks.length < 6 && pools.some((p) => i < p.length)) {
+    for (const p of pools) {
+      if (p[i] && picks.length < 6) picks.push(p[i]);
+    }
+    i++;
+  }
+
+  wall.innerHTML = picks
+    .map(
+      (p) => `
+      <a class="wall-tile" href="${BASE}library/${esc(p.slug)}/" aria-label="${esc(p.title)}">
+        <img src="${BASE}${esc(p.src)}" alt="${esc(p.title)}" />
+        ${p.ai ? `<span class="wall-tag">AI</span>` : ""}
+      </a>`
+    )
+    .join("");
+}
+
 /* ---------- 素材库总览 ---------- */
 
 async function initLibraryIndex() {
@@ -127,11 +182,21 @@ async function initLibraryIndex() {
   const data = await loadJSON("data/library.json");
   grid.innerHTML = data.libraries
     .map((lib) => {
-      const n = (lib.items || []).length;
+      const items = lib.items || [];
+      const n = items.length;
+      const thumbs = [...new Set(items.map(thumbOf).filter(Boolean))].slice(0, 3);
+      const strip = thumbs.length
+        ? `<span class="lib-thumbs">${thumbs
+            .map((s) => `<img src="${BASE}${esc(s)}" alt="" loading="lazy" />`)
+            .join("")}</span>`
+        : `<span class="lib-thumbs lib-thumbs--empty">待补充</span>`;
       return `
         <a class="lib-card" href="${BASE}library/${esc(lib.slug)}/">
-          <span class="lib-mark" style="background:${esc(lib.color)}">${esc(lib.mark)}</span>
-          <h3>${esc(lib.name)}</h3>
+          ${strip}
+          <span class="lib-head">
+            <span class="lib-mark" style="background:${esc(lib.color)}">${esc(lib.mark)}</span>
+            <h3>${esc(lib.name)}</h3>
+          </span>
           <p>${esc(lib.desc)}</p>
           <span class="lib-meta">
             <span>${n === 0 ? "待补充" : n + " 项素材"}</span>
@@ -245,5 +310,6 @@ function initChrome() {
 
 initChrome();
 initProjects().catch(console.error);
+initHome().catch(console.error);
 initLibraryIndex().catch(console.error);
 initLibraryPage().catch(console.error);

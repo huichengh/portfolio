@@ -844,6 +844,327 @@ p {
   }
 }
 
+/* ============================================================
+   v2 首页
+   ============================================================ */
+
+.hero {
+  padding: 72px 0 64px;
+}
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(48px, 7.4vw, 88px);
+}
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-actions .btn {
+  padding: 11px 20px;
+  font-size: 14.5px;
+}
+.hero-links {
+  margin-top: 24px;
+}
+
+.hero-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.wall-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1),
+    border-color 0.22s ease;
+}
+.wall-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.wall-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+.wall-tile:hover img {
+  transform: scale(1.03);
+}
+.wall-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 4px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+}
+
+/* 概况数据带 */
+.facts {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 24px;
+  border-left: 1px solid var(--line);
+}
+.fact:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.fact-num {
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.fact-label {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fact--cert {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.fact--cert img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.fact--cert .fact-label {
+  color: var(--ink-2);
+  max-width: 14ch;
+}
+
+/* 作品条目 */
+.works {
+  border-top: 1px solid var(--line);
+}
+.work {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: 36px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.work-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.work-num {
+  font-family: var(--mono);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: color 0.25s ease;
+}
+.work:hover .work-num {
+  color: var(--accent);
+}
+.work-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.work-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.work-main h3 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.work-main p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.work-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 140px;
+}
+.work-links .btn {
+  justify-content: center;
+}
+.works .empty {
+  margin-top: 24px;
+}
+
+/* 分库卡片缩略图 */
+.lib-card {
+  padding: 14px 14px 20px;
+  gap: 12px;
+}
+.lib-card > :not(.lib-thumbs) {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+.lib-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  aspect-ratio: 9 / 4;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--tile);
+}
+.lib-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.lib-card:hover .lib-thumbs img {
+  transform: scale(1.03);
+}
+.lib-thumbs--empty {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+}
+.lib-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lib-head .lib-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+
+/* 关于侧栏 */
+.about-meta {
+  margin: 28px 0 0;
+  display: grid;
+  gap: 14px;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.about-meta dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.about-meta dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+@media (max-width: 940px) {
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .work {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .work-links {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .work-num {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 48px 0 44px;
+  }
+  .hero-wall {
+    gap: 6px;
+  }
+  .hero-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .fact {
+    padding: 22px 14px;
+  }
+  .work {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 32px 0;
+  }
+  .work-side {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .work-meta br {
+    display: none;
+  }
+  .work-links {
+    grid-column: 1;
+  }
+  .work-links .btn {
+    flex: 1;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 940px) {

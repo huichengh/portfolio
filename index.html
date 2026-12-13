@@ -6,13 +6,13 @@
     <title>黄晖铖 · 作品集</title>
     <meta
       name="description"
-      content="黄晖铖的作品集：园智汇、苏果智选、Paper Hub 等 AI 应用与工具原型，以及按平台归档的素材库。"
+      content="黄晖铖的作品集：园智汇、苏果智选等 AI 原型，以及按生成工具分库归档的视频与插画素材。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="黄晖铖 · 作品集" />
     <meta
       property="og:description"
-      content="项目管理出身，把业务问题做成能跑的原型。"
+      content="项目管理出身，把业务流程写成能点开的 AI 原型。"
     />
     <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
@@ -44,20 +44,83 @@
       <!-- hero -->
       <section class="hero">
         <div class="wrap hero-grid">
-          <div>
+          <div class="hero-copy">
             <p class="eyebrow" data-enter>Portfolio · 2026</p>
             <h1 data-enter="2">黄晖铖</h1>
             <p class="hero-sub" data-enter="3">
-              项目管理出身，习惯先把流程想清楚，再动手把它做成能跑的东西。作品和素材会陆续整理到这里。
+              做过国企甲方的项目管理，七个工程项目从申报跟到验收结算。现在在河海大学读项目管理方向，把业务流程写成能点开的 AI 原型，也用 AI 工具做视频和插画。
             </p>
+            <div class="hero-actions" data-enter="3">
+              <a class="btn btn--solid" href="#work">看作品</a>
+              <a class="btn" href="#library">逛素材库</a>
+            </div>
             <div class="hero-links" data-enter="3">
               <a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a>
               <a href="https://github.com/huichengh" target="_blank" rel="noopener">github.com/huichengh</a>
             </div>
           </div>
 
-          <aside class="fact-card" data-enter="3">
-            <dl>
+          <div class="hero-wall" id="hero-wall" data-enter="3" aria-label="素材精选"></div>
+        </div>
+      </section>
+
+      <!-- 概况 -->
+      <section class="facts" aria-label="概况">
+        <div class="wrap facts-grid">
+          <div class="fact">
+            <span class="fact-num">7</span>
+            <span class="fact-label">个甲方工程项目，申报到结算</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">二等奖</span>
+            <span class="fact-label">江苏省研究生 AI 赋能企业管理大赛</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num" id="stat-assets">—</span>
+            <span class="fact-label">项素材，按生成工具分库</span>
+          </div>
+          <div class="fact fact--cert">
+            <img
+              src="works/badges/psm2.png"
+              alt="Professional Scrum Master II 认证标志"
+              width="64"
+              height="64"
+            />
+            <span class="fact-label">Professional Scrum Master II</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 作品 -->
+      <section class="section" id="work">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>作品</h2>
+            <p>都能直接点开用，源码在 GitHub。</p>
+          </div>
+
+          <div class="filters" id="filters" aria-label="按类型筛选" hidden></div>
+          <div class="works" id="projects" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 素材库 -->
+      <section class="section" id="library">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>素材库</h2>
+            <p>按生成工具分库归档，视频鼠标移上去才播放。</p>
+          </div>
+          <div class="lib-grid" id="libraries"></div>
+        </div>
+      </section>
+
+      <!-- 关于 -->
+      <section class="section" id="about">
+        <div class="wrap about-grid">
+          <div class="about-side">
+            <h2>关于</h2>
+            <dl class="about-meta">
               <div>
                 <dt>现居</dt>
                 <dd>南京</dd>
@@ -67,54 +130,11 @@
                 <dd>河海大学 · 工商管理（项目管理方向）</dd>
               </div>
               <div>
-                <dt>做过</dt>
-                <dd>国企甲方项目管理 · 7 个项目从申报到验收结算</dd>
-              </div>
-              <div>
-                <dt>认证</dt>
-                <dd class="cert">
-                  <img
-                    src="works/badges/psm2.png"
-                    alt="Professional Scrum Master II 认证标志"
-                    width="84"
-                    height="84"
-                  />
-                  <span>Professional Scrum Master II</span>
-                </dd>
+                <dt>之前</dt>
+                <dd>海丰县投资控股集团 · 项目管理专员</dd>
               </div>
             </dl>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 作品 -->
-      <section class="section" id="work">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>作品</h2>
-            <p>之后会陆续整理到这里。</p>
           </div>
-
-          <div class="filters" id="filters" aria-label="按类型筛选"></div>
-          <div class="grid" id="projects" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- 素材库 -->
-      <section class="section" id="library">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>素材库</h2>
-            <p>按生成平台分库归档，方便回找和对比。</p>
-          </div>
-          <div class="lib-grid" id="libraries"></div>
-        </div>
-      </section>
-
-      <!-- 关于 -->
-      <section class="section" id="about">
-        <div class="wrap about-grid">
-          <h2>关于</h2>
           <div class="prose">
             <p>
               2024 年 5 月到 2025 年 7 月，我在海丰县投资控股集团做项目管理专员，站在业主单位这一侧。手上过的是电力迁改、垦造水田、百千万工程这类项目，一共七个，从申报一直跟到验收结算。做甲方最难的不是排计划，是让设计、施工、监理、供电几方在同一个时间点上达成一致。
@@ -132,7 +152,7 @@
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.0</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v2.0.0</span></p>
         <div class="foot-links">
           <a href="mailto:huicheng_h@163.com">邮箱</a>
           <a href="https://github.com/huichengh" target="_blank" rel="noopener">GitHub</a>

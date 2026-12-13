@@ -377,6 +377,8 @@
       "mark": "P",
       "color": "#6B6152",
       "desc": "静态插画与图片素材，按系列归档。",
+      "note": "本库图片均由 AI 生成，使用 Midjourney 制作。",
+      "ai": true,
       "items": [
         {
           "title": "银发狼耳 · 黑色风衣",
@@ -442,6 +444,36 @@
           "title": "银白长发 · 蓝眼",
           "type": "image",
           "file": "library/pictures/arknights/arknights-11.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "雪中对剑 · 男女对峙",
+          "type": "image",
+          "file": "library/pictures/wuxia-snow/snow-01.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "蓝发精灵 · 雪中侧脸（水印版）",
+          "type": "image",
+          "file": "library/pictures/wuxia-snow/snow-02.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "蓝发精灵 · 雪中侧脸（无水印）",
+          "type": "image",
+          "file": "library/pictures/wuxia-snow/snow-03.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "月下江湖 · 满月长街",
+          "type": "image",
+          "file": "library/pictures/wuxia-snow/snow-04.webp",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "雪中红衣 · 拔剑",
+          "type": "image",
+          "file": "library/pictures/wuxia-snow/snow-05.webp",
           "date": "2026-12-13"
         }
       ]

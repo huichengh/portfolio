@@ -61,15 +61,18 @@ body.home {
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.hh-avatar {
+.hh-logo {
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(40, 70, 150, 0.18),
-    0 4px 12px -4px rgba(40, 70, 150, 0.5);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--hh-deep-grad);
+  box-shadow: 0 4px 12px -4px rgba(40, 70, 150, 0.55);
 }
 .hh-brand-text {
   font-size: 15px;
@@ -289,11 +292,11 @@ body.home {
 .hh-school {
   display: flex;
   align-items: center;
-  margin: 0 0 10px 2px;
+  margin: 0 0 12px;
 }
 .hh-school img {
-  width: 22px;
-  height: 22px;
+  width: 80px;
+  height: 80px;
   display: block;
 }
 
@@ -348,12 +351,28 @@ body.home {
   }
 }
 
+.hh-name-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hh-portrait {
+  width: clamp(56px, 5.2vw, 72px);
+  height: clamp(56px, 5.2vw, 72px);
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(40, 70, 150, 0.18),
+    0 8px 20px -8px rgba(40, 70, 150, 0.5);
+}
 .hh-name {
-  font-family: var(--serif);
+  margin: 0;
+  font-family: var(--font);
   font-size: clamp(42px, 5.9vw, 72px);
-  line-height: 1.08;
-  letter-spacing: 0.015em;
-  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
   background: linear-gradient(120deg, #10234d 8%, #284696 58%, #3b6ce6 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1371,8 +1390,11 @@ body.home {
   .hh-badges {
     grid-template-columns: 1fr;
   }
-  .hh-badge {
-    grid-column: auto;
+  /* span 2 / span 3 的优先级高于单类，必须逐个覆盖，否则隐式列把卡片挤成一排 */
+  .hh-badge,
+  .hh-badge:nth-child(4),
+  .hh-badge:nth-child(5) {
+    grid-column: 1 / -1;
   }
   .hh-case {
     grid-template-columns: 1fr;
@@ -1401,15 +1423,40 @@ body.home {
   .hh-nav .wrap {
     height: 60px;
   }
+  .hh-nav .wrap {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .hh-brand {
+    gap: 8px;
+    flex: none;
+  }
+  .hh-brand-text {
+    font-size: 14px;
+    white-space: nowrap;
+  }
   .hh-brand-text em {
     display: none;
   }
   .hh-links {
     gap: 0;
     font-size: 13px;
+    min-width: 0;
   }
   .hh-links a {
-    padding: 7px 9px;
+    padding: 7px 8px;
+    white-space: nowrap;
+  }
+  .hh-school img {
+    width: 64px;
+    height: 64px;
+  }
+  .hh-portrait {
+    width: 52px;
+    height: 52px;
+  }
+  .hh-name-row {
+    gap: 12px;
   }
   .hh-status {
     font-size: 10.5px;

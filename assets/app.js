@@ -144,7 +144,7 @@ async function initLibraryIndex() {
 
 /* ---------- 单个素材库 ---------- */
 
-function assetCard(item) {
+function assetCard(item, ai) {
   const src = item.file ? BASE + item.file : "";
   let media;
 
@@ -160,10 +160,12 @@ function assetCard(item) {
     media = `<span>${esc((item.type || "file").toUpperCase())}</span>`;
   }
 
+  const badge = ai ? `<span class="asset-ai">AI</span>` : "";
+
   const href = item.url || src || "#";
   return `
     <a class="asset" href="${esc(href)}" target="_blank" rel="noopener">
-      <div class="asset-media">${media}</div>
+      <div class="asset-media">${media}${badge}</div>
       <div class="asset-cap">
         <span class="asset-title">${esc(item.title)}</span>
         ${item.date ? `<span class="asset-date">${esc(item.date)}</span>` : ""}
@@ -190,6 +192,13 @@ async function initLibraryPage() {
   titleEl.textContent = lib.name;
   descEl.textContent = lib.desc;
 
+  if (lib.note) {
+    const note = document.createElement("p");
+    note.className = "lib-note";
+    note.textContent = lib.note;
+    descEl.after(note);
+  }
+
   const items = lib.items || [];
   if (items.length === 0) {
     grid.outerHTML = `
@@ -200,7 +209,7 @@ async function initLibraryPage() {
     return;
   }
 
-  grid.innerHTML = items.map(assetCard).join("");
+  grid.innerHTML = items.map((it) => assetCard(it, lib.ai)).join("");
   $("#count").textContent = `${items.length} 项`;
 
   // 视频默认不加载，指针进入卡片时才开始播，离开即停

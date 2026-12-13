@@ -626,6 +626,7 @@ p {
   border-color: var(--line-strong);
 }
 .asset-media {
+  position: relative;
   aspect-ratio: 1 / 1;
   background: var(--tile);
   display: grid;
@@ -634,6 +635,38 @@ p {
   font-family: var(--mono);
   font-size: 11px;
   overflow: hidden;
+}
+.asset-ai {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 4px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+}
+
+.lib-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lib-note::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  flex: none;
 }
 .asset-media img,
 .asset-media video {

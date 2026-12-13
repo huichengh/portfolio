@@ -24,6 +24,14 @@
       "color": "#A85D3A",
       "desc": "Google Flow 产出的素材，按项目归档。",
       "items": []
+    },
+    {
+      "slug": "gemini",
+      "name": "Gemini",
+      "mark": "G",
+      "color": "#3F6CB0",
+      "desc": "Gemini 产出的素材，按项目归档。",
+      "items": []
     }
   ]
 }

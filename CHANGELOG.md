@@ -8,6 +8,12 @@
 
 每次改动同时更新三处：本文件、`VERSION`、各页面页脚的 `vX.Y.Z`，并打同名 git tag。
 
+## 1.1.0 — 2026-12-13
+
+- 新增 Gemini 素材分库：`library/gemini/`，链接 `/library/gemini/`
+- 素材目录 `works/gemini/`
+- 素材库分库数量增至 4 个
+
 ## 1.0.0 — 2026-12-12
 
 - 作品展示库上线，GitHub Pages 托管

@@ -243,19 +243,19 @@ p {
 .cert {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 6px !important;
+  gap: 18px;
+  margin-top: 8px !important;
 }
 .cert img {
-  width: 56px;
-  height: 56px;
+  width: 84px;
+  height: 84px;
   flex: none;
   display: block;
 }
 .cert span {
   font-size: 14px;
-  line-height: 1.4;
-  max-width: 20ch;
+  line-height: 1.45;
+  max-width: 14ch;
 }
 
 /* ---------- section head ---------- */
@@ -551,7 +551,7 @@ p {
 
 .lib-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
 }
 

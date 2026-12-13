@@ -501,55 +501,55 @@ body.home {
   border: 1px solid rgba(255, 255, 255, 0.18);
   white-space: nowrap;
 }
-.hh-nodes {
+/* 极简指标行：无边框、无底块，只用极淡竖线分隔 */
+.hh-metrics {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 20px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.hh-nodes li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 9px 10px;
-  min-height: 62px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: background 0.2s ease, border-color 0.2s ease;
+.hh-metrics li {
+  padding: 0 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
 }
-.hh-nodes b {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.hh-metrics li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.hh-metrics b {
+  display: block;
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: #fff;
 }
-.hh-nodes li span {
+.hh-metrics span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hh-panel-flow {
+  margin: 16px 0 0;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.02em;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.6);
-}
-.hh-nodes li.is-done span {
-  color: #a7f3d0;
-}
-.hh-nodes li.is-active {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(147, 197, 253, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.22),
-    0 8px 20px -16px rgba(0, 0, 0, 0.9);
-}
-.hh-nodes li.is-active span {
-  color: #bfdbfe;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.42);
 }
 .hh-panel-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 18px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -1440,17 +1440,28 @@ body.home {
   .hh-panel-sub {
     font-size: 11px;
   }
-  .hh-nodes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+  .hh-metrics {
+    margin-top: 16px;
   }
-  .hh-nodes li {
-    min-height: 56px;
-    padding: 8px 9px;
+  .hh-metrics li {
+    padding: 0 11px;
+  }
+  .hh-metrics b {
+    font-size: 18px;
+  }
+  .hh-metrics span {
+    font-size: 9.5px;
+    white-space: normal;
+    overflow: visible;
+  }
+  .hh-panel-flow {
+    margin-top: 13px;
+    font-size: 9.5px;
   }
   .hh-panel-foot {
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 14px;
   }
   .hh-panel-foot > span {
     font-size: 10px;

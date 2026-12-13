@@ -66,41 +66,63 @@
           </div>
 
           <div class="hh-hero-side" data-enter="3">
-            <!-- 主展台：两个 AI 原型 -->
+            <!-- 原型控制台 -->
             <div class="hh-stage hh-glass" id="hh-stage">
-              <div class="hh-stage-tabs" role="tablist" aria-label="作品预览">
-                <button type="button" role="tab" id="tab-yzh" aria-controls="panel-yzh" aria-selected="true">01 园智汇</button>
-                <button type="button" role="tab" id="tab-sg" aria-controls="panel-sg" aria-selected="false" tabindex="-1">02 苏果智选</button>
+              <div class="hh-stage-head">
+                <span class="hh-live"><i class="hh-live-dot" aria-hidden="true"></i>LIVE PROTOTYPE</span>
+                <div class="hh-tabs" role="tablist" aria-label="作品预览">
+                  <button type="button" role="tab" id="tab-yzh" aria-controls="panel-yzh" aria-selected="true">01 园智汇</button>
+                  <button type="button" role="tab" id="tab-sg" aria-controls="panel-sg" aria-selected="false" tabindex="-1">02 苏果智选</button>
+                </div>
               </div>
+
               <div class="hh-stage-screen">
                 <div class="hh-panel" role="tabpanel" id="panel-yzh" aria-labelledby="tab-yzh">
-                  <p class="hh-panel-kicker">研究原型 / AI Agent · 产业园区供电迁改</p>
-                  <ol class="hh-flow">
-                    <li><b>01</b>立项</li>
-                    <li><b>02</b>风控</li>
-                    <li><b>03</b>材料</li>
-                    <li><b>04</b>结算</li>
+                  <div class="hh-panel-head">
+                    <div>
+                      <h3 class="hh-panel-title">园智汇 · 供电迁改多角色 AI Agent</h3>
+                      <p class="hh-panel-sub">产业园区供电迁改，从申报到结算都在一套单据链里</p>
+                    </div>
+                    <span class="hh-chip">Online</span>
+                  </div>
+                  <ol class="hh-nodes">
+                    <li class="is-done"><b>立项</b><span>✓ 已通过</span></li>
+                    <li class="is-active"><b>迁改风控</b><span>● AI 扫描</span></li>
+                    <li><b>材料到场</b><span>核验中</span></li>
+                    <li><b>结算闭环</b><span>8 质量门</span></li>
                   </ol>
-                  <p class="hh-metrics"><span><b>17</b> 业务域</span><span><b>15</b> 角色</span><span><b>198</b> 权限</span></p>
-                  <a class="hh-panel-link" href="https://smartpark-prototype.app.workbuddy.host/" target="_blank" rel="noopener">在线体验 ↗</a>
+                  <div class="hh-panel-foot">
+                    <span>17 业务域 · 15 角色 · 198 权限</span>
+                    <a href="https://smartpark-prototype.app.workbuddy.host/" target="_blank" rel="noopener">立即体验 ↗</a>
+                  </div>
                 </div>
+
                 <div class="hh-panel" role="tabpanel" id="panel-sg" aria-labelledby="tab-sg" hidden>
-                  <p class="hh-panel-kicker">AI 应用 / 零售 · 社区商超智能选品</p>
-                  <ul class="hh-models">
-                    <li><b>三级对比</b>品类 → 小类 → SKU</li>
-                    <li><b>Apriori</b>关联陈列</li>
-                    <li><b>ABC 模型</b>货架优化</li>
-                  </ul>
-                  <p class="hh-award">江苏省研究生 AI 赋能企业管理大赛 · 二等奖</p>
-                  <a class="hh-panel-link" href="https://suguo-assortment-ai.app.workbuddy.host/" target="_blank" rel="noopener">在线体验 ↗</a>
+                  <div class="hh-panel-head">
+                    <div>
+                      <h3 class="hh-panel-title">苏果智选 · 社区商超智能选品</h3>
+                      <p class="hh-panel-sub">华润苏果江宁黄金海岸广场店的品类结构与陈列优化</p>
+                    </div>
+                    <span class="hh-chip">🏆 二等奖</span>
+                  </div>
+                  <ol class="hh-nodes">
+                    <li class="is-done"><b>品类</b><span>✓ 已归并</span></li>
+                    <li class="is-active"><b>小类</b><span>● 关联扫描</span></li>
+                    <li><b>SKU 选品</b><span>ABC 排序</span></li>
+                    <li><b>货架优化</b><span>落地中</span></li>
+                  </ol>
+                  <div class="hh-panel-foot">
+                    <span>三级对比 · Apriori · ABC</span>
+                    <a href="https://suguo-assortment-ai.app.workbuddy.host/" target="_blank" rel="noopener">立即体验 ↗</a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- AIGC 视觉条 -->
-            <div class="hh-strip">
+            <!-- AIGC 视觉精选 -->
+            <div class="hh-strip hh-glass">
               <div class="hh-strip-head">
-                <span>AIGC 视觉</span>
+                <span>AIGC 视觉精选</span>
                 <a href="library/">全部 <span data-stat="total">69</span> 项 →</a>
               </div>
               <div class="hh-strip-grid" id="hh-strip">
@@ -148,31 +170,34 @@
           </div>
           <ul class="hh-badges">
             <li class="hh-badge hh-glass">
-              <img src="works/badges/psm2.png" alt="Professional Scrum Master II 认证标志" width="56" height="56" />
+              <span class="hh-badge-icon">
+                <img src="works/badges/psm2.png" alt="Professional Scrum Master II 认证标志" width="44" height="44" />
+              </span>
               <b>PSM II</b>
-              <span>Professional Scrum Master II</span>
+              <span class="hh-badge-note">Professional Scrum Master II</span>
             </li>
             <li class="hh-badge hh-glass">
               <a class="hh-badge-link" href="works/awards/jiangsu-ai-2026-second.jpg" target="_blank" rel="noopener">
-                <span class="hh-mark" aria-hidden="true">奖</span>
+                <span class="hh-badge-icon"><span class="hh-mark" aria-hidden="true">奖</span></span>
                 <b>省赛二等奖</b>
-                <span>江苏 AI 赋能管理大赛 · 查看证书 ↗</span>
+                <span class="hh-badge-note">江苏 AI 赋能管理大赛</span>
+                <span class="hh-badge-more">查看证书 ↗</span>
               </a>
             </li>
             <li class="hh-badge hh-glass">
-              <span class="hh-mark" aria-hidden="true">云</span>
+              <span class="hh-badge-icon"><span class="hh-mark" aria-hidden="true">云</span></span>
               <b>华为云云享专家</b>
-              <span>2020 – 今 · 技术社区</span>
+              <span class="hh-badge-note">2020 – 今 · 技术社区</span>
             </li>
             <li class="hh-badge hh-glass">
-              <span class="hh-mark" aria-hidden="true">NTU</span>
+              <span class="hh-badge-icon"><span class="hh-mark" aria-hidden="true">NTU</span></span>
               <b>南洋理工 NTU</b>
-              <span>AI 商业创新研修 · 结业</span>
+              <span class="hh-badge-note">AI 商业创新研修 · 结业</span>
             </li>
             <li class="hh-badge hh-glass">
-              <span class="hh-mark" aria-hidden="true">IoT</span>
+              <span class="hh-badge-icon"><span class="hh-mark" aria-hidden="true">IoT</span></span>
               <b>OSTA 高级</b>
-              <span>物联网高级操作员</span>
+              <span class="hh-badge-note">物联网高级操作员</span>
             </li>
           </ul>
         </div>
@@ -327,7 +352,7 @@
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v3.0.0</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v3.0.1</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>

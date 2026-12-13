@@ -45,30 +45,44 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
+    // 3 层：淡蓝填充 + 略深描边，白底上清晰可见但不抢字
     const layers = [
-      { amp: 16, len: 0.0052, speed: 0.00016, y: 0.62, a: 0.16, lw: 1.1 },
-      { amp: 26, len: 0.0036, speed: 0.00011, y: 0.74, a: 0.12, lw: 1.4 },
-      { amp: 38, len: 0.0024, speed: 0.00007, y: 0.86, a: 0.09, lw: 1.8 },
+      { amp: 16, len: 0.0052, speed: 0.00016, y: 0.58, fill: "rgba(40, 70, 150, 0.065)", stroke: "rgba(40, 70, 150, 0.24)" },
+      { amp: 26, len: 0.0036, speed: 0.00011, y: 0.72, fill: "rgba(59, 108, 230, 0.065)", stroke: "rgba(59, 108, 230, 0.22)" },
+      { amp: 38, len: 0.0024, speed: 0.00007, y: 0.86, fill: "rgba(40, 70, 150, 0.055)", stroke: "rgba(40, 70, 150, 0.2)" },
     ];
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       for (const L of layers) {
-        ctx.beginPath();
+        const pts = [];
         for (let x = 0; x <= w; x += 6) {
           const y =
             h * L.y +
             Math.sin(x * L.len + t * L.speed * 1000) * L.amp +
             Math.sin(x * L.len * 2.3 + t * L.speed * 1600) * (L.amp * 0.35);
-          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          pts.push([x, y]);
         }
+
+        // 填充到画布底部
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fillStyle = L.fill;
+        ctx.fill();
+
+        // 波峰描边，两端淡出
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
         const g = ctx.createLinearGradient(0, 0, w, 0);
-        g.addColorStop(0, `rgba(40,70,150,0)`);
-        g.addColorStop(0.35, `rgba(40,70,150,${L.a})`);
-        g.addColorStop(0.7, `rgba(59,108,230,${L.a * 0.9})`);
-        g.addColorStop(1, `rgba(40,70,150,0)`);
+        g.addColorStop(0, "rgba(40, 70, 150, 0)");
+        g.addColorStop(0.2, L.stroke);
+        g.addColorStop(0.72, L.stroke);
+        g.addColorStop(1, "rgba(40, 70, 150, 0)");
         ctx.strokeStyle = g;
-        ctx.lineWidth = L.lw;
+        ctx.lineWidth = 1.25;
         ctx.stroke();
       }
     };
@@ -206,10 +220,10 @@
             : l.ai
             ? "AI 图"
             : "图片";
-        const title = it.type === "image" && l.name ? `${it.title}` : it.title;
+        const title = it.title;
         return `
         <a class="hh-tile" href="${BASE}library/${esc(l.slug)}/" title="${esc(it.title)}">
-          <img src="${BASE}${esc(src)}" alt="${esc(it.title)}" loading="lazy" />
+          <img src="${BASE}${esc(src)}" alt="${esc(it.title)}" />
           <span class="hh-tile-tag">${esc(tag)}</span>
           <span class="hh-tile-title">${esc(title)}</span>
         </a>`;

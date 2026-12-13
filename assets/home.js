@@ -221,9 +221,9 @@
     // 图片优先取带 AI 标记的库
     imgs.sort((a, b) => Number(!b.l.ai) - Number(!a.l.ai));
 
-    // 视频与图片交替排成一池，轮放用（各取 8 条，免得一直放同一批写真）
+    // 视频与图片交替排成一池：随机轮播，取全部素材
     const pool = [];
-    for (let k = 0; k < 8; k++) {
+    for (let k = 0; k < Math.max(vids.length, imgs.length); k++) {
       if (vids[k]) pool.push(vids[k]);
       if (imgs[k]) pool.push(imgs[k]);
     }
@@ -249,26 +249,38 @@
     };
 
     const per = Math.min(3, pool.length);
-    const paint = (start) => {
-      box.innerHTML = Array.from({ length: per }, (_, k) =>
-        tile(pool[(start + k) % pool.length])
-      ).join("");
+    const paint = (ids) => {
+      box.innerHTML = ids.map((k) => tile(pool[k])).join("");
     };
-    paint(0);
+    // 从池子里随机取 n 个互不重复、且不在 exclude 里的下标
+    const pickFrom = (n, exclude) => {
+      const used = new Set(exclude);
+      const out = [];
+      let guard = 0;
+      while (out.length < n && guard++ < 300) {
+        const k = Math.floor(Math.random() * pool.length);
+        if (!used.has(k)) {
+          used.add(k);
+          out.push(k);
+        }
+      }
+      return out;
+    };
+
+    let ids = pickFrom(per, []);
+    paint(ids);
 
     // 静态降级：减少动效偏好、或素材不足一屏
     if (reduce || pool.length <= per) return;
 
-    // 预取下一屏，轮放时不闪白
-    const prefetch = (start) => {
-      for (let k = 0; k < per; k++) {
-        const p = pool[(start + k) % pool.length];
+    const prefetch = (list) => {
+      list.forEach((k) => {
+        const p = pool[k];
         const im = new Image();
         im.src = BASE + (p.it.poster || p.it.file);
-      }
+      });
     };
 
-    let idx = 0;
     let timer = 0;
     let busy = false;
     let hovered = false;
@@ -278,11 +290,13 @@
     const swap = () => {
       if (busy || hovered) return;
       busy = true;
-      prefetch(idx + 1);
+      // 整体左移一格，最右边补一张随机素材（不与当前三张重复）
+      const next = [...ids.slice(1), ...pickFrom(1, ids)];
+      prefetch(next);
       box.classList.add("is-out");
       setTimeout(() => {
-        idx = (idx + 1) % pool.length;
-        paint(idx);
+        ids = next;
+        paint(ids);
         box.classList.remove("is-out");
         box.classList.add("is-in");
         void box.offsetWidth;

@@ -177,6 +177,8 @@ async function initHome() {
 /* ---------- 素材库总览 ---------- */
 
 async function initLibraryIndex() {
+  // 首页由 home.js 渲染，这里跳过
+  if (document.body.classList.contains("home")) return;
   const grid = $("#libraries");
   if (!grid) return;
   const data = await loadJSON("data/library.json");

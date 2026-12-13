@@ -1,0 +1,370 @@
+/* ============================================================
+   home.js — 首页交互与渲染（仅 index.html）
+   ============================================================ */
+
+(() => {
+  const BASE = document.body.dataset.base || "";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+
+  const cache = {};
+  const loadJSON = (p) => {
+    if (!cache[p]) {
+      cache[p] = fetch(BASE + p, { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`${p} ${r.status}`);
+        return r.json();
+      });
+    }
+    return cache[p];
+  };
+
+  /* ---------- 蓝色波纹 canvas ---------- */
+
+  function waves() {
+    const cv = $("#hh-waves");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    let w = 0, h = 0, raf = 0, t = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const box = cv.parentElement.getBoundingClientRect();
+      w = box.width;
+      h = box.height;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = w + "px";
+      cv.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const layers = [
+      { amp: 16, len: 0.0052, speed: 0.00016, y: 0.62, a: 0.16, lw: 1.1 },
+      { amp: 26, len: 0.0036, speed: 0.00011, y: 0.74, a: 0.12, lw: 1.4 },
+      { amp: 38, len: 0.0024, speed: 0.00007, y: 0.86, a: 0.09, lw: 1.8 },
+    ];
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const L of layers) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const y =
+            h * L.y +
+            Math.sin(x * L.len + t * L.speed * 1000) * L.amp +
+            Math.sin(x * L.len * 2.3 + t * L.speed * 1600) * (L.amp * 0.35);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, `rgba(40,70,150,0)`);
+        g.addColorStop(0.35, `rgba(40,70,150,${L.a})`);
+        g.addColorStop(0.7, `rgba(59,108,230,${L.a * 0.9})`);
+        g.addColorStop(1, `rgba(40,70,150,0)`);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = L.lw;
+        ctx.stroke();
+      }
+    };
+
+    const tick = () => {
+      t += 16;
+      draw();
+      raf = requestAnimationFrame(tick);
+    };
+
+    resize();
+    if (reduce) {
+      draw();
+      return;
+    }
+    tick();
+    window.addEventListener("resize", () => { resize(); if (reduce) draw(); }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (!reduce) tick();
+    });
+  }
+
+  /* ---------- 玻璃卡：鼠标聚光灯 ---------- */
+
+  function spotlight() {
+    if (!fine) return;
+    document.addEventListener("pointermove", (ev) => {
+      const card = ev.target.closest(".hh-glass");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+      card.style.setProperty("--my", `${ev.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  /* ---------- 主展台 3D 倾斜 ---------- */
+
+  function tilt() {
+    const el = $("#hh-stage");
+    if (!el || !fine || reduce) return;
+    let raf = 0;
+    const reset = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("pointermove", (ev) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width - 0.5;
+        const py = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform =
+          `perspective(900px) rotateX(${(-py * 6).toFixed(2)}deg)` +
+          ` rotateY(${(px * 7).toFixed(2)}deg) translateY(-2px)`;
+      });
+    });
+    el.addEventListener("pointerleave", reset);
+    el.addEventListener("pointercancel", reset);
+  }
+
+  /* ---------- 展台 Tab ---------- */
+
+  function tabs() {
+    const stage = $("#hh-stage");
+    if (!stage) return;
+    const btns = $$('[role="tab"]', stage);
+    const panels = $$('[role="tabpanel"]', stage);
+    const select = (idx) => {
+      btns.forEach((b, i) => {
+        const on = i === idx;
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener("click", () => select(i));
+      b.addEventListener("keydown", (ev) => {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+        ev.preventDefault();
+        const next = (i + (ev.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length;
+        select(next);
+        btns[next].focus();
+      });
+    });
+  }
+
+  /* ---------- 统计数字 ---------- */
+
+  function fillStats(libs) {
+    const items = libs.flatMap((l) => l.items || []);
+    const s = {
+      total: items.length,
+      video: items.filter((i) => i.type === "video").length,
+      image: items.filter((i) => i.type === "image").length,
+    };
+    $$("[data-stat]").forEach((el) => {
+      const v = s[el.dataset.stat];
+      if (v != null) el.textContent = v;
+    });
+  }
+
+  /* ---------- AIGC 视觉条 ---------- */
+
+  function renderStrip(libs) {
+    const box = $("#hh-strip");
+    if (!box) return;
+    const withCount = libs.filter((l) => (l.items || []).length);
+    const vids = [];
+    const imgs = [];
+    for (const l of withCount) {
+      for (const it of l.items) {
+        if (it.type === "video" && it.poster) vids.push({ it, l });
+        if (it.type === "image" && it.file) imgs.push({ it, l });
+      }
+    }
+    // 宣传片、MV 优先，其次短片
+    const rank = { 宣传片: 0, MV: 1, 短片: 2, 写真: 3 };
+    vids.sort((a, b) => (rank[a.it.category] ?? 9) - (rank[b.it.category] ?? 9));
+    // 图片优先取带 AI 标记的库
+    imgs.sort((a, b) => Number(!b.l.ai) - Number(!a.l.ai));
+
+    const picks = [vids[0], vids[1], imgs[0]].filter(Boolean);
+    if (!picks.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = picks
+      .map(({ it, l }) => {
+        const src = it.poster || it.file;
+        const tag =
+          it.type === "video"
+            ? `▶ ${it.duration || "视频"}`
+            : l.ai
+            ? "AI 图"
+            : "图片";
+        const title = it.type === "image" && l.name ? `${it.title}` : it.title;
+        return `
+        <a class="hh-tile" href="${BASE}library/${esc(l.slug)}/" title="${esc(it.title)}">
+          <img src="${BASE}${esc(src)}" alt="${esc(it.title)}" loading="lazy" />
+          <span class="hh-tile-tag">${esc(tag)}</span>
+          <span class="hh-tile-title">${esc(title)}</span>
+        </a>`;
+      })
+      .join("");
+  }
+
+  /* ---------- 作品 Case Study ---------- */
+
+  function visualFor(p) {
+    const slug = p.slug || "";
+    if (slug.includes("smartpark")) {
+      return {
+        tag: "研究原型 / AI Agent",
+        pipe: ["立项", "风控", "材料", "结算"],
+        stats: [["17", "业务域"], ["15", "角色 RBAC"], ["198", "权限"]],
+      };
+    }
+    if (slug.includes("suguo")) {
+      return {
+        tag: "AI 应用 / 零售",
+        pipe: ["品类", "小类", "SKU 选品", "货架优化"],
+        stats: [["三级", "对比"], ["Apriori", "关联"], ["ABC", "分类"]],
+        note: "省赛二等奖",
+      };
+    }
+    return {
+      tag: p.kicker || "作品",
+      pipe: (p.stack || []).slice(0, 4),
+      stats: [],
+    };
+  }
+
+  function renderCases(data) {
+    const box = $("#projects");
+    if (!box) return;
+    const list = data.projects || [];
+    if (!list.length) {
+      box.innerHTML = `<div class="empty"><strong>作品还在整理</strong>之后会陆续放上来。</div>`;
+      return;
+    }
+    box.innerHTML = list
+      .map((p) => {
+        const v = visualFor(p);
+        const pipe = (v.pipe || [])
+          .map((s, i) => `<li><span>${esc(s)}</span></li>`)
+          .join("");
+        const stats = (v.stats || [])
+          .map(([n, k]) => `<span><b>${esc(n)}</b>${esc(k)}</span>`)
+          .join("");
+        const links = (p.links || [])
+          .filter((l) => l.url)
+          .map((l) => {
+            const href = /^https?:|^mailto:/i.test(l.url) ? l.url : BASE + l.url;
+            return `<a class="hh-btn${l.solid ? " hh-btn--primary" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(l.label)}${l.solid ? " ↗" : ""}</a>`;
+          })
+          .join("");
+        const stack = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("");
+        const award = p.award
+          ? `<span class="hh-award-chip">${esc(p.award)}</span>`
+          : "";
+        return `
+        <article class="hh-case hh-glass" data-cat="${esc(p.category)}">
+          <div class="hh-case-visual">
+            <p class="hh-case-tag">${esc(p.num)} / ${esc(p.kicker || "")}</p>
+            <ol class="hh-case-pipe">${pipe}</ol>
+            <div class="hh-case-stats">${stats}</div>
+          </div>
+          <div class="hh-case-body">
+            <h3>${esc(p.title)}</h3>
+            ${award}
+            <p>${esc(p.summary)}</p>
+            <div class="stack">${stack}</div>
+            <div class="hh-case-links">${links}</div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  /* ---------- 素材库 ---------- */
+
+  function thumbOf(it) {
+    if (it.type === "image" && it.file) return it.file;
+    if (it.type === "video" && it.poster) return it.poster;
+    return "";
+  }
+
+  function renderLibs(libs) {
+    const box = $("#libraries");
+    if (!box) return;
+    const filled = libs.filter((l) => (l.items || []).length);
+    const empty = libs.filter((l) => !(l.items || []).length);
+
+    box.innerHTML = filled
+      .map((l) => {
+        const items = l.items || [];
+        const n = items.length;
+        const vids = items.filter((i) => i.type === "video").length;
+        const pics = items.filter((i) => i.type === "image").length;
+        const thumbs = [...new Set(items.map(thumbOf).filter(Boolean))].slice(0, 3);
+        const detail = [
+          vids ? `视频 ${vids}` : "",
+          pics ? `图片 ${pics}` : "",
+        ].filter(Boolean).join(" · ");
+        return `
+        <a class="hh-lib hh-glass" href="${BASE}library/${esc(l.slug)}/">
+          <span class="hh-lib-thumbs">${thumbs
+            .map((s) => `<img src="${BASE}${esc(s)}" alt="" loading="lazy" />`)
+            .join("")}</span>
+          <span class="hh-lib-body">
+            <span class="hh-lib-title">
+              <span class="hh-lib-mark" style="background:${esc(l.color)}">${esc(l.mark)}</span>
+              ${esc(l.name)}
+            </span>
+            <span class="hh-lib-desc">${esc(l.desc)}</span>
+            <span class="hh-lib-meta">
+              <span><b>${n}</b> 项${detail ? " · " + detail : ""}</span>
+              <span>进入 →</span>
+            </span>
+          </span>
+        </a>`;
+      })
+      .join("");
+
+    const pending = $("#lib-pending");
+    if (pending) {
+      if (empty.length) {
+        pending.innerHTML = `<b>整理归档中：</b>${empty.map((l) => esc(l.name)).join(" · ")}`;
+        pending.hidden = false;
+      } else {
+        pending.hidden = true;
+        pending.textContent = "";
+      }
+    }
+  }
+
+  /* ---------- 启动 ---------- */
+
+  waves();
+  spotlight();
+  tilt();
+  tabs();
+
+  Promise.all([loadJSON("data/library.json"), loadJSON("data/projects.json")])
+    .then(([lib, proj]) => {
+      const libs = lib.libraries || [];
+      fillStats(libs);
+      renderStrip(libs);
+      renderLibs(libs);
+      renderCases(proj);
+    })
+    .catch((e) => {
+      console.error(e);
+      const box = $("#projects");
+      if (box) box.innerHTML = `<div class="empty"><strong>内容没加载出来</strong>刷新一次试试。</div>`;
+    });
+})();

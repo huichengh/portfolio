@@ -10,233 +10,324 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="黄晖铖 · 作品集" />
-    <meta
-      property="og:description"
-      content="项目管理出身，把业务流程写成能点开的 AI 原型。"
-    />
-    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
+    <meta property="og:description" content="工程项目管理 × AI 原型构建 × AIGC 视觉创作。" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4d3e'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310234D'/%3E%3Cstop offset='1' stop-color='%23284696'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/home.css" />
   </head>
 
-  <body data-base="">
+  <body class="home" data-base="">
     <a class="skip" href="#main">跳到主要内容</a>
 
-    <header class="site-head">
+    <header class="site-head hh-nav">
       <div class="wrap">
-        <a class="brand" href="./">
-          黄晖铖 <span>Portfolio</span>
+        <a class="hh-brand" href="./">
+          <span class="hh-logo" aria-hidden="true">H</span>
+          <span class="hh-brand-text">黄晖铖 <em>/ PORTFOLIO</em></span>
         </a>
-        <nav class="site-nav" aria-label="主导航">
+        <nav class="hh-links" aria-label="主导航">
           <a href="#work">作品</a>
           <a href="#library">素材库</a>
           <a href="#about">关于</a>
-          <a href="https://github.com/huichengh" target="_blank" rel="noopener">GitHub</a>
+          <a class="hh-pill" href="https://github.com/huichengh" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <!-- hero -->
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow" data-enter>Portfolio · 2026</p>
-            <h1 data-enter="2">黄晖铖</h1>
-            <p class="hero-sub" data-enter="3">
-              做过国企甲方的项目管理，七个工程项目从申报跟到验收结算。现在在河海大学读项目管理方向，把业务流程写成能点开的 AI 原型，也用 AI 工具做视频和插画。
+      <!-- 首屏 -->
+      <section class="hh-hero">
+        <canvas class="hh-waves" id="hh-waves" aria-hidden="true"></canvas>
+        <div class="wrap hh-hero-grid">
+          <div class="hh-hero-copy">
+            <p class="hh-status" data-enter>
+              <span class="hh-pulse" aria-hidden="true"></span>
+              河海大学 MBA '27 <i aria-hidden="true">|</i> PORTFOLIO · 2026
             </p>
-            <div class="hero-actions" data-enter="3">
-              <a class="btn btn--solid" href="#work">看作品</a>
-              <a class="btn" href="#library">逛素材库</a>
+            <h1 class="hh-name" data-enter="2">黄晖铖</h1>
+            <p class="hh-role" data-enter="2">工程项目管理 × AI 原型构建 × AIGC 视觉创作</p>
+            <p class="hh-intro" data-enter="3">
+              在国企甲方跟过 7 个政府投资项目，从申报到竣工结算。现在把这些工程流程写成能点开的 AI 原型，也用 AI 工具做视频和插画。
+            </p>
+            <div class="hh-cta" data-enter="3">
+              <a class="hh-btn hh-btn--primary" href="#work">探索 AI 作品 →</a>
+              <a class="hh-btn" href="#library">逛素材库 <span class="hh-count" data-stat="total">69</span></a>
             </div>
-            <div class="hero-links" data-enter="3">
-              <a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a>
-              <a href="https://github.com/huichengh" target="_blank" rel="noopener">github.com/huichengh</a>
-            </div>
+            <ul class="hh-quick" data-enter="3">
+              <li><a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a></li>
+              <li><a href="https://github.com/huichengh" target="_blank" rel="noopener">github.com/huichengh</a></li>
+              <li>南京 · PSM II</li>
+            </ul>
           </div>
 
-          <div class="hero-wall" id="hero-wall" data-enter="3" aria-label="素材精选"></div>
+          <div class="hh-hero-side" data-enter="3">
+            <!-- 主展台：两个 AI 原型 -->
+            <div class="hh-stage hh-glass" id="hh-stage">
+              <div class="hh-stage-tabs" role="tablist" aria-label="作品预览">
+                <button type="button" role="tab" id="tab-yzh" aria-controls="panel-yzh" aria-selected="true">01 园智汇</button>
+                <button type="button" role="tab" id="tab-sg" aria-controls="panel-sg" aria-selected="false" tabindex="-1">02 苏果智选</button>
+              </div>
+              <div class="hh-stage-screen">
+                <div class="hh-panel" role="tabpanel" id="panel-yzh" aria-labelledby="tab-yzh">
+                  <p class="hh-panel-kicker">研究原型 / AI Agent · 产业园区供电迁改</p>
+                  <ol class="hh-flow">
+                    <li><b>01</b>立项</li>
+                    <li><b>02</b>风控</li>
+                    <li><b>03</b>材料</li>
+                    <li><b>04</b>结算</li>
+                  </ol>
+                  <p class="hh-metrics"><span><b>17</b> 业务域</span><span><b>15</b> 角色</span><span><b>198</b> 权限</span></p>
+                  <a class="hh-panel-link" href="https://smartpark-prototype.app.workbuddy.host/" target="_blank" rel="noopener">在线体验 ↗</a>
+                </div>
+                <div class="hh-panel" role="tabpanel" id="panel-sg" aria-labelledby="tab-sg" hidden>
+                  <p class="hh-panel-kicker">AI 应用 / 零售 · 社区商超智能选品</p>
+                  <ul class="hh-models">
+                    <li><b>三级对比</b>品类 → 小类 → SKU</li>
+                    <li><b>Apriori</b>关联陈列</li>
+                    <li><b>ABC 模型</b>货架优化</li>
+                  </ul>
+                  <p class="hh-award">江苏省研究生 AI 赋能企业管理大赛 · 二等奖</p>
+                  <a class="hh-panel-link" href="https://suguo-assortment-ai.app.workbuddy.host/" target="_blank" rel="noopener">在线体验 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- AIGC 视觉条 -->
+            <div class="hh-strip">
+              <div class="hh-strip-head">
+                <span>AIGC 视觉</span>
+                <a href="library/">全部 <span data-stat="total">69</span> 项 →</a>
+              </div>
+              <div class="hh-strip-grid" id="hh-strip">
+                <span class="hh-tile hh-skel"></span>
+                <span class="hh-tile hh-skel"></span>
+                <span class="hh-tile hh-skel"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- 概况 -->
-      <section class="facts" aria-label="概况">
-        <div class="wrap facts-grid">
-          <div class="fact">
-            <span class="fact-num">7</span>
-            <span class="fact-label">个甲方工程项目，申报到结算</span>
+      <section class="hh-facts" aria-label="概况">
+        <div class="wrap hh-facts-grid">
+          <div class="hh-fact hh-glass">
+            <span class="hh-fact-tag">01 · 工程实战</span>
+            <span class="hh-fact-num">7 个项目</span>
+            <span class="hh-fact-note">国企甲方全周期，申报到结算</span>
           </div>
-          <div class="fact">
-            <span class="fact-num">二等奖</span>
-            <span class="fact-label">江苏省研究生 AI 赋能企业管理大赛</span>
+          <div class="hh-fact hh-glass">
+            <span class="hh-fact-tag">02 · 省级奖项</span>
+            <span class="hh-fact-num">二等奖</span>
+            <span class="hh-fact-note">江苏省研究生 AI 赋能管理大赛</span>
           </div>
-          <div class="fact">
-            <span class="fact-num" id="stat-assets">—</span>
-            <span class="fact-label">项素材，按生成工具分库</span>
+          <div class="hh-fact hh-glass">
+            <span class="hh-fact-tag">03 · 国际认证</span>
+            <span class="hh-fact-num">PSM II</span>
+            <span class="hh-fact-note">Professional Scrum Master II</span>
           </div>
-          <div class="fact fact--cert">
-            <img
-              src="works/badges/psm2.png"
-              alt="Professional Scrum Master II 认证标志"
-              width="64"
-              height="64"
-            />
-            <span class="fact-label">Professional Scrum Master II</span>
+          <div class="hh-fact hh-glass">
+            <span class="hh-fact-tag">04 · AIGC 归档</span>
+            <span class="hh-fact-num"><span data-stat="total">69</span> 项素材</span>
+            <span class="hh-fact-note">视频 <span data-stat="video">19</span> + 图片 <span data-stat="image">50</span>，分库管理</span>
           </div>
+        </div>
+      </section>
+
+      <!-- 认证与荣誉 -->
+      <section class="hh-section hh-badges-sec" id="badges" aria-labelledby="badges-h">
+        <div class="wrap">
+          <div class="hh-head">
+            <p class="hh-eyebrow">CREDENTIALS</p>
+            <h2 id="badges-h">认证与荣誉</h2>
+          </div>
+          <ul class="hh-badges">
+            <li class="hh-badge hh-glass">
+              <img src="works/badges/psm2.png" alt="Professional Scrum Master II 认证标志" width="56" height="56" />
+              <b>PSM II</b>
+              <span>Professional Scrum Master II</span>
+            </li>
+            <li class="hh-badge hh-glass">
+              <a class="hh-badge-link" href="works/awards/jiangsu-ai-2026-second.jpg" target="_blank" rel="noopener">
+                <span class="hh-mark" aria-hidden="true">奖</span>
+                <b>省赛二等奖</b>
+                <span>江苏 AI 赋能管理大赛 · 查看证书 ↗</span>
+              </a>
+            </li>
+            <li class="hh-badge hh-glass">
+              <span class="hh-mark" aria-hidden="true">云</span>
+              <b>华为云云享专家</b>
+              <span>2020 – 今 · 技术社区</span>
+            </li>
+            <li class="hh-badge hh-glass">
+              <span class="hh-mark" aria-hidden="true">NTU</span>
+              <b>南洋理工 NTU</b>
+              <span>AI 商业创新研修 · 结业</span>
+            </li>
+            <li class="hh-badge hh-glass">
+              <span class="hh-mark" aria-hidden="true">IoT</span>
+              <b>OSTA 高级</b>
+              <span>物联网高级操作员</span>
+            </li>
+          </ul>
         </div>
       </section>
 
       <!-- 作品 -->
-      <section class="section" id="work">
+      <section class="hh-section hh-alt" id="work" aria-labelledby="work-h">
         <div class="wrap">
-          <div class="section-head">
-            <h2>作品</h2>
+          <div class="hh-head">
+            <p class="hh-eyebrow">CASE STUDIES</p>
+            <h2 id="work-h">核心作品</h2>
             <p>都能直接点开用，源码在 GitHub。</p>
           </div>
-
-          <div class="filters" id="filters" aria-label="按类型筛选" hidden></div>
-          <div class="works" id="projects" aria-live="polite"></div>
+          <div class="hh-cases" id="projects" aria-live="polite">
+            <div class="hh-case hh-glass hh-skel-case"></div>
+            <div class="hh-case hh-glass hh-skel-case"></div>
+          </div>
         </div>
       </section>
 
       <!-- 素材库 -->
-      <section class="section" id="library">
+      <section class="hh-section" id="library" aria-labelledby="lib-h">
         <div class="wrap">
-          <div class="section-head">
-            <h2>素材库</h2>
+          <div class="hh-head">
+            <p class="hh-eyebrow">AIGC ARCHIVE</p>
+            <h2 id="lib-h">素材库</h2>
             <p>按生成工具分库归档，视频鼠标移上去才播放。</p>
           </div>
-          <div class="lib-grid" id="libraries"></div>
+          <div class="hh-libs" id="libraries">
+            <div class="hh-lib hh-glass hh-skel-lib"></div>
+            <div class="hh-lib hh-glass hh-skel-lib"></div>
+          </div>
+          <p class="hh-pending" id="lib-pending" hidden></p>
         </div>
       </section>
 
       <!-- 关于 -->
-      <section class="section" id="about">
-        <div class="wrap about-grid">
-          <div class="about-side">
-            <h2>关于</h2>
-            <dl class="about-meta">
-              <div>
-                <dt>现居</dt>
-                <dd>南京</dd>
-              </div>
-              <div>
-                <dt>在读</dt>
-                <dd>河海大学 · 工商管理硕士（项目管理方向），2027 届</dd>
-              </div>
-              <div>
-                <dt>之前</dt>
-                <dd>海丰县投资控股集团 · 项目管理专员（业主单位）</dd>
-              </div>
-              <div>
-                <dt>背景</dt>
-                <dd>计算机本科 → 管理硕士</dd>
-              </div>
-              <div>
-                <dt>联系</dt>
-                <dd><a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a></dd>
-              </div>
-            </dl>
-          </div>
-          <div class="prose">
-            <p>
-              2024 年 5 月至 2025 年 7 月，我在海丰县投资控股集团担任项目管理专员，站在业主（甲方）视角，全周期跟进了 7 个政府投资项目，涵盖电力迁改、垦造水田、“百千万工程”及公益基建，从前期申报一路推进至竣工结算。甲方团队人手精简，却要横向对接主管部门与十余家参建单位，在设计、施工、监理、供电各自不同的节奏中拉齐进度。期间，我牵头组织了专家评审、图纸会审与竣工验收，负责纪要输出与决议闭环；同时统筹了从可研、报建审批、图纸、变更洽商到结算的整条工程档案链。
-            </p>
-            <p>
-              印象最深的是某产业园区的供电迁改项目。面对停电窗口审批严、既有管线交叉复杂、园区企业忌惮停产等痛点，我将风险归类为停电审批、管线交叉、企业配合三类，并提前配齐预案；三方会审时逐段核图，停电计划采取错峰安排并提前公示。施工中现场果真出现管线走向与图纸不符的情况，当天即完成方案调整，最终实现零事故、按期交付。另一次在校园周边道路项目中，一根红线外的电线杆侵占了路面，同事认为超出范围可以不管。我赴现场取证并查阅道路安全规范，先与供电部门沟通可行性，再提交书面汇报，最终推动领导批准将其纳入迁改范围，在交付前彻底消除了安全隐患。
-            </p>
-            <p>
-              2025 年 9 月，我进入河海大学攻读工商管理（项目管理方向）。我的研究课题《基于 AI Agent 的产业园区供电迁改项目管理研究》，正是脱胎于这段甲方实战：先将申报至结算的全流程拆解为 WBS，再将停电窗口、多方接口、征迁青赔、设计变更等高频风险逐一结构化。随后，我将课题落地为可运行的原型系统「园智汇」——按 17 个业务域拆分工作包与里程碑，先确立 DoD（完成标准）与 8 道自动化质量门禁再启动开发，并梳理出 15 类角色与 198 项操作权限，明确“AI 执行低风险动作、人工审批高风险动作”的边界。实现环节我借助了 AI 编程助手，而需求定义、排期推进、验收标准与质量门禁均由我主导把控。
-            </p>
-            <p>
-              此外，我的另一项作品「苏果智选」获得了首届江苏省研究生“人工智能赋能企业管理场景应用设计”大赛二等奖。2026 年 7 月，我赴南洋理工大学参加了全英文授课的“AI 前沿与商业创新”研修项目并顺利结业。
-            </p>
-            <p>
-              技术背景上，我本科攻读计算机，代码能力靠自学打底，因此既能听懂研发语言，也习惯亲自动手验证想法。目前做出的原型虽谈不上工程完备，但从业务到技术的每个环节我都亲手跑通了一遍。工作学习之外，我坚持最久的两件事，一是持续学习，二是健身。
-            </p>
-          </div>
-        </div>
-
-        <div class="wrap about-more">
-          <div class="about-block">
-            <h3>经历</h3>
-            <ol class="timeline">
-              <li>
-                <span class="tl-time">2025.09 – 2027.06</span>
-                <strong>河海大学（211）</strong>
-                <span>工商管理硕士 · 项目管理方向。硕士研究生二等奖学金，GPA 86.75，专业前 10%。</span>
-              </li>
-              <li>
-                <span class="tl-time">2024.05 – 2025.07</span>
-                <strong>海丰县投资控股集团</strong>
-                <span>项目管理专员（国企 · 业主单位）。7 个政府投资项目，申报到竣工结算。</span>
-              </li>
-              <li>
-                <span class="tl-time">2019.09 – 2021.06</span>
-                <strong>广东白云学院</strong>
-                <span>计算机科学与技术 · 本科。GPA 3.58，专业前 10%。</span>
-              </li>
-            </ol>
-          </div>
-
-          <div class="about-block">
-            <h3>获奖与研修</h3>
-            <ul class="plain">
-              <li><span class="tl-time">2026.09 – 2026.11</span>首届江苏省研究生「人工智能赋能企业管理场景应用设计」大赛 · 二等奖</li>
-              <li><span class="tl-time">2026.07</span>南洋理工大学 AI 前沿探索与商业创新领导力研修 · 结业</li>
-              <li><span class="tl-time">2026.02</span>河海大学「天生我财」商业企划大赛 · 校级三等奖</li>
-              <li><span class="tl-time">2025.11</span>江苏省研究生工商管理案例大赛（校赛）· 二等奖</li>
-              <li><span class="tl-time">2020 – 今</span>华为云云享专家，参与社区活动的用户对接和流程跟进</li>
-            </ul>
-          </div>
-
-          <div class="about-block">
-            <h3>认证与方法</h3>
-            <ul class="plain">
-              <li><span class="tl-time">认证</span>Professional Scrum Master II（PSM II）、OSTA 物联网高级操作员</li>
-              <li><span class="tl-time">项目管理</span>瀑布 / Scrum / 混合式；WBS 拆解、里程碑、风险预案、DoD 质量门禁、变更管理</li>
-              <li><span class="tl-time">分析</span>市场调研、SWOT / PEST、成本收益测算、商业计划书与路演</li>
-              <li><span class="tl-time">工具</span>Excel、PPT、JIRA、飞书多维表格；用 AI 工具做纪要、台账和原型</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="wrap about-tools">
-          <h3>会用的工具</h3>
-          <dl class="tools">
-            <div class="tools-row">
-              <dt>对话与编程</dt>
-              <dd>
-                <span>Claude</span><span>ChatGPT</span><span>Codex</span><span>Gemini</span><span>Antigravity</span><span>DeepSeek</span><span>Trae</span><span>Coze</span><span>Grok</span><span>HY4</span><span>WorkBuddy</span><span>MiniMax</span>
-              </dd>
+      <section class="hh-section hh-alt" id="about" aria-labelledby="about-h">
+        <div class="wrap hh-about">
+          <aside class="hh-about-side">
+            <div class="hh-card hh-glass">
+              <p class="hh-eyebrow">ABOUT</p>
+              <h2 id="about-h">关于我</h2>
+              <dl class="hh-meta">
+                <div><dt>现居</dt><dd>南京</dd></div>
+                <div><dt>在读</dt><dd>河海大学 · 工商管理硕士（项目管理方向），2027 届</dd></div>
+                <div><dt>之前</dt><dd>海丰县投资控股集团 · 项目管理专员（业主单位）</dd></div>
+                <div><dt>背景</dt><dd>计算机本科 → 管理硕士</dd></div>
+                <div><dt>联系</dt><dd><a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a></dd></div>
+              </dl>
             </div>
-            <div class="tools-row">
-              <dt>生图</dt>
-              <dd><span>Midjourney</span></dd>
-            </div>
-            <div class="tools-row">
-              <dt>视频</dt>
-              <dd>
-                <span>Muse</span><span>Happywan</span><span>LibTV</span><span>Google Flow</span><span>Seedance</span>
-              </dd>
-            </div>
-            <div class="tools-row">
-              <dt>建模</dt>
-              <dd><span>Blender</span></dd>
-            </div>
-          </dl>
+          </aside>
+
+          <div class="hh-about-main">
+            <article class="hh-card hh-glass hh-module">
+              <h3><span>01</span>甲方工程项目管理实战</h3>
+              <div class="prose">
+                <p>
+                  2024 年 5 月至 2025 年 7 月，我在海丰县投资控股集团担任项目管理专员，站在业主（甲方）视角，全周期跟进了 7 个政府投资项目，涵盖电力迁改、垦造水田、“百千万工程”及公益基建，从前期申报一路推进至竣工结算。甲方团队人手精简，却要横向对接主管部门与十余家参建单位，在设计、施工、监理、供电各自不同的节奏中拉齐进度。期间，我牵头组织了专家评审、图纸会审与竣工验收，负责纪要输出与决议闭环；同时统筹了从可研、报建审批、图纸、变更洽商到结算的整条工程档案链。
+                </p>
+                <p>
+                  印象最深的是某产业园区的供电迁改项目。面对停电窗口审批严、既有管线交叉复杂、园区企业忌惮停产等痛点，我将风险归类为停电审批、管线交叉、企业配合三类，并提前配齐预案；三方会审时逐段核图，停电计划采取错峰安排并提前公示。施工中现场果真出现管线走向与图纸不符的情况，当天即完成方案调整，最终实现零事故、按期交付。另一次在校园周边道路项目中，一根红线外的电线杆侵占了路面，同事认为超出范围可以不管。我赴现场取证并查阅道路安全规范，先与供电部门沟通可行性，再提交书面汇报，最终推动领导批准将其纳入迁改范围，在交付前彻底消除了安全隐患。
+                </p>
+              </div>
+            </article>
+
+            <article class="hh-card hh-glass hh-module">
+              <h3><span>02</span>AI 原型落地与荣誉</h3>
+              <div class="prose">
+                <p>
+                  2025 年 9 月，我进入河海大学攻读工商管理（项目管理方向）。我的研究课题《基于 AI Agent 的产业园区供电迁改项目管理研究》，正是脱胎于这段甲方实战：先将申报至结算的全流程拆解为 WBS，再将停电窗口、多方接口、征迁青赔、设计变更等高频风险逐一结构化。随后，我将课题落地为可运行的原型系统「园智汇」——按 17 个业务域拆分工作包与里程碑，先确立 DoD（完成标准）与 8 道自动化质量门禁再启动开发，并梳理出 15 类角色与 198 项操作权限，明确“AI 执行低风险动作、人工审批高风险动作”的边界。实现环节我借助了 AI 编程助手，而需求定义、排期推进、验收标准与质量门禁均由我主导把控。
+                </p>
+                <p>
+                  此外，我的另一项作品「苏果智选」获得了首届江苏省研究生“人工智能赋能企业管理场景应用设计”大赛二等奖。2026 年 7 月，我赴南洋理工大学参加了全英文授课的“AI 前沿与商业创新”研修项目并顺利结业。
+                </p>
+              </div>
+              <ul class="plain hh-list">
+                <li><span class="tl-time">2026.09 – 2026.11</span>首届江苏省研究生「人工智能赋能企业管理场景应用设计」大赛 · 二等奖</li>
+                <li><span class="tl-time">2026.07</span>南洋理工大学 AI 前沿探索与商业创新领导力研修 · 结业</li>
+                <li><span class="tl-time">2026.02</span>河海大学「天生我财」商业企划大赛 · 校级三等奖</li>
+                <li><span class="tl-time">2025.11</span>江苏省研究生工商管理案例大赛（校赛）· 二等奖</li>
+                <li><span class="tl-time">2020 – 今</span>华为云云享专家，参与社区活动的用户对接和流程跟进</li>
+              </ul>
+            </article>
+
+            <article class="hh-card hh-glass hh-module">
+              <h3><span>03</span>经历与工具矩阵</h3>
+              <div class="prose">
+                <p>
+                  技术背景上，我本科攻读计算机，代码能力靠自学打底，因此既能听懂研发语言，也习惯亲自动手验证想法。目前做出的原型虽谈不上工程完备，但从业务到技术的每个环节我都亲手跑通了一遍。工作学习之外，我坚持最久的两件事，一是持续学习，二是健身。
+                </p>
+              </div>
+              <div class="hh-split">
+                <div>
+                  <h4>经历</h4>
+                  <ol class="timeline">
+                    <li>
+                      <span class="tl-time">2025.09 – 2027.06</span>
+                      <strong>河海大学（211）</strong>
+                      <span>工商管理硕士 · 项目管理方向。硕士研究生二等奖学金，GPA 86.75，专业前 10%。</span>
+                    </li>
+                    <li>
+                      <span class="tl-time">2024.05 – 2025.07</span>
+                      <strong>海丰县投资控股集团</strong>
+                      <span>项目管理专员（国企 · 业主单位）。7 个政府投资项目，申报到竣工结算。</span>
+                    </li>
+                    <li>
+                      <span class="tl-time">2019.09 – 2021.06</span>
+                      <strong>广东白云学院</strong>
+                      <span>计算机科学与技术 · 本科。GPA 3.58，专业前 10%。</span>
+                    </li>
+                  </ol>
+                </div>
+                <div>
+                  <h4>认证与方法</h4>
+                  <ul class="plain">
+                    <li><span class="tl-time">认证</span>Professional Scrum Master II（PSM II）、OSTA 物联网高级操作员</li>
+                    <li><span class="tl-time">项目管理</span>瀑布 / Scrum / 混合式；WBS 拆解、里程碑、风险预案、DoD 质量门禁、变更管理</li>
+                    <li><span class="tl-time">分析</span>市场调研、SWOT / PEST、成本收益测算、商业计划书与路演</li>
+                    <li><span class="tl-time">工具</span>Excel、PPT、JIRA、飞书多维表格；用 AI 工具做纪要、台账和原型</li>
+                  </ul>
+                </div>
+              </div>
+              <h4 class="hh-tools-h">会用的工具</h4>
+              <dl class="tools">
+                <div class="tools-row">
+                  <dt>对话与编程</dt>
+                  <dd>
+                    <span>Claude</span><span>ChatGPT</span><span>Codex</span><span>Gemini</span><span>Antigravity</span><span>DeepSeek</span><span>Trae</span><span>Coze</span><span>Grok</span><span>HY4</span><span>WorkBuddy</span><span>MiniMax</span>
+                  </dd>
+                </div>
+                <div class="tools-row">
+                  <dt>生图</dt>
+                  <dd><span>Midjourney</span></dd>
+                </div>
+                <div class="tools-row">
+                  <dt>视频</dt>
+                  <dd>
+                    <span>Muse</span><span>Happywan</span><span>LibTV</span><span>Google Flow</span><span>Seedance</span>
+                  </dd>
+                </div>
+                <div class="tools-row">
+                  <dt>建模</dt>
+                  <dd><span>Blender</span></dd>
+                </div>
+              </dl>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v2.4.0</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v3.0.0</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>
@@ -247,5 +338,6 @@
     </footer>
 
     <script src="assets/app.js"></script>
+    <script src="assets/home.js"></script>
   </body>
 </html>

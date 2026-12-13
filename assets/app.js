@@ -355,3 +355,34 @@ initProjects().catch(console.error);
 initHome().catch(console.error);
 initLibraryIndex().catch(console.error);
 initLibraryPage().catch(console.error);
+
+/* ---------- 更新记录 ---------- */
+
+async function initChangelog() {
+  const box = $("#changelog");
+  if (!box) return;
+  const data = await loadJSON("data/changelog.json");
+  const li = (arr) => arr.map((c) => `<li>${esc(c)}</li>`).join("");
+  box.innerHTML = data.versions
+    .map(
+      (v) => `
+    <article class="log">
+      <div class="log-side">
+        <span class="log-ver">${v.version ? "v" + esc(v.version) : "未编号"}</span>
+        <span class="log-date">${esc(v.date)}</span>
+      </div>
+      <div class="log-main">
+        <h3>${esc(v.title)}</h3>
+        <ul>${li(v.changes || [])}</ul>
+        ${
+          (v.minor || []).length
+            ? `<p class="log-minor-h">之后的文字小修（不升版本）</p><ul class="log-minor">${li(v.minor)}</ul>`
+            : ""
+        }
+      </div>
+    </article>`
+    )
+    .join("");
+}
+
+initChangelog().catch(console.error);

@@ -21,7 +21,7 @@
       "summary": "把产业园区供电迁改的全流程拆成一个能跑的多角色原型：立项、进度、风险、材料到场、结算闭环，每一步都有对应的角色和单据。",
       "stack": ["Python", "FastAPI", "React", "SQLite", "RBAC"],
       "links": [
-        { "label": "在线体验", "url": "https://smartpark-prototype.app.workbuddy.host/", "solid": true },
+        { "label": "在线体验", "url": "https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN", "solid": true },
         { "label": "源码", "url": "https://github.com/huichengh/smartpark-ai-prototype" }
       ]
     },
@@ -36,7 +36,7 @@
       "summary": "以华润苏果江宁黄金海岸广场店为样本，做社区商超的智能选品与品类优化：品类—小类—SKU 三级对比、Apriori 关联陈列、ABC 分类与货架优化。",
       "stack": ["Python", "FastAPI", "React", "Apriori"],
       "links": [
-        { "label": "在线体验", "url": "https://suguo-assortment-ai.app.workbuddy.host/", "solid": true },
+        { "label": "在线体验", "url": "https://suguo-assortment-ai.app.workbuddy.host/?sharecode=H47M2XL6LZ", "solid": true },
         { "label": "源码", "url": "https://github.com/huichengh/suguoxuanpin-ai" },
         { "label": "获奖证书", "url": "works/awards/jiangsu-ai-2026-second.jpg" }
       ]

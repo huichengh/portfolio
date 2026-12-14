@@ -10,6 +10,11 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.2.9 — 2026-12-14 · 修在线体验链接：补上 sharecode
+
+- 园智汇、苏果智选两个「在线体验 / 立即体验」原来只写到域名，缺 WorkBuddy 应用分享必需的 sharecode 参数，外部打开直接落到 403「链接不完整」页；现在补全为 ?sharecode=OZRLZ6WAJN 与 ?sharecode=H47M2XL6LZ
+- 改动位置：data/projects.json 两条 button 链接 + 首屏原型控制台两个「立即体验 ↗」；两个地址都实测 200 并返回真实应用首页（园智汇标题、苏果 favicon 正常）
+
 ## 1.3.2.8 — 2026-12-14 · 头像换文件名，绕过浏览器缓存
 
 - 头像文件从 works/avatar-hhc.webp 改名为 works/avatar-hhc-bust.webp，引用带 ?1：上次是覆盖同名文件，浏览器和微信 X5 内核继续用缓存里的旧图，看起来「还是原来那样」

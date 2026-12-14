@@ -345,6 +345,13 @@
         stats: [["17", "业务域"], ["15", "角色 RBAC"], ["198", "权限"]],
       };
     }
+    if (slug.includes("hohai") || slug.includes("campus")) {
+      return {
+        tag: "AI 应用 / 智慧校园",
+        pipe: ["食堂", "自习", "校巴", "共创"],
+        stats: [["18", "功能页"], ["3", "端身份"], ["11", "数据表"]],
+      };
+    }
     if (slug.includes("suguo")) {
       return {
         tag: "AI 应用 / 零售",

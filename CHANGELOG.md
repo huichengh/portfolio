@@ -10,6 +10,13 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.3.0 — 2026-12-14 · 新增作品「水之子」
+
+- 作品区新增 03「水之子」：河海大学三校区智慧校园 App，在线体验 https://37pms3s6i2haf6i4foa.traesite.cn/（已实测 200）
+- 卡片左侧深蓝块配「食堂 → 自习 → 校巴 → 共创」管线与 18 功能页 / 3 端身份 / 11 数据表 三个数字；技术栈按仓库实际写 React 18、TypeScript、Vite、Tailwind、Express、Prisma、SQLite、Leaflet
+- 作品区副标题从「源码在 GitHub」改成「部分源码在 GitHub」——水之子仓库目前私密，外部打不开，暂不挂源码按钮；转公开后加一行 links 即可
+- 项目总数 2 → 3（题材仍是 AI 应用；筛选按钮在不足 4 个作品时仍隐藏）
+
 ## 1.3.2.9 — 2026-12-14 · 修在线体验链接：补上 sharecode
 
 - 园智汇、苏果智选两个「在线体验 / 立即体验」原来只写到域名，缺 WorkBuddy 应用分享必需的 sharecode 参数，外部打开直接落到 403「链接不完整」页；现在补全为 ?sharecode=OZRLZ6WAJN 与 ?sharecode=H47M2XL6LZ

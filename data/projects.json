@@ -9,7 +9,12 @@
     "location": "南京",
     "now": "河海大学 · 工商管理（项目管理方向）"
   },
-  "categories": ["全部", "AI 应用", "学习工具", "实验作品"],
+  "categories": [
+    "全部",
+    "AI 应用",
+    "学习工具",
+    "实验作品"
+  ],
   "projects": [
     {
       "slug": "smartpark-ai-prototype",
@@ -19,10 +24,23 @@
       "category": "AI 应用",
       "year": "2026",
       "summary": "把产业园区供电迁改的全流程拆成一个能跑的多角色原型：立项、进度、风险、材料到场、结算闭环，每一步都有对应的角色和单据。",
-      "stack": ["Python", "FastAPI", "React", "SQLite", "RBAC"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "SQLite",
+        "RBAC"
+      ],
       "links": [
-        { "label": "在线体验", "url": "https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN", "solid": true },
-        { "label": "源码", "url": "https://github.com/huichengh/smartpark-ai-prototype" }
+        {
+          "label": "在线体验",
+          "url": "https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN",
+          "solid": true
+        },
+        {
+          "label": "源码",
+          "url": "https://github.com/huichengh/smartpark-ai-prototype"
+        }
       ]
     },
     {
@@ -34,11 +52,52 @@
       "year": "2026",
       "award": "江苏省研究生 AI 赋能企业管理大赛 · 二等奖",
       "summary": "以华润苏果江宁黄金海岸广场店为样本，做社区商超的智能选品与品类优化：品类—小类—SKU 三级对比、Apriori 关联陈列、ABC 分类与货架优化。",
-      "stack": ["Python", "FastAPI", "React", "Apriori"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Apriori"
+      ],
       "links": [
-        { "label": "在线体验", "url": "https://suguo-assortment-ai.app.workbuddy.host/?sharecode=H47M2XL6LZ", "solid": true },
-        { "label": "源码", "url": "https://github.com/huichengh/suguoxuanpin-ai" },
-        { "label": "获奖证书", "url": "works/awards/jiangsu-ai-2026-second.jpg" }
+        {
+          "label": "在线体验",
+          "url": "https://suguo-assortment-ai.app.workbuddy.host/?sharecode=H47M2XL6LZ",
+          "solid": true
+        },
+        {
+          "label": "源码",
+          "url": "https://github.com/huichengh/suguoxuanpin-ai"
+        },
+        {
+          "label": "获奖证书",
+          "url": "works/awards/jiangsu-ai-2026-second.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "hohai-campus-platform",
+      "num": "03",
+      "title": "水之子",
+      "kicker": "AI 应用 / 智慧校园",
+      "category": "AI 应用",
+      "year": "2026",
+      "summary": "河海大学三校区的智慧校园 App：食堂自选菜牌与拥挤度、自习余位、校巴倒计时、互动地图、课表旁听、成绩与奥蓝门户、报修建言、集市跑腿、树洞与校园共创，一共 18 个功能页。同一套数据撑起 3 种身份——学生海宝、后勤王师傅、授课张教授，后厨在后台推一条本命菜，学生端铃铛红点立刻 +1。前端本地缓存秒开，断网也能浏览和上报；后端 11 张表，三校区数据隔离。",
+      "stack": [
+        "React 18",
+        "TypeScript",
+        "Vite",
+        "Tailwind",
+        "Express",
+        "Prisma",
+        "SQLite",
+        "Leaflet"
+      ],
+      "links": [
+        {
+          "label": "在线体验",
+          "url": "https://37pms3s6i2haf6i4foa.traesite.cn/",
+          "solid": true
+        }
       ]
     }
   ]

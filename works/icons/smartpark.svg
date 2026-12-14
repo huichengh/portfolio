@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="sp" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b3b8f"/>
-      <stop offset="0.55" stop-color="#2f5cc4"/>
-      <stop offset="1" stop-color="#3b6ce6"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#sp)"/>
-  <text x="32" y="45" font-size="34" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">园</text>
+  <rect width="64" height="64" rx="15" fill="#fdfdfd"/>
+  <path d="M6 54V24L23 12h4v7L18 25v29z" fill="#0045a4"/>
+  <path d="M27.5 54V25.5L33.8 18.8 40.5 25.5V54z" fill="#2f3942"/>
+  <path d="M42.5 54V28l11 5.5V54z" fill="#2f3942"/>
 </svg>

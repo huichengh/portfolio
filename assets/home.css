@@ -857,6 +857,36 @@ body.home {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
+.hh-badges-more {
+  margin: 14px 0 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.hh-badges-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  padding: 4px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.hh-badges-more a span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--hh-blue);
+  transition: transform 0.18s ease;
+}
+.hh-badges-more a:hover {
+  color: var(--hh-blue);
+  border-bottom-color: var(--line-strong);
+}
+.hh-badges-more a:hover span {
+  transform: translate(1px, -1px);
+}
+
 .hh-badge {
   position: relative;
   display: flex;

@@ -10,6 +10,13 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.6.6 — 2026-12-14 · 徽章区加 Credly 数字徽章链接
+
+- 「认证与荣誉徽章」这一行下面新增右对齐的「在 Credly 查看数字徽章 ↗」，指向 https://www.credly.com/users/username.9d40cbbc（已打开确认是本人主页，PSM II · Scrum.org，2026-09-01 签发）
+- 没做成第 6 张徽章卡：5 列网格加到 6 列，卡片会从约 205px 缩到 170px，「华为云云享专家」这类标题会被省略号截断；改成列表下方一行小字，宽度够、也不打乱现有 5 张卡的节奏
+- 样式 .hh-badges-more：12px 灰字、悬停转河海蓝并出下划线、↗ 悬停轻微位移；窄屏同样右对齐，390px 实测不溢出
+- 另外两张卡的点击行为没动：PSM II → 官方证书 PDF，省赛 → 获奖图
+
 ## 1.3.6.5 — 2026-12-14 · PSM II 徽章挂上官方证书 PDF
 
 - 「认证与荣誉徽章」里 PSM II 那张，点击从原来的徽章图（works/badges/psm2.png）改指向 Scrum.org 出的官方证书：works/certs/psm2-certificate.pdf，新标签页用浏览器自带 PDF 阅读器打开

@@ -10,6 +10,13 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.9.1 — 2026-12-15 · IBM SkillsBuild 徽章图标换成官方整张凭证图
+
+- IBM SkillsBuild 那张的图标从「裁出左下角 teal 图标」换回官方完整 credential 卡图：Lifelong Professional Skills / IBM SkillsBuild 浅青底 + 底部深青条（左下徽章小图标、右下 IBM 字标），600×600 → 160×160 WebP q88，3 KB，存 works/badges/ibm-skillsbuild-card.webp
+- 因为换图改了文件名（GitHub Pages max-age 600 + 微信 X5 长缓存，同名会被缓存成旧图），旧文件 works/badges/ibm-skillsbuild.webp 已删；index.html 的 img src 同步改掉
+- 尺寸仍是 38×38 放在 .hh-badge-icon.is-logo 白底框里，整卡缩略图看着像一张小凭证，和其余 5 张的图标位对齐，行高不变（68px）
+- 之后的徽章都按这个来：用官方整张 credential 图，不再自己裁图标——已写进项目长期约定
+
 ## 1.3.9.0 — 2026-12-15 · 徽章条不轮换了：一行 5 张，多的落到第二行
 
 - 去掉随机轮换：home.js 里整个 badgeCarousel() 删掉（克隆影子卡、translate3d 位移、5.2 秒定时器、hover/focus/切后台停表、resize 重建，约 115 行），启动处那次调用一并删；DOM 里不再有 aria-hidden 的克隆卡片

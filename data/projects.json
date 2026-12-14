@@ -41,7 +41,8 @@
           "label": "源码",
           "url": "https://github.com/huichengh/smartpark-ai-prototype"
         }
-      ]
+      ],
+      "icon": "works/icons/smartpark.svg"
     },
     {
       "slug": "suguo-ai",
@@ -72,7 +73,8 @@
           "label": "获奖证书",
           "url": "works/awards/jiangsu-ai-2026-second.jpg"
         }
-      ]
+      ],
+      "icon": "works/icons/suguo.svg"
     },
     {
       "slug": "hohai-campus-platform",
@@ -99,7 +101,8 @@
           "solid": true
         }
       ],
-      "note": "源码 · 参赛期间暂不公开"
+      "note": "源码 · 参赛期间暂不公开",
+      "icon": "works/icons/shuizhizi.svg"
     }
   ]
 }

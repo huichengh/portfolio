@@ -392,6 +392,9 @@
           })
           .join("");
         const stack = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("");
+        const icon = p.icon
+          ? `<span class="hh-case-icon"><img src="${esc(BASE + p.icon)}" alt="" width="74" height="74" loading="lazy" decoding="async" /></span>`
+          : "";
         const note = p.note
           ? `<span class="hh-note-chip">${esc(p.note)}</span>`
           : "";
@@ -402,7 +405,10 @@
         <article class="hh-case hh-glass" data-cat="${esc(p.category)}">
           <div class="hh-case-visual">
             <p class="hh-case-tag">${esc(p.num)} / ${esc(p.kicker || "")}</p>
-            <ol class="hh-case-pipe">${pipe}</ol>
+            <div class="hh-case-main">
+              <ol class="hh-case-pipe">${pipe}</ol>
+              ${icon}
+            </div>
             <div class="hh-case-stats">${stats}</div>
           </div>
           <div class="hh-case-body">

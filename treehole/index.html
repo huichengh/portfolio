@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>树洞 · 黄晖铖</title>
+    <meta
+      name="description"
+      content="一个匿名的公开树洞：不用登录、不用留名，写下来的话挂在这里，所有人都能看见，没人知道是谁。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="树洞 · 黄晖铖" />
+    <meta property="og:description" content="匿名丢一句话进来，所有人都能看到，也没人知道是谁写的。" />
+    <meta name="theme-color" content="#f7f6f3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4d3e'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/treehole.css" />
+  </head>
+
+  <body data-base="../" class="treehole">
+    <a class="skip" href="#main">跳到主要内容</a>
+
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="../"> 黄晖铖 <span>Portfolio</span> </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../#work">作品</a>
+          <a href="../library/">素材库</a>
+          <a href="../game/">游戏经历</a>
+          <a href="../#about">关于</a>
+          <a href="../#letter">留言</a>
+          <a href="./" aria-current="page">树洞</a>
+          <a href="https://github.com/huichengh" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="subhead">
+        <div class="wrap">
+          <a class="crumb" href="../">← 返回作品集</a>
+          <p class="th-eyebrow" data-enter>TREEHOLE · 树洞</p>
+          <h1 data-enter>树洞</h1>
+          <p data-enter="2">
+            不用登录，也不用留名。想说的话丢进来，挂在树上，所有人都能看见，也没人知道是谁写的。
+          </p>
+          <ul class="th-rules" data-enter="2">
+            <li>每条最多 300 字</li>
+            <li>发出去就公开，自己删不掉</li>
+            <li>不发广告、攻击和别人的隐私</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section th-main">
+        <div class="wrap th-grid">
+          <form class="th-compose" id="th-form" novalidate>
+            <label class="th-label" for="th-text">往树洞里丢一句话</label>
+            <textarea
+              id="th-text"
+              name="body"
+              rows="4"
+              maxlength="300"
+              placeholder="最近在想什么？吐槽、提问、秘密、废话都行……"
+              required
+            ></textarea>
+            <input class="th-trap" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="th-compose-foot">
+              <button class="th-btn th-btn--primary" type="submit" id="th-send">扔进树洞</button>
+              <span class="th-count"><span id="th-len">0</span> / 300</span>
+            </div>
+            <p class="th-status" id="th-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="th-feed-wrap">
+            <div class="th-feed-head">
+              <h2>树洞里的纸条</h2>
+              <span class="th-feed-tools">
+                <span class="th-feed-count" id="th-count"></span>
+                <button type="button" class="th-refresh" id="th-refresh" title="刷新">刷新</button>
+              </span>
+            </div>
+            <p class="th-empty" id="th-empty" hidden>树洞还是空的，第一张纸条你来写？</p>
+            <p class="th-error" id="th-error" hidden></p>
+            <ol class="th-feed" id="th-feed" aria-live="polite">
+              <li class="th-skel"></li>
+              <li class="th-skel"></li>
+              <li class="th-skel"></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.13.0</span></p>
+        <div class="foot-links">
+          <a href="../">作品集</a>
+          <a href="../library/">素材库</a>
+          <a href="mailto:huicheng_h@163.com">邮箱</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/app.js"></script>
+    <script src="../assets/treehole.js"></script>
+  </body>
+</html>

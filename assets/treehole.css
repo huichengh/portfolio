@@ -1,0 +1,312 @@
+/* ============================================================
+   treehole.css — 树洞页（/treehole/）
+   ============================================================ */
+
+body.treehole {
+  background: var(--paper);
+}
+
+.th-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+}
+.th-rules {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.th-rules li {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+/* ---------- 主体两栏 ---------- */
+
+.th-main {
+  padding-top: 44px;
+}
+.th-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- 投递卡 ---------- */
+
+.th-compose {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 18px 34px -30px rgba(20, 22, 26, 0.55);
+}
+.th-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.th-compose textarea {
+  width: 100%;
+  min-height: 118px;
+  max-height: 300px;
+  display: block;
+  resize: vertical;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 11px 13px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.th-compose textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+.th-compose textarea:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(47, 107, 87, 0.14);
+}
+.th-compose-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.th-btn--primary {
+  color: #fff;
+  background: linear-gradient(120deg, #1b4d3e, #2f6b57);
+  box-shadow: 0 12px 22px -16px rgba(27, 77, 62, 0.95);
+}
+.th-btn--primary:hover {
+  transform: translateY(-1px);
+}
+.th-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.th-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.th-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.th-status.is-ok {
+  color: #1c7a4e;
+}
+.th-status.is-err {
+  color: #b5342a;
+}
+.th-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- 纸条列表 ---------- */
+
+.th-feed-wrap {
+  min-width: 0;
+}
+.th-feed-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.th-feed-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.th-feed-tools {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: none;
+}
+.th-feed-count {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.th-refresh {
+  border: 0;
+  padding: 4px 2px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.th-refresh:hover {
+  color: var(--accent-2);
+  border-bottom-color: var(--line-strong);
+}
+.th-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.th-post {
+  padding: 16px 18px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 28px -28px rgba(20, 22, 26, 0.55);
+}
+.th-post.is-new {
+  animation: th-pop 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes th-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.th-post-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.th-post-meta {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.th-post-no {
+  color: var(--accent-2);
+}
+.th-skel {
+  height: 88px;
+  border-radius: 14px;
+  background: linear-gradient(
+    100deg,
+    rgba(27, 77, 62, 0.05) 20%,
+    rgba(27, 77, 62, 0.1) 40%,
+    rgba(27, 77, 62, 0.05) 60%
+  );
+  background-size: 220% 100%;
+  animation: th-shimmer 1.5s linear infinite;
+}
+@keyframes th-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+.th-empty,
+.th-error {
+  margin: 0;
+  padding: 26px 18px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+}
+.th-error {
+  color: #b5342a;
+  border-color: rgba(181, 52, 42, 0.4);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 940px) {
+  .th-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .th-compose {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .th-main {
+    padding-top: 30px;
+  }
+  .th-post {
+    padding: 14px 15px 12px;
+  }
+  .th-rules li {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-post.is-new {
+    animation: none;
+  }
+  .th-skel {
+    animation: none;
+  }
+  .th-btn--primary:hover {
+    transform: none;
+  }
+}

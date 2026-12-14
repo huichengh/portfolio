@@ -1,6 +1,23 @@
 {
   "versions": [
     {
+      "version": "1.3.13.0",
+      "date": "2026-12-15",
+      "title": "新增「树洞」独立页：匿名公开投稿，Supabase 存数据",
+      "changes": [
+        "新增独立页面 /treehole/（沿用子页骨架：TREEHOLE · 树洞 eyebrow + 标题 + 三条规则药丸；下面两栏：左投递卡、右「树洞里的纸条」列表）；10 个页面右上角导航全部加「树洞」入口，排在「留言」后、GitHub 前",
+        "后端用 Supabase（项目 ref znhrwlvklxghszjtexsd）：表 public.treehole_posts（id 自增主键 / body 1–300 字 CHECK / created_at 默认 now()），开启 RLS，策略只给 anon「读全表」和「插入且 1–300 字」，没有 update / delete",
+        "权限实测：用页面里的 publishable key 发 PATCH、DELETE 都返回 42501 permission denied，301 字插入被 RLS 拒绝，记录没被改动",
+        "前端 assets/treehole.js 用 Supabase 新密钥体系的 publishable key（sb_publishable_…，设计上就是给浏览器用的公开 key，权限靠 RLS）；GET /rest/v1/treehole_posts?select=id,body,created_at&order=created_at.desc&limit=200，发帖 POST + Prefer: return=representation，插入成功后直接 prepend 到列表顶部",
+        "每条纸条显示「匿名 #0001」（id 转 36 进制补 4 位）和相对时间（刚刚 / N 分钟前 / N 小时前 / N 天前 / 具体日期），每分钟刷新一次；渲染全用 textContent，保留换行、超长内容自动折行",
+        "交互细节：300 字上限 + 实时计数、≥2 字、蜜罐字段、localStorage 20 秒冷却、按钮「投递中…」禁用、三条骨架屏、空状态文案、断网错误提示、右上角「刷新」按钮",
+        "手机上第 7 项导航放不下：≤720/430 断点实测 360px 首页溢出 10px → ≤430px 收起首页 GitHub 胶囊（页脚仍有 GitHub 入口）；360 / 390 两档实测首页 nav 255px、树洞与内页 site-nav 281px，均一行放下、无横向滚动",
+        "验证：本地真实发了一条首帖「第一张纸条：这里是树洞，想说什么就写下来，不用留名，也没人知道是谁写的。」（id 1 · 匿名 #0001），提交后列表顶部出现、状态「扔进去了，已经挂在树上。」，重载页面从数据库读回仍在；首帖保留当开张",
+        "已知边界：删帖需在 Supabase Table Editor 手动删（anon 没有删除权限）；冷却记录在浏览器本地，清缓存/换设备不共享"
+      ],
+      "minor": []
+    },
+    {
       "version": "1.3.12.0",
       "date": "2026-12-15",
       "title": "右上角导航加「留言」入口，窄屏导航重新收紧",

@@ -849,13 +849,24 @@ body.home {
   opacity: 0.85;
 }
 
+.hh-badges-wrap {
+  overflow: hidden;
+  /* 留一点余量，卡片阴影不被裁 */
+  margin: -3px -2px;
+  padding: 3px 2px;
+}
 .hh-badges {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 12px;
+  transition: transform 0.62s cubic-bezier(0.22, 0.68, 0.25, 1);
+  will-change: transform;
+}
+.hh-badges > .hh-badge {
+  flex: 0 0 calc((100% - 48px) / 5);
+  min-width: 0;
 }
 .hh-badges-more {
   margin: 14px 0 0;
@@ -1446,16 +1457,9 @@ body.home {
   .hh-hero-grid {
     gap: 34px;
   }
-  /* 5 张卡排成 3 + 2，用 6 列网格让第二行两张各占一半，不留空格 */
-  .hh-badges {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .hh-badge {
-    grid-column: span 2;
-  }
-  .hh-badge:nth-child(4),
-  .hh-badge:nth-child(5) {
-    grid-column: span 3;
+  /* 轮换条：窄一点的屏一次看 3 张 */
+  .hh-badges > .hh-badge {
+    flex-basis: calc((100% - 24px) / 3);
   }
 }
 
@@ -1474,13 +1478,23 @@ body.home {
   .hh-facts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hh-badges {
-    grid-template-columns: 1fr;
+  /* 窄屏不做轮换，直接竖排全显示（否则会被裁掉看不到的徽章） */
+  .hh-badges-wrap {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
   }
-  /* span 2 / span 3 的优先级高于单类，必须逐个覆盖，否则隐式列把卡片挤成一排 */
+  .hh-badges {
+    flex-direction: column;
+    gap: 10px;
+    transform: none !important;
+    transition: none;
+  }
+  .hh-badges > .hh-badge,
   .hh-badge,
   .hh-badge:nth-child(4),
   .hh-badge:nth-child(5) {
+    flex: none;
     grid-column: 1 / -1;
   }
   .hh-case {
@@ -1744,5 +1758,21 @@ body.home {
   }
   .hh-links a {
     padding: 7px 5px;
+  }
+}
+
+/* 系统开了「减少动态效果」时不轮换，改成一排等比换行，保证徽章都能看到 */
+@media (prefers-reduced-motion: reduce) {
+  .hh-badges-wrap {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .hh-badges {
+    flex-wrap: wrap;
+    transition: none;
+  }
+  .hh-badges > .hh-badge {
+    flex: 1 1 168px;
   }
 }

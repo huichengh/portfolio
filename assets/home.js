@@ -483,12 +483,129 @@
     }
   }
 
+  /* ---------- 徽章条：随机轮换 ---------- */
+
+  function badgeCarousel() {
+    const wrap = $("#hh-badges");
+    const track = $("#hh-badges-track");
+    if (!wrap || !track) return;
+
+    const items = $$(".hh-badge", track);
+    if (items.length < 2) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const INTERVAL = 5200;
+    let perView = 5;
+    let step = 0;
+    let index = 0;
+    let timer = null;
+    let clones = [];
+
+    const gapOf = () => {
+      const g = parseFloat(getComputedStyle(track).columnGap);
+      return Number.isFinite(g) ? g : 12;
+    };
+
+    const isStatic = () => reduced.matches || window.innerWidth <= 940;
+
+    function measure() {
+      const a = track.children[0];
+      const b = track.children[1];
+      if (!a || !b) return;
+      step = b.offsetLeft - a.offsetLeft;
+      if (step <= 0) return;
+      perView = Math.max(
+        1,
+        Math.min(items.length, Math.round((track.clientWidth + gapOf()) / step))
+      );
+    }
+
+    function buildClones() {
+      clones.forEach((n) => n.remove());
+      clones = [];
+      if (isStatic()) return;
+      for (let i = 0; i < perView; i++) {
+        const src = items[i];
+        if (!src) break;
+        const c = src.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        $$("a, button", c).forEach((el) => el.setAttribute("tabindex", "-1"));
+        track.appendChild(c);
+        clones.push(c);
+      }
+    }
+
+    function jump(i, animate) {
+      track.style.transition = animate ? "" : "none";
+      track.style.transform = `translate3d(${-i * step}px, 0, 0)`;
+      if (!animate) {
+        void track.offsetWidth;
+        track.style.transition = "";
+      }
+    }
+
+    function next() {
+      if (isStatic()) return;
+      index += 1;
+      jump(index, true);
+      if (index >= items.length) {
+        window.setTimeout(() => {
+          if (index < items.length || isStatic()) return;
+          index = 0;
+          jump(0, false);
+        }, 650);
+      }
+    }
+
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function start() {
+      stop();
+      if (isStatic()) return;
+      timer = window.setInterval(next, INTERVAL);
+    }
+
+    function layout(randomize) {
+      stop();
+      measure();
+      buildClones();
+      measure();
+      index = randomize
+        ? Math.floor(Math.random() * items.length)
+        : Math.min(index, items.length - 1);
+      jump(index, false);
+      start();
+    }
+
+    layout(true);
+
+    wrap.addEventListener("mouseenter", stop);
+    wrap.addEventListener("mouseleave", start);
+    wrap.addEventListener("focusin", stop);
+    wrap.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    let rt = null;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(() => layout(false), 220);
+    });
+    if (reduced.addEventListener) reduced.addEventListener("change", () => layout(false));
+  }
+
   /* ---------- 启动 ---------- */
 
   waves();
   spotlight();
   tilt();
   tabs();
+  badgeCarousel();
 
   Promise.all([loadJSON("data/library.json"), loadJSON("data/projects.json")])
     .then(([lib, proj]) => {

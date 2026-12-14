@@ -10,6 +10,12 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.3.1 — 2026-12-14 · 水之子标注源码因参赛暂不公开
+
+- 作品卡新增 note 字段：与按钮同一行显示一枚虚线胶囊「源码 · 参赛期间暂不公开」，说明不是忘了放源码，而是比赛期间仓库保持私密
+- 样式 .hh-note-chip 与主按钮同高 40px、灰字虚线圈；home.js 渲染时把 note 拼在 links 之后（无链接，不可点）
+- 仓库转公开后：删掉 data/projects.json 里的 note，并在 links 加一条 { label: '源码', url: ... } 即可
+
 ## 1.3.3.0 — 2026-12-14 · 新增作品「水之子」
 
 - 作品区新增 03「水之子」：河海大学三校区智慧校园 App，在线体验 https://37pms3s6i2haf6i4foa.traesite.cn/（已实测 200）

@@ -392,6 +392,9 @@
           })
           .join("");
         const stack = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("");
+        const note = p.note
+          ? `<span class="hh-note-chip">${esc(p.note)}</span>`
+          : "";
         const award = p.award
           ? `<span class="hh-award-chip">${esc(p.award)}</span>`
           : "";
@@ -407,7 +410,7 @@
             ${award}
             <p>${esc(p.summary)}</p>
             <div class="stack">${stack}</div>
-            <div class="hh-case-links">${links}</div>
+            <div class="hh-case-links">${links}${note}</div>
           </div>
         </article>`;
       })

@@ -10,6 +10,18 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.10.0 — 2026-12-15 · 「会用的工具」改叫「运用工具」，补办公/数据/项目/原型四组工具
+
+- 小标题「会用的工具」改为「运用工具」
+- 工具列表（dl.tools，一行一类、药丸标签）在原有 4 组（对话与编程 / 生图 / 视频 / 建模）最前面加了 4 组：
+- 办公与协作：Excel（数据透视表、VLOOKUP/IF 等函数、数据可视化）、Office（Word/PPT）、飞书、OA
+- 数据分析：Power BI、Tableau、SQL、Python
+- 项目管理：JIRA、XMind
+- 原型与设计：Axure、Figma
+- 用户给的 12 项（Excel、Power BI、Tableau、飞书、Office（Word/PPT）、JIRA、OA、XMind、Axure、Figma、SQL、Python）全部落位，Excel 的括号说明按原话保留
+- 「认证与方法」里那条「工具 Excel、PPT、JIRA、飞书多维表格；用 AI 工具做纪要、台账和原型」没动——那是能力概述，与新列表有重复，先留着
+- 验证：1440 下 Excel 那条药丸约 250px 一行放得下；390 手机实测 dd 宽 312px 无横向溢出（docScrollWidth=390），Excel 药丸内部折成两行（高 50px），其余药丸单行
+
 ## 1.3.9.1 — 2026-12-15 · IBM SkillsBuild 徽章图标换成官方整张凭证图
 
 - IBM SkillsBuild 那张的图标从「裁出左下角 teal 图标」换回官方完整 credential 卡图：Lifelong Professional Skills / IBM SkillsBuild 浅青底 + 底部深青条（左下徽章小图标、右下 IBM 字标），600×600 → 160×160 WebP q88，3 KB，存 works/badges/ibm-skillsbuild-card.webp

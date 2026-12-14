@@ -1252,6 +1252,33 @@ body.home {
 .hh-about-side .hh-card {
   padding: 22px 20px;
 }
+.hh-about-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.hh-about-title {
+  min-width: 0;
+}
+.hh-about-photo {
+  flex: none;
+  width: 124px;
+  margin: 0;
+  aspect-ratio: 115 / 160;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8eef8;
+  box-shadow: 0 0 0 1px rgba(40, 70, 150, 0.14),
+    0 14px 26px -16px rgba(22, 45, 100, 0.5);
+}
+.hh-about-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 6%;
+}
 .hh-meta {
   margin: 18px 0 0;
   display: grid;
@@ -1440,6 +1467,9 @@ body.home {
   .hh-about-side {
     position: static;
   }
+  .hh-about-head {
+    max-width: 460px;
+  }
   .hh-split {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1450,6 +1480,13 @@ body.home {
 }
 
 @media (max-width: 720px) {
+  .hh-about-head {
+    gap: 14px;
+  }
+  .hh-about-photo {
+    width: 96px;
+    border-radius: 10px;
+  }
   .hh-nav .wrap {
     height: 60px;
   }

@@ -1690,3 +1690,29 @@ body.home {
     transform: none !important;
   }
 }
+
+/* 窄屏导航：5 项 + 品牌必须一行放下（≤430px） */
+@media (max-width: 430px) {
+  .hh-nav .wrap {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .hh-logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .hh-brand {
+    gap: 6px;
+  }
+  .hh-brand-text {
+    font-size: 13px;
+  }
+  .hh-links {
+    font-size: 12px;
+  }
+  .hh-links a {
+    padding: 7px 5px;
+  }
+}

@@ -1439,6 +1439,116 @@ body.home {
   border: 0;
 }
 
+/* ---------- 匿名留言 ---------- */
+
+.hh-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: start;
+}
+.hh-letter-intro p:not(.hh-eyebrow) {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 380px;
+}
+.hh-letter-form {
+  padding: 22px 22px 18px;
+  display: grid;
+  gap: 15px;
+  border-radius: 16px;
+}
+.hh-letter-field {
+  display: grid;
+  gap: 7px;
+}
+.hh-letter-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.hh-letter-form textarea,
+.hh-letter-form input[type="text"] {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 13px;
+  appearance: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.hh-letter-form textarea {
+  min-height: 124px;
+  max-height: 320px;
+  resize: vertical;
+  display: block;
+}
+.hh-letter-form textarea::placeholder,
+.hh-letter-form input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+.hh-letter-form textarea:focus,
+.hh-letter-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--hh-blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.12);
+}
+.hh-letter-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hh-letter-foot .hh-btn {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hh-letter-foot .hh-btn:disabled {
+  opacity: 0.62;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.hh-letter-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.hh-letter-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hh-letter-status.is-ok {
+  color: #1c7a4e;
+}
+.hh-letter-status.is-err {
+  color: #b5342a;
+}
+.hh-letter-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 1080px) {
@@ -1466,6 +1576,13 @@ body.home {
   .hh-badges {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .hh-letter {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hh-letter-intro p:not(.hh-eyebrow) {
+    max-width: none;
   }
   .hh-case {
     grid-template-columns: 1fr;

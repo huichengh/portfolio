@@ -464,11 +464,52 @@
           </div>
         </div>
       </section>
+
+      <!-- 匿名留言 -->
+      <section class="hh-section" id="letter" aria-labelledby="letter-h">
+        <div class="wrap hh-letter">
+          <div class="hh-letter-intro">
+            <p class="hh-eyebrow">ANONYMOUS NOTE</p>
+            <h2 id="letter-h">匿名留言</h2>
+            <p>不用登录，也不用留名字。提交后直接推到我微信，只我一个人看得到，页面上不会展示，别人也查不到。</p>
+          </div>
+          <form class="hh-letter-form hh-card hh-glass" id="letter-form" novalidate>
+            <div class="hh-letter-field">
+              <label class="hh-letter-label" for="letter-text">想说的话</label>
+              <textarea
+                id="letter-text"
+                name="message"
+                rows="5"
+                maxlength="600"
+                placeholder="建议、吐槽、提问，或者只是路过打个招呼……"
+                required
+              ></textarea>
+            </div>
+            <div class="hh-letter-field">
+              <label class="hh-letter-label" for="letter-from">怎么称呼（可留空）</label>
+              <input
+                id="letter-from"
+                name="from"
+                type="text"
+                maxlength="40"
+                placeholder="留空就是完全匿名"
+                autocomplete="off"
+              />
+            </div>
+            <input class="hh-letter-trap" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="hh-letter-foot">
+              <button class="hh-btn hh-btn--primary" type="submit" id="letter-send">发送</button>
+              <span class="hh-letter-count"><span id="letter-len">0</span> / 600</span>
+            </div>
+            <p class="hh-letter-status" id="letter-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.10.0</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.11.0</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>

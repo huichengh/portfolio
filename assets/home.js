@@ -483,12 +483,105 @@
     }
   }
 
+  /* ---------- 匿名留言：推到 Server酱（只主人可见） ---------- */
+
+  // Server酱 SendKey：https://sct.ftqq.com/sendkey 微信扫码登录后复制，形如 SCTxxxx
+  const LETTER_KEY = "SCT499538THWwddPu75wypsffKDCwKsqfC";
+
+  function letterForm() {
+    const form = $("#letter-form");
+    if (!form) return;
+    const text = $("#letter-text");
+    const from = $("#letter-from");
+    const btn = $("#letter-send");
+    const status = $("#letter-status");
+    const count = $("#letter-len");
+    const COOL = 30000;
+    const STORE = "hh-letter-at";
+
+    const say = (msg, kind) => {
+      status.textContent = msg;
+      status.className = "hh-letter-status" + (kind ? " is-" + kind : "");
+    };
+    const lastSent = () => {
+      try {
+        return Number(localStorage.getItem(STORE) || 0);
+      } catch (e) {
+        return 0;
+      }
+    };
+    const markSent = () => {
+      try {
+        localStorage.setItem(STORE, String(Date.now()));
+      } catch (e) {}
+    };
+
+    text.addEventListener("input", () => {
+      count.textContent = text.value.length;
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.hp && form.hp.value) return; // 蜜罐：机器人填了就静默丢弃
+      const message = text.value.trim();
+      if (message.length < 2) {
+        say("至少写两个字吧。", "err");
+        text.focus();
+        return;
+      }
+      if (!LETTER_KEY) {
+        say("留言通道还没接通，先发邮件到 huicheng_h@163.com 吧。", "err");
+        return;
+      }
+      const wait = COOL - (Date.now() - lastSent());
+      if (wait > 0) {
+        say(`刚发过一条，${Math.ceil(wait / 1000)} 秒后再发。`, "err");
+        return;
+      }
+
+      const oldLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "发送中…";
+      say("");
+      try {
+        const name = from.value.trim().slice(0, 20);
+        const title = `匿名留言 · ${name || "匿名"}`.slice(0, 32);
+        const when = new Date().toLocaleString("zh-CN", { hour12: false });
+        const desp = [
+          "**来自作品集首页的匿名留言**",
+          "",
+          message.replace(/\n/g, "\n\n"),
+          "",
+          `> 称呼：${name || "（未留）"}`,
+          `> 时间：${when}`,
+        ].join("\n");
+        const res = await fetch(`https://sctapi.ftqq.com/${LETTER_KEY}.send`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ title, desp }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.code !== 0) throw new Error("send failed");
+        markSent();
+        form.reset();
+        count.textContent = "0";
+        say("发出去了，只有我一人看得到。谢谢你。", "ok");
+      } catch (err) {
+        say("没发出去，稍后再试，或直接发邮件到 huicheng_h@163.com。", "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+      }
+    });
+  }
+
   /* ---------- 启动 ---------- */
 
   waves();
   spotlight();
   tilt();
   tabs();
+  letterForm();
 
   Promise.all([loadJSON("data/library.json"), loadJSON("data/projects.json")])
     .then(([lib, proj]) => {

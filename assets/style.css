@@ -1455,6 +1455,21 @@ p {
   }
 }
 
+@media (max-width: 430px) {
+  .site-head .wrap {
+    gap: 12px;
+    padding: 0 14px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .site-nav {
+    gap: 9px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

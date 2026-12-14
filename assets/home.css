@@ -897,7 +897,7 @@ body.home {
   align-items: center;
   gap: 11px;
   min-height: 68px;
-  padding: 12px 14px;
+  padding: 12px 12px;
   border-radius: 13px;
 }
 .hh-badge.is-link:hover {
@@ -968,12 +968,14 @@ body.home {
   margin-left: 2px;
 }
 .hh-badge-note {
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.35;
   color: var(--muted);
-  white-space: nowrap;
+  /* 备注允许折到两行：卡片宽 203px 时文字列只有约 110px，
+     「高级敏捷项目管理二级」「AI 商业创新研修 · 结业」这类 10 字出头会被省略号截断 */
+  white-space: normal;
+  text-wrap: balance;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .hh-badge-go {
   position: absolute;
@@ -994,7 +996,7 @@ body.home {
   align-items: center;
   gap: 11px;
   width: 100%;
-  padding-right: 12px;
+  padding-right: 10px;
   color: inherit;
   text-decoration: none;
 }
@@ -1761,11 +1763,15 @@ body.home {
     margin: 0;
     padding: 0;
   }
+  /* 用 grid 而不是 flex 换行：6 张徽章时 flex 会把第 6 张拉成整行宽 */
   .hh-badges {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
     transition: none;
   }
   .hh-badges > .hh-badge {
-    flex: 1 1 168px;
+    flex: none;
   }
 }

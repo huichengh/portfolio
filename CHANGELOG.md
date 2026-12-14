@@ -10,6 +10,18 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.8.0 — 2026-12-15 · 徽章改成「点开看原件」，4 张接通、PSM II 中文名更正
+
+- PSM II 那张的备注由「专业敏捷大师二级」改为「高级敏捷项目管理二级」（按用户指定的中文译名）
+- 南洋理工 NTU 从纯展示改成可点：链接 works/certs/ntu-certificate.webp。原图是手机拍的结业证书 JPG（5824×4368、横着存、2.7 MB），顺时针转 90°、裁到证书边缘、缩到 1500px 宽存 WebP q82（112 KB），证书正文与证书编号 NTUAIFORX20260724 仍能看清
+- IBM SkillsBuild 补上官方数字徽章 PDF：works/certs/ibm-skillsbuild-badge.pdf（68 KB，Credly 导出的 badge 文件），上一版「没拿到公开凭证」的缺口在这里补上
+- 省赛二等奖那张补 title 提示「江苏 AI 赋能管理大赛 二等奖 获奖证书（原图）」，点击目标仍是获奖图
+- 现在 6 张里 4 张可点：PSM II → 证书 PDF、省赛 → 获奖图、NTU → 结业证书图、IBM → 徽章 PDF；华为云云享专家、OSTA 高级操作员手上没有证书原件，仍是纯展示，拿到图/PDF 后照同一模式接一行就行
+- 卡片结构统一成 <a class="hh-badge-link"> 整张可点 + 右上角 ↗，新标签页打开；轮换克隆出来的卡片会把内部链接设 tabindex=-1，键盘 Tab 不会停在影子卡上
+- 为了放下「高级敏捷项目管理二级」这 10 个字：徽章左右内边距 14→12px、链接右内边距 12→10px、备注字号 11.5→11px，卡片仍是 203×68 一排 5 张，备注实测 110/110px 刚好一行不截断
+- 备注从「一行省略号」改成「可以折两行」（white-space: normal + text-wrap: balance）：以后再加长名字的徽章，宁可折行也不吞字
+- 顺手修了「减少动态效果」模式下的排版：原来 flex 换行时第 6 张会被拉成整行宽，改成 grid auto-fit minmax(200px, 1fr) + grid-auto-rows: 1fr，1440 一排 5 张、1080 一排 4 张、≤940 单列，卡片高度一致、备注都在一行内
+
 ## 1.3.7.0 — 2026-12-15 · 徽章加 IBM SkillsBuild，整条改成随机轮换
 
 - 新增第 6 张徽章 IBM SkillsBuild「终身职业技能认证」：图标从官方 credential 卡底部那块裁出来——teal（#009D9A）方块 + 白色环形箭头与三人剪影，裁 118px 见方放大到 160px 存 `works/badges/ibm-skillsbuild.webp`（4 KB）

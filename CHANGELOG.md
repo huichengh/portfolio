@@ -10,6 +10,13 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.12.0 — 2026-12-15 · 右上角导航加「留言」入口，窄屏导航重新收紧
+
+- 9 个页面右上角导航在「关于」后加「留言」：首页 href="#letter"，一级子页（游戏经历 / 素材库 / 更新记录）../#letter，二级素材库（library 下 5 个子库）../../#letter；导航文字只写「留言」（用户要求）
+- 导航从 5 项变 6 项，≤430px 规则重新收紧：.hh-nav .wrap gap 8→6px、左右 padding 12→10px、logo 26→24px、brand gap 6→5px、品牌文字 13→12.5px、.hh-links gap 6→2px / 字号 12→11.5px / a padding 7px 5px→7px 3px
+- 内页 .site-nav 本来字号 12.5px、gap 9px 就够紧，没动：360 实测 247px 一行放下
+- 验证：390 与 360 两个宽度实测首页 / 游戏经历 / library/muse 子页导航都一行放下，docScrollWidth == innerWidth；改之前 360 首页溢出 8px（docScrollWidth 368/360），收紧后首页 nav 255px、360 下可用 268px
+
 ## 1.3.11.0 — 2026-12-15 · 新增「匿名留言」：提交直接推送到微信，只有主人看得到
 
 - 首页「关于我」之后新增「匿名留言」小节（#letter，ANONYMOUS NOTE）：左侧标题与说明，右侧留言卡片——600 字文本框、「怎么称呼（可留空）」输入框、字数计数、发送按钮、状态行（role=status）

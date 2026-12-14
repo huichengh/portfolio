@@ -1822,29 +1822,30 @@ body.home {
   }
 }
 
-/* 窄屏导航：5 项 + 品牌必须一行放下（≤430px） */
+/* 窄屏导航：6 项（作品/素材库/游戏经历/关于/留言 + GitHub）+ 品牌必须一行放下（≤430px） */
 @media (max-width: 430px) {
   .hh-nav .wrap {
-    gap: 8px;
-    padding: 0 12px;
+    gap: 6px;
+    padding: 0 10px;
   }
   .hh-logo {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 14px;
-  }
-  .hh-brand {
-    gap: 6px;
-  }
-  .hh-brand-text {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
     font-size: 13px;
   }
+  .hh-brand {
+    gap: 5px;
+  }
+  .hh-brand-text {
+    font-size: 12.5px;
+  }
   .hh-links {
-    font-size: 12px;
+    gap: 2px;
+    font-size: 11.5px;
   }
   .hh-links a {
-    padding: 7px 5px;
+    padding: 7px 3px;
   }
 }
 

@@ -24,15 +24,19 @@
       ev: "河海大学 工商管理硕士（项目管理方向，2027 届）" },
     { id: "edu_bachelor", label: "本科学历", w: 1, re: /本科|学士|bachelor|统招/i, h: 1,
       ev: "本科 计算机科学与技术（广东白云学院）+ 硕士在读" },
-    { id: "edu_211", label: "211 / 双一流院校", w: 1, re: /211|985|双一流|重点院校|名校/, h: 1,
-      ev: "河海大学（211）" },
+    { id: "edu_211", label: "211 / 双一流院校", w: 1, re: /211|双一流|重点院校|名校/, h: 1,
+      ev: "河海大学（211 / 双一流）" },
+    { id: "edu_985", label: "985 院校", w: 1, h: 0.5,
+      fn: (t) => (/985/.test(t) && !/211|双一流/.test(t)
+        ? { ev: "河海大学（211 / 双一流）", gap: "河海大学为 211 / 双一流院校，非 985" }
+        : null) },
     { id: "edu_college", label: "大专及以上", w: 1, re: /大专|专科|学历不限|不限学历/, h: 1,
       ev: "硕士在读，高于要求" },
     { id: "fresh", label: "应届 / 校招", w: 1, re: /应届|校招|校园招聘|2026\s*届|2027\s*届|毕业生|管培|培训生|储备干部/, h: 1,
       ev: "2027 届，2027.06 毕业，可提前实习" },
     { id: "major_cs", label: "计算机 / 理工科专业", w: 1, re: /计算机|软件工程|信息技术|电子信息|理工科|工科|计算机相关|it\s*相关/i, h: 1,
       ev: "本科 计算机科学与技术" },
-    { id: "major_mgmt", label: "管理 / 工程管理专业", w: 1, re: /工商管理|管理类|工程管理|项目管理|管理科学|经管|商科|管理相关/, h: 1,
+    { id: "major_mgmt", label: "管理 / 工程管理专业", w: 1, re: /工商管理|管理类|工程管理|管理科学|经管|商科|管理相关专业|项目管理(?:专业|方向)/, h: 1,
       ev: "硕士 工商管理 · 项目管理方向" },
     { id: "major_stats", label: "统计 / 数学专业", w: 1, re: /统计学?|数学|应用数学|计量/, h: 0.3,
       ev: "做过数据选品、成本收益测算与 SQL 取数", gap: "不是统计 / 数学科班，数字底子是 Excel 透视、SQL 和项目里的测算，够用但不深" },
@@ -47,10 +51,10 @@
       ev: "海丰县投资控股集团（国企）· 7 个政府投资项目" },
     { id: "power", label: "电力 / 能源", w: 0.8, re: /电力|供电|电网|能源|迁改/, h: 1,
       ev: "电力迁改项目 + 园区供电迁改 AI Agent 原型「园智汇」" },
-    { id: "construction", label: "工程 / 施工行业", w: 0.9, re: /工程|施工|监理|图纸|设计变更|建筑|造价/, h: 1,
+    { id: "construction", label: "工程 / 施工行业", w: 0.9, re: /(?:土木|建筑|市政|基建|电力|建设|机电)工程|工程(?:项目|施工|建设|造价|监理)|施工|监理|图纸|设计变更|建筑|造价/, h: 1,
       ev: "电力迁改、垦造水田、百千万工程等工程一线；牵头图纸会审、专家评审、竣工验收" },
     { id: "supplier", label: "合同 / 采购 / 结算", w: 0.9, re: /供应商|采购|招标|合同|成本|预算|结算|造价/, h: 1,
-      ev: "供应商协调、材料设备到场管控、进度与结算闭环" },
+      ev: "供应商协调、材料设备进场管控、进度与结算闭环" },
     { id: "game", label: "游戏行业 / 玩家", w: 1, re: /游戏|手游|端游|二次元|玩家/, h: 0.5,
       ev: "长期深度玩家：明日方舟 400 干员 / 330 皮肤，逆水寒、燕云十六声一直在玩",
       gap: "没有游戏公司 / 游戏项目的正式经历，只有玩家视角和项目管理能力的迁移" },
@@ -74,27 +78,27 @@
       ev: "统筹工程档案；牵头评审 / 图纸会审 / 竣工验收并跟进决议闭环" },
     { id: "comm", label: "沟通 / 协调 / 推动", w: 1.2, re: /沟通|协调|对接|干系人|利益相关方|跨部门|跨团队|多方|组织|汇报|推动/, h: 1,
       ev: "甲方对接枢纽：设计、施工、监理、供电多方接口" },
-    { id: "learn", label: "学习能力 / 自驱", w: 0.7, re: /学习|自驱|快速上手|自学|主动性/, h: 1,
+    { id: "learn", label: "学习能力 / 自驱", w: 0.7, re: /学习能力|持续学习|快速学习|乐于学习|善于学习|自驱|快速上手|自学|主动性/, h: 1,
       ev: "计算机本科 → 项目管理硕士；自学 AI 工具并做出可运行原型" },
     { id: "english", label: "英语能力", w: 0.8, re: /英语|英文|english|cet|四六级|雅思|托福|外语/i, h: 1,
       ev: "南洋理工大学全英文授课「AI 前沿与商业创新」研修（结业）" },
     { id: "awards", label: "比赛 / 荣誉", w: 0.6, re: /比赛|大赛|获奖|奖项|奖学金|荣誉/, h: 1,
       ev: "江苏省研究生「AI 赋能管理」大赛二等奖；校级两项；硕士二等奖学金" },
     { id: "cert", label: "证书 / 持证", w: 0.7, re: /证书|持证|资格证|认证/, h: 1,
-      ev: "PSM II、华为云云享专家、OSTA 物联网高级操作员" },
+      ev: "PSM II、华为云云享专家、OSTA 物联网高级操作员、IBM SkillsBuild 终身职业技能认证" },
     { id: "psm", label: "PSM / Scrum 认证", w: 0.8, re: /psm|scrum\s*master|csm|敏捷认证/i, h: 1,
       ev: "Professional Scrum Master™ II（Scrum.org）" },
-    { id: "pmp", label: "PMP / 软考 / 建造师", w: 0.8, re: /pmp|prince2|软考|信息系统项目管理师|系统集成项目管理|建造师/i, h: 0.4,
-      ev: "持 PSM II（Scrum.org 高级敏捷认证）+ OSTA 高级", gap: "PMP / 软考 / 建造师还没考；有 PSM II 与 OSTA 物联网高级操作员，Scrum 体系是实的" },
+    { id: "pmp", label: "PMP / 软考 / 项目管理资格", w: 0.8, re: /pmp|prince2|软考|信息系统项目管理师|系统集成项目管理/i, h: 0.4,
+      ev: "持 PSM II（Scrum.org 高级敏捷认证）+ OSTA 高级", gap: "PMP / 软考还没考；有 PSM II 与 OSTA 物联网高级操作员，Scrum 体系是实的" },
 
     // 工具
     { id: "excel", label: "Excel", w: 0.9, re: /excel|数据透视|vlookup|lookup|函数|电子表格/i, h: 1,
       ev: "Excel：数据透视表、VLOOKUP / IF 等函数、数据可视化" },
     { id: "sql", label: "SQL", w: 0.8, re: /sql|mysql|postgres|oracle|数据库|取数/i, h: 1,
-      ev: "SQL：查表取数（工具清单里）" },
+      ev: "SQL：数据查询、取数分析与业务看板支持" },
     { id: "python", label: "Python", w: 0.8, re: /python|pandas|爬虫|脚本/i, h: 1,
       ev: "Python：写脚本；园智汇原型后端 FastAPI" },
-    { id: "bi", label: "Power BI / Tableau", w: 0.8, re: /power\s*bi|tableau|看板|可视化|报表|\bbi\b/i, h: 1,
+    { id: "bi", label: "Power BI / Tableau", w: 0.8, re: /power\s*bi|tableau|(?:数据|业务|经营|报表|BI)\s*看板|可视化|报表|\bbi\b/i, h: 1,
       ev: "Power BI、Tableau、Excel 数据可视化" },
     { id: "office", label: "Office / PPT", w: 0.6, re: /office|word|ppt|powerpoint|办公软件/i, h: 1,
       ev: "Office（Word / PPT），商业计划书与路演" },
@@ -108,6 +112,27 @@
       ev: "Axure、Figma 做原型" },
     { id: "xmind", label: "XMind / 思维导图", w: 0.5, re: /xmind|思维导图|脑图/i, h: 1,
       ev: "XMind：WBS 与业务域梳理" },
+
+    // 全栈 / Web 开发基础（有毕业作品与原型凭证，但不算重型后端）
+    { id: "fullstack", label: "全栈 / Web 开发", w: 1, re: /html5?|css|javascript|php|golang|go\s*语言|区块链|腾讯云|全栈/i, h: 0.7,
+      ev: "本科毕业作品独立完成原生前端 + PHP/Golang 后端区块链管理系统并部署腾讯云；现有 React/FastAPI 原型实战",
+      gap: "偏产品与原型落地全栈，非专职高并发后端/前端研发" },
+
+    // 负向：硬门槛 / 非擅长方向，命中即进「没对上的」区
+    { id: "phd", label: "博士学历", w: 1, re: /博士|phd/i, h: 0,
+      gap: "目前为硕士在读，非博士学历" },
+    { id: "heavy_eng", label: "重型后端 / 系统级研发栈", w: 1,
+      re: /\bjava\b|spring\s*boot|c\+\+|\bc#|\brust\b|\bios\b|\bandroid\b|鸿蒙|k8s|kubernetes|docker|运维|嵌入式/i, h: 0,
+      gap: "做过 PHP / Golang / Python 与原生前端全栈原型，但未从事重型企业级研发栈开发" },
+    { id: "cad_eng_cert", label: "工程制图 / 算量 / 执业证", w: 1,
+      re: /autocad|\bcad\b|revit|\bbim\b|广联达|一级建造师|二级建造师|一建(?!设)|二建(?!设)|造价师|注册电气/i, h: 0,
+      gap: "偏甲方统筹与流程管理，未深度使用专业制图/算量软件，暂无建造师/造价师执业证" },
+    { id: "finance_legal", label: "财税 / 法务 / ERP", w: 1,
+      re: /\bcpa\b|\bacca\b|注册会计师|法考|法律职业资格|审计|税务|\bsap\b|erp\s*实施/i, h: 0,
+      gap: "无财税/法务/SAP 专业背景与执业资格" },
+    { id: "english_strong", label: "高分语言 / 海外经历", w: 1,
+      re: /雅思\s*[78]|托福\s*10|专八|母语|流利口语|海外留学|海外工作/, h: 0,
+      gap: "完成过南洋理工全英文研修，读写可应对，但无长期海外工作/留学或高分语言认证" },
   ];
 
   /* ---------- 示例 JD ---------- */
@@ -144,14 +169,21 @@
   }
 
   function yearsNeeded(text) {
-    const range = text.match(/(\d{1,2})\s*[-~–—到至]\s*(\d{1,2})\s*年/);
-    if (range && +range[1] <= 30 && +range[2] <= 30) return +range[1];
-    const a = text.match(/(\d+(?:\.\d+)?|[一二两三四五六七八九十]+)\s*年(?:以上|及以上)?[^，。；、\n]{0,12}?经验/);
+    // 区间只在「经验 / 工作 / 从业 / 任职 / 以上」语境里认，避免把「3-5 年规划」或「25-26 年」当年限
+    const rangeA = text.match(/(?:经验|工作|从业|任职|以上)[^，。；、\n]{0,8}?(\d{1,2})\s*[-~–—到至]\s*(\d{1,2})\s*年/);
+    const rangeB = text.match(/(?<![\d.])(\d{1,2})\s*[-~–—到至]\s*(\d{1,2})\s*年(?:以上|及以上)?(?:相关)?(?:工作|从业)?经验/);
+    const range = rangeA || rangeB;
+    if (range) {
+      const lo = +range[1];
+      const hi = +range[2];
+      if (lo > 0 && hi > 0 && lo <= hi && hi <= 30) return lo;
+    }
+    const a = text.match(/(?<![\d.\-–—~到至])(\d+(?:\.\d+)?|[一二两三四五六七八九十]+)\s*年(?:以上|及以上)?[^，。；、\n]{0,12}?经验/);
     if (a) {
       const n = cn2num(a[1]);
       if (n > 0 && n <= 30) return n;
     }
-    const b = text.match(/经验[^，。；、\n]{0,8}?(\d+(?:\.\d+)?|[一二两三四五六七八九十]+)\s*年/);
+    const b = text.match(/经验[^，。；、\n]{0,8}?(?<![\d.\-–—~到至])(\d+(?:\.\d+)?|[一二两三四五六七八九十]+)\s*年/);
     if (b) {
       const n = cn2num(b[1]);
       if (n > 0 && n <= 30) return n;
@@ -160,8 +192,8 @@
   }
 
   function yearsHit(n) {
-    const ev = "全职 1 年 2 个月（2024.05–2025.07，国企项目管理专员）+ 在读 7 个项目实践";
-    const gap = `JD 写 ${n} 年经验：我全职 1 年 2 个月 + 硕士在读 7 个项目，按「1 年 + 应届」谈更实在`;
+    const ev = "全职 1 年 2 个月（2024.05–2025.07，国企甲方项目管理专员，完整推进 7 个政府投资项目）+ 硕士在读 AI 原型实战";
+    const gap = `JD 写 ${n} 年经验：我全职 1 年 2 个月（完成 7 个政府投资项目）+ 硕士在读，按「1 年全职 + 应届」谈更实在`;
     if (n <= 1) return { h: 1, ev };
     if (n <= 2) return { h: 0.7, ev };
     if (n <= 3) return { h: 0.5, ev, gap };
@@ -191,6 +223,12 @@
         const n = yearsNeeded(text);
         if (n == null) continue;
         ({ h, ev, gap } = yearsHit(n));
+      } else if (r.fn) {
+        const res = r.fn(text);
+        if (!res) continue;
+        h = res.h != null ? res.h : r.h;
+        ev = res.ev || r.ev || "";
+        gap = res.gap || r.gap || "";
       } else if (r.re.test(text)) {
         h = r.h;
         ev = r.ev;

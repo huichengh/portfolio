@@ -193,6 +193,7 @@
   /* ---------- 统计数字 ---------- */
 
   function fillStats(libs) {
+    // 首页的总数统计按「全部素材」算（含隐藏 / 需密码解锁的那些）
     const items = libs.flatMap((l) => l.items || []);
     const s = {
       total: items.length,
@@ -443,11 +444,12 @@
 
     box.innerHTML = filled
       .map((l) => {
-        const items = l.items || [];
-        const n = items.length;
-        const vids = items.filter((i) => i.type === "video").length;
-        const pics = items.filter((i) => i.type === "image").length;
-        const thumbs = [...new Set(items.map(thumbOf).filter(Boolean))].slice(0, 3);
+        const all = l.items || [];
+        const shown = visibleItems(all); // 缩略图只用公开素材，不露隐藏图
+        const n = all.length;
+        const vids = all.filter((i) => i.type === "video").length;
+        const pics = all.filter((i) => i.type === "image").length;
+        const thumbs = [...new Set(shown.map(thumbOf).filter(Boolean))].slice(0, 3);
         const detail = [
           vids ? `视频 ${vids}` : "",
           pics ? `图片 ${pics}` : "",
@@ -640,10 +642,10 @@
 
   Promise.all([loadJSON("data/library.json"), loadJSON("data/projects.json")])
     .then(([lib, proj]) => {
-      const libs = visibleLibs(lib.libraries);
-      fillStats(libs);
-      renderStrip(libs);
-      renderLibs(libs);
+      const raw = lib.libraries || [];
+      fillStats(raw); // 总数含隐藏素材
+      renderStrip(visibleLibs(raw)); // 首屏视觉条只轮播公开素材
+      renderLibs(raw); // 库卡片：数字按全库，缩略图只用公开
       renderCases(proj);
     })
     .catch((e) => {

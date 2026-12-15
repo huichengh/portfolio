@@ -414,13 +414,19 @@ body.home {
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: 46ch;
+  text-wrap: pretty;
 }
 .hh-cta {
   margin-top: 26px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+}
+/* 首屏三颗按钮并排：左右内边距略收，给第三颗留位置 */
+.hh-cta .hh-btn {
+  padding: 0 18px;
 }
 .hh-quick {
   margin: 22px 0 0;

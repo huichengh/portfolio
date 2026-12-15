@@ -365,6 +365,13 @@
         note: "省赛二等奖",
       };
     }
+    if (slug.includes("blockchain")) {
+      return {
+        tag: "毕业作品 / 全栈 · 区块链",
+        pipe: ["H5 / CSS / JS", "PHP 业务接口", "Golang 链服务", "腾讯云上线"],
+        stats: [["手写", "原生前端"], ["双后端", "PHP + Golang"], ["上线", "云 + 备案"]],
+      };
+    }
     return {
       tag: p.kicker || "作品",
       pipe: (p.stack || []).slice(0, 4),

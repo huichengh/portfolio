@@ -10,6 +10,16 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.17.0 — 2026-12-15 · 核心作品新增 04「区块链管理系统」（广东白云学院本科毕业作品）
+
+- data/projects.json 加第 4 个作品（slug blockchain-mgmt-system，num 04）：标题「区块链管理系统」、kicker「毕业作品 / 全栈 · 区块链」、category「毕业作品」（categories 列表同步加在「AI 应用」后）、year 2024
+- summary 润色：「广东白云学院本科毕业作品。前端不用框架、不套模板，HTML5、CSS、JavaScript 手写；后端 PHP 接业务接口、Golang 写区块链相关的服务，合起来是一套基于区块链技术的管理系统。上线流程也是自己走完的：部署到腾讯云服务器，办完域名备案，搭好网站并解析上线。」
+- stack 8 项：HTML5 / CSS / JavaScript / PHP / Golang / 区块链 / 腾讯云 / 域名备案；没有填外链，note 写「独立完成 · 源码与演示地址整理后补」
+- 新图标 works/icons/blockchain.svg：白底圆角 + 蓝 / 墨两节相扣链环，与其余 3 个作品图标同一套画法
+- home.js 的 visualFor 加 blockchain 分支：流程「H5 / CSS / JS → PHP 业务接口 → Golang 链服务 → 腾讯云上线」；统计「手写 原生前端 / 双后端 PHP + Golang / 上线 云 + 备案」；tag 用「毕业作品 / 全栈 · 区块链」
+- 验证：首页核心作品渲染 4 张卡，第 4 张标题、summary、8 个技术标签、流程、统计、图标和 note 都正常（截图核过）
+- 待确认：year 暂填 2024（按 2024.05 入职推断本科毕业年份），项目名「区块链管理系统」也是按原话直译，有正式名字或年份不对告诉我改
+
 ## 1.3.16.1 — 2026-12-15 · 首页素材库统计改回含隐藏素材：71 项 / 视频 21 / 图片 50
 
 - 用户要求「首页素材库总的统计数字还是要包含隐藏的素材」→ home.js 的 fillStats 改吃原始 library 数据（不再先过 visibleLibs）：首页统计含隐藏后 total 50 → 71、video 16 → 21、image 50 不变

@@ -483,6 +483,56 @@
     }
   }
 
+  /* ---------- 开屏：先播这一屏，到点整屏上滑露出首页 ---------- */
+
+  function introScreen() {
+    const intro = $("#hh-splash");
+    const root = document.documentElement;
+    if (!intro) {
+      root.classList.remove("hh-splash-lock", "hh-splash-pause");
+      return;
+    }
+    if (root.classList.contains("hh-splash-off")) {
+      intro.remove();
+      root.classList.remove("hh-splash-lock", "hh-splash-pause");
+      return;
+    }
+
+    const HOLD = 3300; // 播完自我介绍的时间，和进度条动画 3.3s 对齐
+    const SLIDE = 980; // 与 CSS 的 0.95s 上滑对齐
+    const under = $$(".skip, .site-head, main, .site-foot");
+    under.forEach((el) => el.setAttribute("inert", ""));
+
+    let closed = false;
+    let timer = window.setTimeout(close, HOLD);
+
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+
+    function close() {
+      if (closed) return;
+      closed = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+      intro.removeEventListener("click", close);
+      // 幕布开始上滑：放开首页的入场动画，滚动先锁到滑完
+      root.classList.remove("hh-splash-pause");
+      intro.classList.add("is-out");
+      window.setTimeout(finish, SLIDE);
+    }
+
+    function finish() {
+      intro.remove();
+      root.classList.remove("hh-splash-lock");
+      under.forEach((el) => el.removeAttribute("inert"));
+    }
+
+    intro.classList.add("is-play");
+    intro.addEventListener("click", close);
+    window.addEventListener("keydown", onKey);
+  }
+
   /* ---------- 匿名留言：推到 Server酱（只主人可见） ---------- */
 
   // Server酱 SendKey：https://sct.ftqq.com/sendkey 微信扫码登录后复制，形如 SCTxxxx
@@ -577,6 +627,7 @@
 
   /* ---------- 启动 ---------- */
 
+  introScreen();
   waves();
   spotlight();
   tilt();

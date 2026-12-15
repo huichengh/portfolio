@@ -19,10 +19,51 @@
     />
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/home.css" />
+    <script>
+      /* 开屏：带锚点进来（从别的页跳 #about 等）或系统开了「减少动态效果」就不播 */
+      (function () {
+        var de = document.documentElement;
+        if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          de.classList.add("hh-splash-off");
+        } else {
+          de.classList.add("hh-splash-lock", "hh-splash-pause");
+        }
+      })();
+    </script>
+    <noscript><style>.hh-splash{display:none!important}</style></noscript>
   </head>
 
   <body class="home" data-base="">
     <a class="skip" href="#main">跳到主要内容</a>
+
+    <!-- 开屏：先看这一屏，约 3.3 秒后整屏上滑，露出首页 -->
+    <div class="hh-splash" id="hh-splash" aria-label="开屏介绍">
+      <span class="hh-splash-grain" aria-hidden="true"></span>
+      <div class="hh-splash-inner">
+        <p class="hh-splash-l">
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.12s">我是 黄晖铖</i></span>
+        </p>
+        <p class="hh-splash-l">
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.34s">很高兴认识你</i></span>
+        </p>
+        <p class="hh-splash-claim">
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.62s">我正在努力成为</i></span>
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.76s">懂技术的项目管理者</i></span>
+        </p>
+        <div class="hh-splash-copy hh-splash-fade" style="--d: 1.3s">
+          <p>在国企甲方跟过 7 个政府投资项目，从申报跟到竣工结算。</p>
+          <p>现在把工程流程写成能点开的 AI 原型，也用 AI 做视频和插画。</p>
+        </div>
+        <div class="hh-splash-copy hh-splash-fade" style="--d: 1.52s">
+          <p>这里放着我的作品、按工具分库的素材，还有游戏和树洞。</p>
+        </div>
+        <div class="hh-splash-actions hh-splash-fade" style="--d: 1.78s">
+          <button class="hh-splash-go" type="button" id="hh-splash-go">进主页看看 <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <button class="hh-splash-skip" type="button" id="hh-splash-skip">跳过</button>
+      <span class="hh-splash-bar" aria-hidden="true"></span>
+    </div>
 
     <header class="site-head hh-nav">
       <div class="wrap">
@@ -509,7 +550,7 @@
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.13.1</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.14.0</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>

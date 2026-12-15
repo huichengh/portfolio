@@ -10,6 +10,17 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.14.0 — 2026-12-15 · 首页加开屏：纸面宋体自述，约 3.3 秒后整屏上滑落到首页
+
+- 首页新增整屏开屏 #hh-splash（fixed、z-index 300）：暖白纸面 + 几团很淡的灰蓝柔影（多层 radial-gradient）+ SVG 纸纹颗粒（feTurbulence data URI，mix-blend-mode: multiply，opacity 0.42）
+- 排版照参考视频的路子：左对齐一列，宋体（Noto Serif SC / 思源宋体 → STZhongsong → SimSun 兜底），两行小字「我是 黄晖铖」「很高兴认识你」→ 粗体大字两行「我正在努力成为 / 懂技术的项目管理者」→ 两段小字（甲方 7 个项目 / AI 原型 / 作品、素材、游戏、树洞）→ 蓝色胶囊按钮「进主页看看 ↓」
+- 入场时序：0.12s / 0.34s 两行小字 → 0.62s / 0.76s 两行大字（遮罩内 translateY 118%→0 升起）→ 1.3s / 1.52s 文案 + 1.78s 按钮（淡入上移）；底部 2px 进度条 3.3s 走满；3.3s 后 .is-out 用 0.95s cubic-bezier(.72,0,.18,1) 整屏上滑 -101%，0.98s 后移除节点
+- 和首页入场联动：开屏期间 html 挂 hh-splash-lock（锁滚动）+ hh-splash-pause（animation-play-state: paused 按住所有 [data-enter]）；上滑开始那一瞬只解除 pause，首页 hero 的入场动画跟着幕布掀起一起出来；底层 .skip / header / main / footer 设 inert，Tab 不会跑到幕布后面
+- 跳过方式：右上角「跳过」、点幕布任意处、按 Esc、点「进主页看看」都立刻上滑；带锚点进来（内页点 #about / #letter 等）、系统开「减少动态效果」、无 JS（noscript 内联样式）都直接不播；这些路径 inline head 脚本会先给 html 加 hh-splash-off，避免闪一下
+- 配色没有照搬参考视频的粉色按钮，收在站内河海蓝（蓝渐变胶囊 + 淡蓝进度条），纸面用冷灰白呼应首页
+- 踩坑：overlay 最初叫 .hh-intro，和首页 hero 段落既有的 .hh-intro（max-width 40ch 等）撞类，开屏只占左边约 330px；整套改名 hh-splash-* 后满屏正常，hero 段落类名也改回去了
+- 验证：1440×810 / 1280×720 / 390×844 截最终态排版正常（390 下内容 222–622px、391 以内无溢出）；虚拟时间 800ms 时 #hh-splash 在、html 带 lock+pause、4 个 inert；6s 时节点已移除、html 类清空、无 inert；#about 与 forced reduced-motion 两条路径都不播且直接显示首页
+
 ## 1.3.13.1 — 2026-12-15 · 右上角导航把「游戏经历」挪到「树洞」右边
 
 - 10 个页面的导航顺序从「作品 素材库 游戏经历 关于 留言 树洞 GitHub」改成「作品 素材库 关于 留言 树洞 游戏经历 GitHub」（用户要求：游戏经历放在树洞右边）

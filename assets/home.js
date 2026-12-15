@@ -186,6 +186,10 @@
     });
   }
 
+  // 隐藏素材：data/library.json 里 hidden: true 的条目，不统计、不进轮播/卡片
+  const visibleItems = (items) => (items || []).filter((it) => !it.hidden);
+  const visibleLibs = (libs) => (libs || []).map((l) => ({ ...l, items: visibleItems(l.items) }));
+
   /* ---------- 统计数字 ---------- */
 
   function fillStats(libs) {
@@ -636,7 +640,7 @@
 
   Promise.all([loadJSON("data/library.json"), loadJSON("data/projects.json")])
     .then(([lib, proj]) => {
-      const libs = lib.libraries || [];
+      const libs = visibleLibs(lib.libraries);
       fillStats(libs);
       renderStrip(libs);
       renderLibs(libs);

@@ -36,6 +36,14 @@ function thumbOf(item) {
   return "";
 }
 
+// 隐藏素材：hidden: true 的条目不统计、不进列表、不进首页轮播
+function visibleItems(items) {
+  return (items || []).filter((it) => !it.hidden);
+}
+function visibleLibs(libs) {
+  return (libs || []).map((lib) => ({ ...lib, items: visibleItems(lib.items) }));
+}
+
 /* ---------- 作品 ---------- */
 
 function projectCard(p) {
@@ -131,7 +139,7 @@ async function initHome() {
   if (!wall && !stat) return;
 
   const data = await loadJSON("data/library.json");
-  const libs = data.libraries || [];
+  const libs = visibleLibs(data.libraries);
 
   if (stat) {
     stat.textContent = libs.reduce((n, l) => n + (l.items || []).length, 0);
@@ -182,7 +190,7 @@ async function initLibraryIndex() {
   const grid = $("#libraries");
   if (!grid) return;
   const data = await loadJSON("data/library.json");
-  grid.innerHTML = data.libraries
+  grid.innerHTML = visibleLibs(data.libraries)
     .map((lib) => {
       const items = lib.items || [];
       const n = items.length;
@@ -249,7 +257,7 @@ async function initLibraryPage() {
   if (!slug) return;
 
   const data = await loadJSON("data/library.json");
-  const lib = data.libraries.find((l) => l.slug === slug);
+  const lib = visibleLibs(data.libraries).find((l) => l.slug === slug);
   const titleEl = $("#lib-title");
   const descEl = $("#lib-desc");
   const grid = $("#assets");

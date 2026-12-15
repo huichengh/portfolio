@@ -10,6 +10,14 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.14.1 — 2026-12-15 · 「西湖男友视角」三条短片设为隐藏（hidden: true）
+
+- data/library.json：Muse 库短片分类下 3 条「西湖男友视角 · 白天 JK 椭圆脸 / 夜晚 JK 椭圆脸 / 白天 JK 第一版」各加 "hidden": true——不删记录、文件仍在仓库，只是所有页面不展示
+- 渲染层加统一过滤：app.js 新增 visibleItems() / visibleLibs()，initHome（#stat-assets、#hero-wall）、initLibraryIndex（库卡片张数、缩略图）、initLibraryPage（列表、分类计数、筛选）都走它；home.js 同名两个小函数，fillStats / renderStrip（首屏 AIGC 视觉条的轮播池）/ renderLibs（库卡片计数、缩略图）走它
+- 计数跟着变：首页 71 → 68 项素材，视频 21 → 18，图片 50 不变；Muse 库 54 → 51 项，短片 16 → 13（宣传片 2 / MV 4 / 写真 32 不变）；首页 HTML 里的静态占位数字 71 / 21 也改成 68 / 18，避免脚本加载前闪一下旧数
+- 以后要隐藏任何素材：在 data/library.json 对应条目里加一行 "hidden": true；想恢复就删掉那一行
+- 验证：无头 dump 首页 0 处「男友视角」，data-stat total=68 / video=18 / image=50；/library/muse/ 渲染 51 张卡片、筛选显示「全部 51 / 短片 13」、无男友视角；/library/ 总览 Muse 卡显示 51 项素材（Antigravity 16、Flow 1 不变）
+
 ## 1.3.14.0 — 2026-12-15 · 首页加开屏：纸面宋体自述，约 3.3 秒后整屏上滑落到首页
 
 - 首页新增整屏开屏 #hh-splash（fixed、z-index 300）：暖白纸面 + 几团很淡的灰蓝柔影（多层 radial-gradient）+ SVG 纸纹颗粒（feTurbulence data URI，mix-blend-mode: multiply，opacity 0.42）

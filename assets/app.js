@@ -36,9 +36,28 @@ function thumbOf(item) {
   return "";
 }
 
-// 隐藏素材：hidden: true 的条目不统计、不进列表、不进首页轮播
+// 隐藏素材：hidden: true 的条目平时不统计、不进列表；在素材库页输入密码解锁后（当前标签页）才显示
+const VAULT_STORE = "hh-vault";
+const VAULT_HASH = "a5a2b06b483e213516f476632e57d7562e4ddaa618a66f0b95c68108088b38f6"; // sha256
+function vaultOpen() {
+  try {
+    return sessionStorage.getItem(VAULT_STORE) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+function setVault(on) {
+  try {
+    if (on) sessionStorage.setItem(VAULT_STORE, "1");
+    else sessionStorage.removeItem(VAULT_STORE);
+  } catch (e) {}
+}
+function hiddenCount(lib) {
+  return ((lib && lib.items) || []).filter((it) => it.hidden).length;
+}
 function visibleItems(items) {
-  return (items || []).filter((it) => !it.hidden);
+  const open = vaultOpen();
+  return (items || []).filter((it) => !it.hidden || open);
 }
 function visibleLibs(libs) {
   return (libs || []).map((lib) => ({ ...lib, items: visibleItems(lib.items) }));
@@ -190,10 +209,15 @@ async function initLibraryIndex() {
   const grid = $("#libraries");
   if (!grid) return;
   const data = await loadJSON("data/library.json");
-  grid.innerHTML = visibleLibs(data.libraries)
+  const unlocked = vaultOpen();
+  grid.innerHTML = (data.libraries || [])
     .map((lib) => {
-      const items = lib.items || [];
+      const items = visibleItems(lib.items);
       const n = items.length;
+      const hc = hiddenCount(lib);
+      const lockTag = hc
+        ? `<span class="lib-lock${unlocked ? " is-open" : ""}">${unlocked ? "🔓" : "🔒"} ${unlocked ? "已解锁 " : "隐藏 "}${hc} 项</span>`
+        : "";
       const thumbs = [...new Set(items.map(thumbOf).filter(Boolean))].slice(0, 3);
       const strip = thumbs.length
         ? `<span class="lib-thumbs">${thumbs
@@ -209,7 +233,7 @@ async function initLibraryIndex() {
           </span>
           <p>${esc(lib.desc)}</p>
           <span class="lib-meta">
-            <span>${n === 0 ? "待补充" : n + " 项素材"}</span>
+            <span>${n === 0 ? "待补充" : n + " 项素材"}${lockTag}</span>
             <span>进入 →</span>
           </span>
         </a>`;
@@ -235,7 +259,8 @@ function assetCard(item, ai) {
     media = `<span>${esc((item.type || "file").toUpperCase())}</span>`;
   }
 
-  const badge = ai ? `<span class="asset-ai">AI</span>` : "";
+  const badge = (ai ? `<span class="asset-ai">AI</span>` : "") +
+    (item.hidden ? `<span class="asset-lock" title="隐藏内容" aria-label="隐藏内容">🔒</span>` : "");
   const dur =
     item.type === "video" && item.duration
       ? `<span class="asset-dur">▶ ${esc(item.duration)}</span>`
@@ -252,20 +277,131 @@ function assetCard(item, ai) {
     </a>`;
 }
 
+/* ---------- 隐藏内容锁：🔒 密码解锁（客户端校验，只防随手看） ---------- */
+
+async function vaultCheck(pw) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+  const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return hex === VAULT_HASH;
+}
+
+let vaultDlg = null;
+function askVault() {
+  if (!vaultDlg) {
+    vaultDlg = document.createElement("dialog");
+    vaultDlg.className = "vault-dialog";
+    vaultDlg.setAttribute("aria-labelledby", "vault-dlg-title");
+    vaultDlg.innerHTML = `
+      <form class="vault-form" id="vault-form" novalidate>
+        <div class="vault-form-head">
+          <h3 id="vault-dlg-title">🔒 隐藏内容</h3>
+          <button class="vault-x" type="button" data-vault-close aria-label="关闭">×</button>
+        </div>
+        <p class="vault-sub">输入密码，解锁这个分库里没公开的素材。</p>
+        <label class="vault-label" for="vault-pw">密码</label>
+        <input class="vault-pw" id="vault-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="请输入密码" />
+        <p class="vault-err" id="vault-err" role="alert"></p>
+        <div class="vault-actions">
+          <button class="vault-submit" type="submit">解锁</button>
+          <button class="vault-cancel" type="button" data-vault-close>先不看</button>
+        </div>
+      </form>`;
+    document.body.appendChild(vaultDlg);
+    const form = vaultDlg.querySelector("#vault-form");
+    const pw = vaultDlg.querySelector("#vault-pw");
+    const err = vaultDlg.querySelector("#vault-err");
+    const btn = vaultDlg.querySelector(".vault-submit");
+
+    vaultDlg.querySelectorAll("[data-vault-close]").forEach((el) => {
+      el.addEventListener("click", () => vaultDlg.close());
+    });
+    vaultDlg.addEventListener("click", (e) => {
+      if (e.target === vaultDlg) vaultDlg.close();
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = pw.value;
+      if (!val) {
+        err.textContent = "先输密码。";
+        pw.focus();
+        return;
+      }
+      err.textContent = "";
+      btn.disabled = true;
+      try {
+        const ok = await vaultCheck(val);
+        if (!ok) {
+          err.textContent = "密码不对，再想想。";
+          vaultDlg.classList.remove("is-shake");
+          void vaultDlg.offsetWidth;
+          vaultDlg.classList.add("is-shake");
+          pw.select();
+          window.setTimeout(() => {
+            btn.disabled = false;
+          }, 500);
+          return;
+        }
+        setVault(true);
+        vaultDlg.close();
+        location.reload();
+      } catch (ex) {
+        err.textContent = "这浏览器没法校验密码，换个浏览器试试。";
+        btn.disabled = false;
+      }
+    });
+  }
+  if (typeof vaultDlg.showModal === "function") vaultDlg.showModal();
+  else vaultDlg.setAttribute("open", "");
+  window.setTimeout(() => {
+    const p = vaultDlg.querySelector("#vault-pw");
+    if (p) p.focus();
+  }, 40);
+}
+
+function makeVaultBar(hc) {
+  if (!hc) return null;
+  const open = vaultOpen();
+  const bar = document.createElement("div");
+  bar.className = "vault" + (open ? " is-open" : "");
+  bar.innerHTML = `
+    <span class="vault-ico" aria-hidden="true">${open ? "🔓" : "🔒"}</span>
+    <span class="vault-txt">
+      <b>${open ? `隐藏内容已解锁 · ${hc} 项` : `隐藏内容 ${hc} 项`}</b>
+      <em>${
+        open
+          ? "带 🔒 角标的就是隐藏素材；只在这个标签页有效，关掉或点右边就重新锁上。"
+          : "本人写真、路上女生、男友视角这些不公开的素材，输入密码才能看。"
+      }</em>
+    </span>
+    <button class="vault-btn" type="button">${open ? "重新锁上" : "输入密码查看"}</button>`;
+  bar.querySelector(".vault-btn").addEventListener("click", () => {
+    if (open) {
+      setVault(false);
+      location.reload();
+      return;
+    }
+    askVault();
+  });
+  return bar;
+}
+
 async function initLibraryPage() {
   const slug = document.body.dataset.platform;
   if (!slug) return;
 
   const data = await loadJSON("data/library.json");
-  const lib = visibleLibs(data.libraries).find((l) => l.slug === slug);
+  const raw = (data.libraries || []).find((l) => l.slug === slug);
   const titleEl = $("#lib-title");
   const descEl = $("#lib-desc");
   const grid = $("#assets");
 
-  if (!lib) {
+  if (!raw) {
     titleEl.textContent = "未找到这个库";
     return;
   }
+
+  const lib = { ...raw, items: visibleItems(raw.items) };
+  const hc = hiddenCount(raw);
 
   document.title = `${lib.name} · 素材库 · 黄晖铖`;
   titleEl.textContent = lib.name;
@@ -277,6 +413,10 @@ async function initLibraryPage() {
     note.textContent = lib.note;
     descEl.after(note);
   }
+
+  // 有隐藏素材就先放一条锁栏：锁定态提示「隐藏内容 N 项」，解锁后变「已解锁」
+  const vaultBar = makeVaultBar(hc);
+  if (vaultBar) grid.before(vaultBar);
 
   const items = lib.items || [];
   if (items.length === 0) {

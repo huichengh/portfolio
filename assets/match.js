@@ -1,5 +1,5 @@
 /* ============================================================
-   match.js — 首页「岗位匹配打分」：粘贴岗位要求 → 对照站上经历 → 0–100
+   match.js — 首页「岗位匹配评估」：粘贴岗位要求 → 对照站上经历 → 0–100
    纯本地规则匹配，不联网、不上传
    ============================================================ */
 
@@ -12,9 +12,61 @@
   const clearBtn = document.getElementById("hm-clear");
   const status = document.getElementById("hm-status");
   const result = document.getElementById("hm-result");
+  const copyBtn = document.getElementById("hm-copy");
+  const copyStatus = document.getElementById("hm-copy-status");
   if (!openBtn || !dlg || !form || !ta) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildReport(res) {
+    const b = band(res.score);
+    const lines = [];
+    lines.push("【黄晖铖 · 岗位匹配评估报告】");
+    lines.push(`综合得分：${res.score} / 100（${b.t}）`);
+    lines.push(
+      `命中 ${res.hits.length} 项 · 部分 ${res.parts.length} 项 · 没对上 ${res.misses.length} 项 · 加权匹配 ${res.ratio}% · 共识别 ${res.count} 条要求点`
+    );
+    if (res.hits.length) {
+      lines.push(
+        `对得上的核心依据：${res.hits.slice(0, 6).map((x) => x.label).join("、")}${res.hits.length > 6 ? " 等" : ""}`
+      );
+    }
+    if (res.parts.length) {
+      lines.push(
+        `部分沾边：${res.parts.map((x) => `${x.label}（${x.gap || x.ev}）`).join("；")}`
+      );
+    }
+    if (res.misses.length) {
+      lines.push(
+        `待确认缺口：${res.misses.map((x) => `${x.label}（${x.gap || "站上没写过这块经历"}）`).join("；")}`
+      );
+    }
+    lines.push("—— 来源：黄晖铖作品集 · 岗位匹配评估（规则匹配，仅供初筛参考）");
+    return lines.join("\n");
+  }
 
   /* ---------- 简历侧的知识：每条规则 = 岗位提到的一个要求点 ---------- */
 
@@ -255,12 +307,27 @@
   /* ---------- 渲染 ---------- */
 
   let runId = 0;
+  let lastRes = null;
+
+  function flashCopy(msg, ok) {
+    if (!copyStatus) return;
+    copyStatus.textContent = msg;
+    copyStatus.className = "hm-copy-status" + (ok ? " is-ok" : " is-err");
+    window.clearTimeout(flashCopy._t);
+    if (ok) {
+      flashCopy._t = window.setTimeout(() => {
+        if (copyStatus) copyStatus.textContent = "";
+      }, 2600);
+    }
+  }
 
   function li(cls, mark, title, sub) {
     return `<li><span class="hm-ck${cls ? " " + cls : ""}">${mark}</span><div><b>${title}</b><em>${sub}</em></div></li>`;
   }
 
   function render(res) {
+    lastRes = res;
+    if (copyStatus) copyStatus.textContent = "";
     const b = band(res.score);
     const ring = document.getElementById("hm-ring");
     const num = document.getElementById("hm-num");
@@ -302,6 +369,7 @@
   function say(msg) {
     status.textContent = msg;
     result.hidden = true;
+    if (copyStatus) copyStatus.textContent = "";
   }
 
   function run() {
@@ -330,6 +398,19 @@
       dlg.setAttribute("open", "");
     }
     window.setTimeout(() => ta.focus(), 60);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!lastRes) {
+        flashCopy("先粘贴 JD 跑出结果再复制。", false);
+        return;
+      }
+      copyBtn.disabled = true;
+      const ok = await copyText(buildReport(lastRes));
+      copyBtn.disabled = false;
+      flashCopy(ok ? "已复制评估报告，可直接粘贴留档 ✓" : "复制失败，请手动选择文本复制", ok);
+    });
   }
 
   openBtn.addEventListener("click", openDialog);

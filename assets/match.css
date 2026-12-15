@@ -433,3 +433,53 @@ dialog.hm-dialog::backdrop {
     transform: none;
   }
 }
+
+/* ---------- 结果区：一键复制匹配评估报告 ---------- */
+
+.hm-report {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hm-copy-btn {
+  height: 34px;
+  padding: 0 15px;
+  border: 1px solid var(--hh-blue);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--hh-blue);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease,
+    transform 0.16s ease, box-shadow 0.2s ease;
+}
+.hm-copy-btn:hover {
+  background: var(--hh-blue);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -16px rgba(40, 70, 150, 0.8);
+}
+.hm-copy-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.hm-copy-status {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #1c7a4e;
+}
+.hm-copy-status.is-err {
+  color: #b5342a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-copy-btn:hover {
+    transform: none;
+  }
+}

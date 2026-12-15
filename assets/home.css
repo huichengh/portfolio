@@ -414,7 +414,7 @@ body.home {
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--ink-2);
-  max-width: 46ch;
+  max-width: 47ch;
   text-wrap: pretty;
 }
 .hh-cta {
@@ -434,7 +434,7 @@ body.home {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px 10px;
   font-size: 13.5px;
   color: var(--muted);
 }

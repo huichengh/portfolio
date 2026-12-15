@@ -1,0 +1,468 @@
+/* ============================================================
+   brief.css — HR / 面试官轻量交互：
+   1) 首屏岗位视角切换器 .hh-lens
+   2) 30 秒速览 / 转发摘要弹窗 dialog.brief-dialog + .hh-quick-brief
+   3) 运用工具 → 实战印证联动条 .ev-bar / [data-ev]
+   ============================================================ */
+
+/* ---------- 1. 岗位视角切换器 ---------- */
+
+.hh-lens {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hh-lens-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-right: 1px;
+}
+.hh-lens-pill {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease,
+    background 0.16s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+.hh-lens-pill:hover {
+  color: var(--hh-blue);
+  border-color: var(--hh-blue);
+  transform: translateY(-1px);
+}
+.hh-lens-pill.is-on {
+  color: var(--hh-blue);
+  border-color: rgba(40, 70, 150, 0.5);
+  background: rgba(40, 70, 150, 0.08);
+  font-weight: 500;
+  box-shadow: 0 6px 14px -12px rgba(40, 70, 150, 0.8);
+}
+
+/* 视角聚焦时：高亮对应的工具 / 方法药丸 */
+#about .tools dd span {
+  cursor: help;
+  transition: border-color 0.18s ease, color 0.18s ease,
+    background 0.18s ease, box-shadow 0.18s ease;
+}
+#about .plain .ev-in {
+  cursor: help;
+  border-bottom: 1px dotted rgba(40, 70, 150, 0.45);
+  border-radius: 4px;
+  transition: color 0.18s ease, background 0.18s ease,
+    box-shadow 0.18s ease, border-color 0.18s ease;
+}
+#about .tools dd span.is-lens-hit {
+  border-color: var(--hh-blue);
+  color: var(--hh-blue);
+  background: rgba(40, 70, 150, 0.08);
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.13);
+}
+#about .plain .ev-in.is-lens-hit {
+  color: var(--hh-blue);
+  background: rgba(40, 70, 150, 0.09);
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.11);
+  border-bottom-color: transparent;
+}
+
+/* ---------- 2. 30 秒速览入口按钮（.hh-quick 行内） ---------- */
+
+.hh-quick-tool {
+  display: inline-flex;
+  align-items: center;
+}
+.hh-quick-brief {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px dashed rgba(40, 70, 150, 0.42);
+  border-radius: 999px;
+  background: rgba(40, 70, 150, 0.05);
+  color: var(--hh-blue);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease,
+    transform 0.16s ease, box-shadow 0.2s ease;
+}
+.hh-quick-brief:hover {
+  background: rgba(40, 70, 150, 0.1);
+  border-color: var(--hh-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -16px rgba(40, 70, 150, 0.7);
+}
+
+/* ---------- 3. 运用工具 → 实战印证联动条 ---------- */
+
+.ev-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  transition: border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease;
+}
+.ev-bar.is-on {
+  border-color: rgba(40, 70, 150, 0.32);
+  background: rgba(40, 70, 150, 0.05);
+  color: var(--ink-2);
+  box-shadow: 0 10px 24px -22px rgba(40, 70, 150, 0.8);
+}
+.ev-bar-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.ev-bar.is-on .ev-bar-dot {
+  background: var(--hh-blue);
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.14);
+}
+.ev-bar-txt {
+  min-width: 0;
+}
+.ev-bar-txt b {
+  color: var(--hh-blue);
+  font-weight: 600;
+  margin-right: 6px;
+}
+#about .tools dd span.is-ev-on {
+  border-color: var(--hh-blue);
+  color: var(--hh-blue);
+  background: rgba(40, 70, 150, 0.08);
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.12);
+}
+#about .plain .ev-in.is-ev-on {
+  color: var(--hh-blue);
+  background: rgba(40, 70, 150, 0.08);
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.08);
+  border-bottom-color: transparent;
+}
+#about [data-ev].is-ev-pin {
+  box-shadow: 0 0 0 3px rgba(40, 70, 150, 0.16);
+}
+
+/* ---------- 4. 30 秒速览弹窗 ---------- */
+
+dialog.brief-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(90vh, 880px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff 0%, #f9fbff 100%);
+  color: var(--ink);
+  font-family: var(--font);
+  box-shadow: 0 44px 90px -34px rgba(12, 29, 66, 0.55);
+  overflow: hidden;
+}
+dialog.brief-dialog::backdrop {
+  background: rgba(11, 19, 38, 0.44);
+  backdrop-filter: blur(3px);
+}
+.brief-panel {
+  max-height: min(90vh, 880px);
+  overflow: auto;
+  padding: 22px 24px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.brief-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brief-eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--hh-blue);
+}
+.brief-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.brief-sub {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 58ch;
+}
+.brief-x {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -2px -6px 0 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.brief-x:hover {
+  color: var(--ink);
+  background: rgba(40, 70, 150, 0.06);
+  border-color: var(--line);
+}
+.brief-tags {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.brief-tags li {
+  padding: 4px 10px;
+  border: 1px solid rgba(40, 70, 150, 0.24);
+  border-radius: 999px;
+  background: rgba(40, 70, 150, 0.05);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--hh-blue);
+}
+.brief-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.brief-cell {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 22px -24px rgba(20, 22, 26, 0.5);
+}
+.brief-cell h4 {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.brief-cell p {
+  margin: 0;
+  font-size: 12.3px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.brief-cell p + p {
+  margin-top: 4px;
+}
+.brief-cell b {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.brief-metrics {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.brief-metrics li {
+  padding: 7px 4px;
+  border-radius: 9px;
+  background: rgba(40, 70, 150, 0.05);
+  text-align: center;
+}
+.brief-metrics b {
+  display: block;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--hh-blue);
+}
+.brief-metrics span {
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.brief-reco {
+  margin-top: 12px;
+  padding: 13px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(40, 70, 150, 0.04);
+}
+.brief-reco-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.brief-reco-head h4 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.brief-reco-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.brief-reco-tab {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease,
+    border-color 0.16s ease;
+}
+.brief-reco-tab:hover {
+  color: var(--hh-blue);
+  border-color: var(--hh-blue);
+}
+.brief-reco-tab.is-on {
+  color: #fff;
+  background: var(--hh-blue);
+  border-color: var(--hh-blue);
+  font-weight: 500;
+}
+.brief-reco-text {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12.8px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.brief-reco-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.brief-copy {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #1d3a7a, #284696 55%, #3b6ce6);
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 12px 22px -16px rgba(28, 56, 130, 0.85);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.brief-copy:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 26px -16px rgba(28, 56, 130, 0.9);
+}
+.brief-copy:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.brief-copy-status {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #1c7a4e;
+}
+.brief-copy-status.is-err {
+  color: #b5342a;
+}
+.brief-foot {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 720px) {
+  .brief-panel {
+    padding: 18px 16px 15px;
+  }
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+  .brief-title {
+    font-size: 18px;
+  }
+  .brief-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .brief-metrics b {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hh-lens {
+    gap: 5px;
+  }
+  .hh-lens-pill {
+    height: 25px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-lens-pill:hover,
+  .hh-quick-brief:hover,
+  .brief-copy:hover {
+    transform: none;
+  }
+  .hh-lens-pill,
+  .hh-quick-brief,
+  .ev-bar,
+  .ev-bar-dot,
+  #about [data-ev] {
+    transition: none;
+  }
+}

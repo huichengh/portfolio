@@ -6,7 +6,7 @@
     <title>黄晖铖 · 作品集</title>
     <meta
       name="description"
-      content="黄晖铖的作品集：园智汇、苏果智选、水之子等 AI 原型，以及按生成工具分库归档的视频与插画素材。"
+      content="黄晖铖的作品集：聚焦工程项目管理与 AI 产品落地，涵盖园智汇、苏果智选、水之子等可交互原型及 AIGC 视觉归档。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="黄晖铖 · 作品集" />
@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/home.css" />
     <link rel="stylesheet" href="assets/match.css" />
+    <link rel="stylesheet" href="assets/brief.css" />
     <script>
       /* 开屏：带锚点进来（从别的页跳 #about 等）或系统开了「减少动态效果」就不播 */
       (function () {
@@ -48,20 +49,20 @@
           <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.34s">很高兴认识你</i></span>
         </p>
         <p class="hh-splash-claim">
-          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.62s">我正在努力成为</i></span>
-          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.76s">懂技术的项目管理者</i></span>
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.62s">以工程项目管理为底座</i></span>
+          <span class="hh-mask"><i class="hh-mask-i" style="--d: 0.76s">构建可落地的 AI 业务系统</i></span>
         </p>
         <p class="hh-splash-edge hh-splash-fade" style="--d: 1.04s">
           <b>个人优势</b>用 AI 原型重构传统项目管理与业务流程
         </p>
         <div class="hh-splash-copy hh-splash-fade" style="--d: 1.3s">
-          <p>在国企甲方推进过 7 个政府投资项目，</p>
-          <p>如今把工程流程做成能点开的 AI 原型，</p>
-          <p>也用 AI 做视频和插画。</p>
+          <p>具备国企甲方项目管理经验，</p>
+          <p>全周期统筹 7 个政府投资项目；</p>
+          <p>致力于将复杂工程业务流转化为可交互 AI 原型。</p>
         </div>
         <div class="hh-splash-copy hh-splash-fade" style="--d: 1.52s">
-          <p>这里放着我的作品、分库归档的素材，</p>
-          <p>还有游戏经历和树洞。</p>
+          <p>站内归档有 AI 系统原型、AIGC 视觉库，</p>
+          <p>以及跨界实践与思考记录。</p>
         </div>
         <div class="hh-splash-actions hh-splash-fade" style="--d: 1.78s">
           <button class="hh-splash-go" type="button" id="hh-splash-go">进主页看看 <span aria-hidden="true">↓</span></button>
@@ -106,12 +107,19 @@
             </div>
             <p class="hh-role" data-enter="2">工程项目管理 × AI 原型构建 × AIGC 视觉创作</p>
             <p class="hh-edge" data-enter="2"><b>个人优势</b>用 AI 原型重构传统项目管理与业务流程</p>
+            <div class="hh-lens" id="hh-lens" role="group" aria-label="按目标岗位聚焦">
+              <span class="hh-lens-label">按目标岗位聚焦：</span>
+              <button class="hh-lens-pill is-on" type="button" data-lens="all" aria-pressed="true">全部</button>
+              <button class="hh-lens-pill" type="button" data-lens="ai" aria-pressed="false">AI 产品与项目管理</button>
+              <button class="hh-lens-pill" type="button" data-lens="eng" aria-pressed="false">工程与数字化统筹</button>
+              <button class="hh-lens-pill" type="button" data-lens="data" aria-pressed="false">数据分析与运营</button>
+            </div>
             <p class="hh-intro" data-enter="3">
-              国企甲方出身，完整推进 7 个政府投资项目从立项申报到竣工结算。现将工程业务流重构为可交互的 AI 原型，也用 AIGC 创作视频与插画。
+              具备国企甲方项目管理经验，深度参与 7 个政府投资项目从申报到竣工结算的全周期落地。现致力于将复杂工程业务流转化为可交互 AI 原型，兼具 AIGC 视觉创作能力。
             </p>
             <div class="hh-cta" data-enter="3">
-              <a class="hh-btn hh-btn--primary" href="#work">探索 AI 作品 →</a>
-              <a class="hh-btn" href="#library">逛素材库 <span class="hh-count" data-stat="total">71</span></a>
+              <a class="hh-btn hh-btn--primary" href="#work">浏览 AI 原型 →</a>
+              <a class="hh-btn" href="#library">AIGC 作品库 <span class="hh-count" data-stat="total">71</span></a>
               <button class="hh-match-open" type="button" id="hh-match-open" aria-haspopup="dialog" title="HR 粘贴职责与要求 · 满分 100">
                 <span class="hh-match-open-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -120,13 +128,14 @@
                     <circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none" />
                   </svg>
                 </span>
-                <span class="hh-match-open-text">岗位匹配打分</span>
+                <span class="hh-match-open-text">岗位匹配评估</span>
               </button>
             </div>
             <ul class="hh-quick" data-enter="3">
               <li><a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a></li>
               <li><a href="https://github.com/huichengh" target="_blank" rel="noopener">github.com/huichengh</a></li>
               <li>南京 · PSM II</li>
+              <li class="hh-quick-tool"><button class="hh-quick-brief" type="button" id="hh-brief-open" aria-haspopup="dialog">30 秒速览 / 转发摘要</button></li>
             </ul>
           </div>
 
@@ -147,7 +156,7 @@
                   <div class="hh-panel-head">
                     <div>
                       <h3 class="hh-panel-title">园智汇 · 供电迁改多角色 AI Agent</h3>
-                      <p class="hh-panel-sub">产业园区供电迁改，从申报到结算都在一套单据链里</p>
+                      <p class="hh-panel-sub">覆盖产业园区供电迁改全生命周期单据链与风控闭环</p>
                     </div>
                     <span class="hh-chip">Online</span>
                   </div>
@@ -167,7 +176,7 @@
                   <div class="hh-panel-head">
                     <div>
                       <h3 class="hh-panel-title">苏果智选 · 社区商超智能选品</h3>
-                      <p class="hh-panel-sub">华润苏果江宁黄金海岸广场店的品类结构与陈列优化</p>
+                      <p class="hh-panel-sub">基于华润苏果门店真实销售数据的品类结构与陈列优化</p>
                     </div>
                     <span class="hh-chip">🏆 二等奖</span>
                   </div>
@@ -187,7 +196,7 @@
                   <div class="hh-panel-head">
                     <div>
                       <h3 class="hh-panel-title">水之子 · 河海大学三校区智慧校园</h3>
-                      <p class="hh-panel-sub">吃住行学一套 App，同一份数据在学生 / 后勤 / 教师三端之间流转</p>
+                      <p class="hh-panel-sub">面向河海大学三校区的 AI 一站式智慧校园多端协同系统</p>
                     </div>
                     <span class="hh-chip">Online</span>
                   </div>
@@ -354,7 +363,7 @@
           <div class="hh-head">
             <p class="hh-eyebrow">CASE STUDIES</p>
             <h2 id="work-h">核心作品</h2>
-            <p>都能直接点开用，部分源码在 GitHub。</p>
+            <p>均支持在线交互体验，部分项目已开源至 GitHub。</p>
           </div>
           <div class="hh-cases" id="projects" aria-live="polite">
             <div class="hh-case hh-glass hh-skel-case"></div>
@@ -369,7 +378,7 @@
           <div class="hh-head">
             <p class="hh-eyebrow">AIGC ARCHIVE</p>
             <h2 id="lib-h">素材库</h2>
-            <p>按生成工具分库归档，视频鼠标移上去才播放。</p>
+            <p>按 AIGC 生成工具与媒介类型分库归档，支持悬停预览。</p>
           </div>
           <div class="hh-libs" id="libraries">
             <div class="hh-lib hh-glass hh-skel-lib"></div>
@@ -449,7 +458,7 @@
               <h3><span>03</span>经历与工具矩阵</h3>
               <div class="prose">
                 <p>
-                  本科计算机出身，又通过持续自学补齐工程与 AI 实战能力，既能听懂研发语言，也习惯亲自动手验证想法。本科毕业作品是一套基于区块链技术的管理系统：前端用原生 HTML5、CSS、JavaScript 手写，后端由 PHP 承接业务接口、Golang 编写链上服务，并独立完成腾讯云部署、域名备案与解析上线。如今做 AI 原型也延续这套习惯——聚焦业务闭环验证，从需求拆解到技术落地，每个环节都由自己亲手跑通。日常节奏里，我坚持最久的两件事：一是持续精进，二是规律健身。
+                  本科计算机出身，通过持续自学构建起跨业务与技术的全栈落地能力，既能与研发团队高效对齐技术方案，也习惯亲手构建原型验证业务逻辑。本科毕业设计独立完成基于区块链技术的管理系统：前端采用原生 HTML5、CSS、JavaScript 实现，后端由 PHP 承接业务接口、Golang 编写链上服务，并独立完成腾讯云部署、域名备案与解析上线。如今推进 AI 产品原型亦延续这一工程化习惯——聚焦业务闭环验证，从需求拆解、质量门禁制定到技术落地全程把控。日常工作中保持高强度持续学习与规律体能训练的职业习惯。
                 </p>
               </div>
               <div class="hh-split">
@@ -462,7 +471,7 @@
                     </li>
                     <li>
                       <strong>海丰县投资控股集团</strong>
-                      <span>项目管理专员（国企 · 业主方）。全周期推进 7 个政府投资项目，覆盖立项申报至竣工结算。</span>
+                      <span>项目管理专员（国企 · 业主方）。全周期统筹 7 个政府投资项目，覆盖立项申报至竣工结算。</span>
                     </li>
                     <li>
                       <strong>广东白云学院</strong>
@@ -473,46 +482,50 @@
                 <div>
                   <h4>认证与方法</h4>
                   <ul class="plain">
-                    <li><span class="tl-time">认证</span>Professional Scrum Master II（PSM II）、OSTA 物联网高级操作员</li>
-                    <li><span class="tl-time">项目管理</span>瀑布 / Scrum / 混合式；WBS 拆解、里程碑、风险预案、DoD 质量门禁、变更管理</li>
+                    <li><span class="tl-time">认证</span><span class="ev-in" data-skill="PSM II" data-lens="ai eng" data-ev="PSM II 支撑园智汇按迭代推进并设置 8 道 DoD 质量门禁；这套 Scrum 方法同样用在苏果智选与毕业设计的排期里。">Professional Scrum Master II（PSM II）</span>、OSTA 物联网高级操作员</li>
+                    <li><span class="tl-time">项目管理</span>瀑布 / Scrum / 混合式；<span class="ev-in" data-skill="WBS 拆解" data-lens="ai eng" data-ev="园智汇按 17 个业务域拆工作包与里程碑；7 个政府投资项目则把申报到结算拆成可跟踪节点与风险清单。">WBS 拆解</span>、里程碑、风险预案、<span class="ev-in" data-skill="DoD 质量门禁" data-lens="ai eng" data-ev="园智汇启动开发前先定 DoD（完成标准）与 8 道自动化质量门禁，明确 AI 执行低风险动作、人工审批高风险动作的边界。">DoD 质量门禁</span>、变更管理</li>
                     <li><span class="tl-time">分析</span>市场调研、SWOT / PEST、成本收益测算、商业计划书与路演</li>
-                    <li><span class="tl-time">工具</span>用 AI 工具辅助输出会议纪要、工程台账、数据分析与交互原型</li>
+                    <li><span class="tl-time">工具</span>运用 AI 工具辅助输出会议纪要、工程台账、数据分析与交互原型</li>
                   </ul>
                 </div>
               </div>
               <h4 class="hh-tools-h">运用工具</h4>
+              <div class="ev-bar" id="ev-bar">
+                <span class="ev-bar-dot" aria-hidden="true"></span>
+                <span class="ev-bar-txt" id="ev-bar-txt">点击或悬停下方任意工具标签，查看对应的项目实战落地场景</span>
+              </div>
               <dl class="tools">
                 <div class="tools-row">
                   <dt>办公与协作</dt>
                   <dd>
-                    <span>Excel（数据透视表、VLOOKUP/IF 等函数、数据可视化）</span><span>Office（Word/PPT）</span><span>飞书</span><span>OA</span>
+                    <span data-skill="Excel" data-lens="data eng" data-ev="7 个政府投资项目台账与进度 / 结算测算的基础表；苏果智选三级对比、ABC 分类也在 Excel 做透视复核。">Excel（数据透视表、VLOOKUP/IF 等函数、数据可视化）</span><span data-skill="Office" data-lens="eng" data-ev="商业计划书、路演与省赛答辩材料；政府项目汇报、评审材料与会议纪要排版。">Office（Word/PPT）</span><span data-skill="飞书" data-lens="ai eng" data-ev="园智汇 17 个业务域的排期、任务看板与文档沉淀；跨专业协作主要靠飞书多维表格与文档。">飞书</span><span data-skill="OA" data-lens="eng" data-ev="国企甲方公文流转、用印与审批跟着 OA 走，熟悉业主侧行政与审批流程。">OA</span>
                   </dd>
                 </div>
                 <div class="tools-row">
                   <dt>数据分析</dt>
-                  <dd><span>Power BI</span><span>Tableau</span><span>SQL</span><span>Python</span></dd>
+                  <dd><span data-skill="Power BI" data-lens="data" data-ev="苏果智选品类结构看板与园智汇 17 业务域进度 / 风险指标的可视化原型。">Power BI</span><span data-skill="Tableau" data-lens="data" data-ev="苏果智选与课程分析里的品类—小类—SKU 对比图、销售结构仪表板。">Tableau</span><span data-skill="SQL" data-lens="data eng" data-ev="苏果智选按小类 / SKU 聚合门店销售明细；园智汇按角色与权限检索单据和审批记录。">SQL</span><span data-skill="Python" data-lens="data ai eng" data-ev="园智汇 FastAPI 后端、苏果智选 Apriori 关联规则与 ABC 分类脚本；也写取数与自动化脚本。">Python</span></dd>
                 </div>
                 <div class="tools-row">
                   <dt>项目管理</dt>
-                  <dd><span>JIRA</span><span>XMind</span></dd>
+                  <dd><span data-skill="JIRA" data-lens="ai eng" data-ev="园智汇按迭代跟踪 issue 与 8 道自动化 DoD 质量门禁状态；按 17 个业务域拆分工作包。">JIRA</span><span data-skill="XMind" data-lens="ai eng" data-ev="园智汇 17 个业务域与 WBS 拆解、里程碑梳理；苏果选品分析框架图。">XMind</span></dd>
                 </div>
                 <div class="tools-row">
                   <dt>原型与设计</dt>
-                  <dd><span>Axure</span><span>Figma</span></dd>
+                  <dd><span data-skill="Axure" data-lens="ai" data-ev="园智汇多角色流程与 198 项权限的前期交互原型；苏果智选选品路径草图。">Axure</span><span data-skill="Figma" data-lens="ai" data-ev="原型界面视觉与看板布局稿；本站版式和素材库卡片也沿用这套设计语言。">Figma</span></dd>
                 </div>
                 <div class="tools-row">
                   <dt>开发工具</dt>
-                  <dd><span>VS Code</span><span>GoLand</span></dd>
+                  <dd><span data-skill="VS Code" data-lens="ai eng" data-ev="园智汇 / 苏果智选 / 本站前端与 Python 开发；调试 FastAPI 接口与原生 JS。">VS Code</span><span data-skill="GoLand" data-lens="eng" data-ev="本科毕业设计「区块链管理系统」的 Golang 链上服务与 PHP 接口联调。">GoLand</span></dd>
                 </div>
                 <div class="tools-row">
                   <dt>对话与编程</dt>
                   <dd>
-                    <span>Claude</span><span>ChatGPT</span><span>Codex</span><span>Gemini</span><span>Antigravity</span><span>DeepSeek</span><span>Trae</span><span>Coze</span><span>Grok</span><span>HY4</span><span>WorkBuddy</span><span>MiniMax</span>
+                    <span data-skill="Claude" data-lens="ai eng" data-ev="园智汇架构与权限边界讨论、需求文档起草和 AIGC 工作流设计。">Claude</span><span data-skill="ChatGPT" data-ev="苏果智选分析思路讨论、省赛材料润色与英文摘要。">ChatGPT</span><span data-skill="Codex" data-lens="ai eng" data-ev="园智汇前后端联调时代码补全与报错排查，产出均需人工验收。">Codex</span><span data-skill="Gemini" data-ev="多模态资料整理、方案对比与技术材料速读。">Gemini</span><span data-skill="Antigravity" data-lens="ai" data-ev="原型代码重构与界面生成的对比实验，配合人工验收。">Antigravity</span><span data-skill="DeepSeek" data-lens="data" data-ev="中文长文档提炼、取数分析思路与 Python 脚本调试。">DeepSeek</span><span data-skill="Trae" data-lens="ai eng" data-ev="园区供电迁改与苏果选品原型的 AI 编程环境，配合 DoD 自检。">Trae</span><span data-skill="Coze" data-lens="ai" data-ev="多角色 Agent 对话流程与工作流编排的原型验证。">Coze</span><span data-skill="Grok" data-ev="技术与产品资讯检索、热点资料速读。">Grok</span><span data-skill="HY4" data-ev="辅助资料检索与方案对比实验。">HY4</span><span data-skill="WorkBuddy" data-lens="ai eng" data-ev="本站搭建、素材归档与原型联调的主要 AI 工作台；页面改版与匹配评分规则也在其中完成。">WorkBuddy</span><span data-skill="MiniMax" data-ev="长文本与多模态素材生成工具的试用对比。">MiniMax</span>
                   </dd>
                 </div>
                 <div class="tools-row">
                   <dt>生图</dt>
-                  <dd><span>Midjourney</span></dd>
+                  <dd><span data-skill="Midjourney" data-ev="站内插画与人物概念设定阶段的出图工具之一，用于风格探索与构图比选。">Midjourney</span></dd>
                 </div>
                 <div class="tools-row">
                   <dt>视频</dt>
@@ -536,11 +549,11 @@
           <div class="hh-letter-intro">
             <p class="hh-eyebrow">ANONYMOUS NOTE</p>
             <h2 id="letter-h">匿名留言</h2>
-            <p>不用登录，也不用留名字。提交后直接推到我微信，只我一个人看得到，页面上不会展示，别人也查不到。</p>
+            <p>无需登录或实名，留言将直接推送至本人微信，仅个人可见且不公开展示，欢迎招聘方、同行或访客随时沟通。</p>
           </div>
           <form class="hh-letter-form hh-card hh-glass" id="letter-form" novalidate>
             <div class="hh-letter-field">
-              <label class="hh-letter-label" for="letter-text">想说的话</label>
+              <label class="hh-letter-label" for="letter-text">留言内容</label>
               <textarea
                 id="letter-text"
                 name="message"
@@ -551,7 +564,7 @@
               ></textarea>
             </div>
             <div class="hh-letter-field">
-              <label class="hh-letter-label" for="letter-from">怎么称呼（可留空）</label>
+              <label class="hh-letter-label" for="letter-from">选填（如：公司/称呼，留空即匿名）</label>
               <input
                 id="letter-from"
                 name="from"
@@ -574,7 +587,7 @@
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.17.3</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.18.0</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>
@@ -584,12 +597,12 @@
       </div>
     </footer>
 
-    <!-- 岗位匹配打分（对话框） -->
+    <!-- 岗位匹配评估（对话框） -->
     <dialog class="hm-dialog" id="hm-dialog" aria-labelledby="hm-title">
       <div class="hm-panel">
         <div class="hm-head">
           <div>
-            <h3 class="hm-title" id="hm-title">岗位与我匹配打分</h3>
+            <h3 class="hm-title" id="hm-title">岗位匹配评估</h3>
             <p class="hm-sub">招聘方 / HR 可直接把岗位职责和任职要求粘贴进来：按黄晖铖公开在站上的经历逐条对照，给出 0–100 的匹配分，并列出对得上的依据与缺口。纯本地计算，粘贴的内容不会上传。</p>
           </div>
           <button class="hm-x" type="button" data-hm-close aria-label="关闭">×</button>
@@ -633,13 +646,87 @@
             <h5>没对上的<span id="hm-miss-n"></span></h5>
             <ul class="hm-notes" id="hm-miss"></ul>
           </div>
+          <div class="hm-report">
+            <button class="hm-copy-btn" type="button" id="hm-copy">一键复制匹配评估报告</button>
+            <span class="hm-copy-status" id="hm-copy-status" role="status" aria-live="polite"></span>
+          </div>
           <p class="hm-foot">按站上公开的经历做规则匹配，分数只作招聘方 / 本人快速初筛参考，不代表正式筛选结论；「没对上的」那几条，就是面谈里需要先确认的地方。</p>
         </div>
+      </div>
+    </dialog>
+
+
+    <!-- 30 秒速览 / 转发摘要（HR 向） -->
+    <dialog class="brief-dialog" id="brief-dialog" aria-labelledby="brief-title">
+      <div class="brief-panel">
+        <div class="brief-head">
+          <div>
+            <p class="brief-eyebrow">QUICK BRIEF · 30 秒速览</p>
+            <h3 class="brief-title" id="brief-title">黄晖铖 · 候选人速览卡</h3>
+            <p class="brief-sub">工程项目管理底座 × AI 产品原型落地 × AIGC 视觉创作；一页读完，可直接复制推荐语转发。</p>
+          </div>
+          <button class="brief-x" type="button" data-brief-close aria-label="关闭">×</button>
+        </div>
+
+        <ul class="brief-tags" aria-label="核心标签">
+          <li>国企甲方项目管理</li>
+          <li>多角色 AI Agent</li>
+          <li>全栈原型落地</li>
+          <li>AIGC 视觉创作</li>
+          <li>PSM II</li>
+          <li>2027 届 · 可提前实习</li>
+        </ul>
+
+        <div class="brief-grid">
+          <section class="brief-cell">
+            <h4>教育背景</h4>
+            <p><b>河海大学（211）</b>工商管理硕士 · 项目管理方向 · 2027 届 · GPA 86.75 / 专业前 20%</p>
+            <p><b>广东白云学院</b>计算机科学与技术 · 本科 · GPA 3.58 / 专业前 10%</p>
+            <p><b>毕业时间</b>预计 2027.06 毕业，可提前实习；现居南京。</p>
+          </section>
+          <section class="brief-cell">
+            <h4>14 个月国企甲方 · 7 个项目</h4>
+            <p><b>2024.05–2025.07 · 海丰县投资控股集团</b>项目管理专员（业主方）：电力迁改、垦造水田、百千万工程、公益基建等 7 个政府投资项目。</p>
+            <p>从申报到竣工结算全周期跟进，牵头专家评审、图纸会审、竣工验收并跟进决议闭环。</p>
+          </section>
+          <section class="brief-cell">
+            <h4>AI Agent 核心架构指标</h4>
+            <ul class="brief-metrics">
+              <li><b>17</b><span>业务域</span></li>
+              <li><b>15</b><span>角色 RBAC</span></li>
+              <li><b>198</b><span>项细粒度权限</span></li>
+              <li><b>8</b><span>道自动化 DoD 门禁</span></li>
+            </ul>
+            <p>园智汇：Python · FastAPI · React；苏果智选：Apriori 关联规则 + ABC 分类选品模型。</p>
+          </section>
+          <section class="brief-cell">
+            <h4>认证与补充</h4>
+            <p>Professional Scrum Master II（PSM II）；华为云云享专家（2020–今）；OSTA 物联网高级操作员；IBM SkillsBuild 终身职业技能认证；南洋理工大学「AI 前沿与商业创新」全英文研修结业。</p>
+          </section>
+        </div>
+
+        <div class="brief-reco">
+          <div class="brief-reco-head">
+            <h4>转发推荐语</h4>
+            <div class="brief-reco-tabs" role="tablist" aria-label="推荐语角度">
+              <button class="brief-reco-tab is-on" type="button" role="tab" data-reco="general" aria-selected="true">通用复合型</button>
+              <button class="brief-reco-tab" type="button" role="tab" data-reco="ai" aria-selected="false">AI 产品与项目</button>
+              <button class="brief-reco-tab" type="button" role="tab" data-reco="eng" aria-selected="false">工程与数字化</button>
+            </div>
+          </div>
+          <p class="brief-reco-text" id="brief-reco-text"></p>
+          <div class="brief-reco-foot">
+            <button class="brief-copy" type="button" id="brief-copy">一键复制转发摘要</button>
+            <span class="brief-copy-status" id="brief-copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="brief-foot">信息来自站内公开经历（更新至 2026.12），可直接转发给用人经理或 HR 同事；详细项目可点开作品集对应卡片。</p>
       </div>
     </dialog>
 
     <script src="assets/app.js"></script>
     <script src="assets/home.js"></script>
     <script src="assets/match.js"></script>
+    <script src="assets/brief.js"></script>
   </body>
 </html>

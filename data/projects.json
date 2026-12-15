@@ -12,7 +12,6 @@
   "categories": [
     "全部",
     "AI 应用",
-    "毕业作品",
     "学习工具",
     "实验作品"
   ],
@@ -104,28 +103,6 @@
       ],
       "note": "源码 · 参赛期间暂不公开",
       "icon": "works/icons/shuizhizi.webp"
-    },
-    {
-      "slug": "blockchain-mgmt-system",
-      "num": "04",
-      "title": "区块链管理系统",
-      "kicker": "毕业作品 / 全栈 · 区块链",
-      "category": "毕业作品",
-      "year": "2024",
-      "summary": "广东白云学院本科毕业作品。前端不用框架、不套模板，HTML5、CSS、JavaScript 手写；后端 PHP 接业务接口、Golang 写区块链相关的服务，合起来是一套基于区块链技术的管理系统。上线流程也是自己走完的：部署到腾讯云服务器，办完域名备案，搭好网站并解析上线。",
-      "stack": [
-        "HTML5",
-        "CSS",
-        "JavaScript",
-        "PHP",
-        "Golang",
-        "区块链",
-        "腾讯云",
-        "域名备案"
-      ],
-      "links": [],
-      "note": "独立完成 · 源码与演示地址整理后补",
-      "icon": "works/icons/blockchain.svg"
     }
   ]
 }

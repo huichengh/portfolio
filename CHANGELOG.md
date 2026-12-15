@@ -10,6 +10,13 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.17.1 — 2026-12-15 · 区块链毕业作品从核心作品移进简介；运用工具加 VS Code、GoLand
+
+- 撤回上版的「核心作品 04」：data/projects.json 删掉 blockchain-mgmt-system 条目和「毕业作品」分类，回到 3 个作品（园智汇 / 苏果智选 / 水之子）；home.js 的 visualFor 里 blockchain 分支删掉；works/icons/blockchain.svg 删掉
+- 改写进「关于我 → 03 经历与工具矩阵」的技术背景简介段：本科计算机那段后补入「本科毕业作品是一套基于区块链技术的管理系统：前端用原生 HTML5、CSS、JavaScript 手写，后端 PHP 接业务接口、Golang 写区块链相关的服务，部署在腾讯云上，域名备案、搭网站、解析上线也是自己一步步跑通的——从页面到服务器、后端和域名备案这条路，我完整走过一遍。」用的技能都写进了这段
+- 「运用工具」新增一行「开发工具」：VS Code、GoLand，位置在「原型与设计」和「对话与编程」之间，药丸样式沿用其余行
+- 验证：首页核心作品 3 张卡、#projects 内无「区块链」字样；#about 文案里有 区块链 / PHP / Golang / 腾讯云 / 域名备案；工具列表 9 行（新增 开发工具: VS Code、GoLand）
+
 ## 1.3.17.0 — 2026-12-15 · 核心作品新增 04「区块链管理系统」（广东白云学院本科毕业作品）
 
 - data/projects.json 加第 4 个作品（slug blockchain-mgmt-system，num 04）：标题「区块链管理系统」、kicker「毕业作品 / 全栈 · 区块链」、category「毕业作品」（categories 列表同步加在「AI 应用」后）、year 2024

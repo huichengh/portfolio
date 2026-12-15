@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/match.css" />
     <script>
       /* 开屏：带锚点进来（从别的页跳 #about 等）或系统开了「减少动态效果」就不播 */
       (function () {
@@ -107,6 +108,16 @@
             <div class="hh-cta" data-enter="3">
               <a class="hh-btn hh-btn--primary" href="#work">探索 AI 作品 →</a>
               <a class="hh-btn" href="#library">逛素材库 <span class="hh-count" data-stat="total">68</span></a>
+              <button class="hh-match-open" type="button" id="hh-match-open" aria-haspopup="dialog">
+                <span class="hh-match-open-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4.5 15.5a8 8 0 1 1 15 0" />
+                    <path d="m12 14 3.5-4.5" />
+                    <circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="hh-match-open-text">岗位匹配打分<em>粘贴 JD · 满分 100</em></span>
+              </button>
             </div>
             <ul class="hh-quick" data-enter="3">
               <li><a href="mailto:huicheng_h@163.com">huicheng_h@163.com</a></li>
@@ -552,7 +563,7 @@
 
     <footer class="site-foot">
       <div class="wrap foot-grid">
-        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.14.2</span></p>
+        <p>© <span id="year">2026</span> 黄晖铖 · 作品与素材归档 · <span class="ver">v1.3.15.0</span></p>
         <div class="foot-links">
           <a href="changelog/">更新记录</a>
           <a href="mailto:huicheng_h@163.com">邮箱</a>
@@ -562,7 +573,62 @@
       </div>
     </footer>
 
+    <!-- 岗位匹配打分（对话框） -->
+    <dialog class="hm-dialog" id="hm-dialog" aria-labelledby="hm-title">
+      <div class="hm-panel">
+        <div class="hm-head">
+          <div>
+            <h3 class="hm-title" id="hm-title">岗位匹配打分<em>/ 100</em></h3>
+            <p class="hm-sub">把想投岗位的任职要求贴进来，我按站上公开写的经历逐条对照，给一个 0–100 的分。纯本地算，内容不会上传。</p>
+          </div>
+          <button class="hm-x" type="button" data-hm-close aria-label="关闭">×</button>
+        </div>
+
+        <form class="hm-form" id="hm-form" novalidate>
+          <textarea
+            class="hm-ta"
+            id="hm-ta"
+            rows="6"
+            maxlength="8000"
+            placeholder="粘贴岗位职责 / 任职要求，比如：……"
+            aria-label="岗位要求"
+          ></textarea>
+          <div class="hm-samples" id="hm-samples"><span>没现成 JD？试一份：</span></div>
+          <div class="hm-actions">
+            <button class="hh-btn hh-btn--primary" type="submit" id="hm-run">开始匹配</button>
+            <button class="hm-clear" type="button" id="hm-clear">清空重贴</button>
+          </div>
+          <p class="hm-status" id="hm-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="hm-result" id="hm-result" hidden>
+          <div class="hm-top">
+            <div class="hm-ring" id="hm-ring"><b id="hm-num">0</b><span>/ 100</span></div>
+            <div class="hm-verdict">
+              <p class="hm-band" id="hm-band"></p>
+              <p class="hm-line" id="hm-line"></p>
+              <p class="hm-meta" id="hm-meta"></p>
+            </div>
+          </div>
+          <div class="hm-sec" id="hm-hits-sec">
+            <h5>对得上的<span id="hm-hits-n"></span></h5>
+            <ul class="hm-hits" id="hm-hits"></ul>
+          </div>
+          <div class="hm-sec" id="hm-parts-sec">
+            <h5>部分沾边<span id="hm-parts-n"></span></h5>
+            <ul class="hm-notes" id="hm-parts"></ul>
+          </div>
+          <div class="hm-sec" id="hm-miss-sec">
+            <h5>没对上的<span id="hm-miss-n"></span></h5>
+            <ul class="hm-notes" id="hm-miss"></ul>
+          </div>
+          <p class="hm-foot">按站上公开的经历做规则匹配，分数只用来快速自查，不代表真实简历筛选结果；「没对上的」那几条，就是面试里大概率会被追问的地方。</p>
+        </div>
+      </div>
+    </dialog>
+
     <script src="assets/app.js"></script>
     <script src="assets/home.js"></script>
+    <script src="assets/match.js"></script>
   </body>
 </html>

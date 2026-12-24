@@ -1171,6 +1171,28 @@ body.home {
   padding: 0 16px;
   font-size: 13.5px;
 }
+/* 方法论资产：接在核心作品下方，用细线与上一区块分隔 */
+#method {
+  border-top: 1px solid var(--line);
+}
+
+/* 方法论资产：预留占位卡片 */
+.hh-case-soon {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.75);
+}
+.hh-case.is-soon .hh-case-pipe li::before {
+  background: rgba(148, 163, 184, 0.75);
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.14);
+}
 .hh-note-chip {
   display: inline-flex;
   align-items: center;

@@ -55,6 +55,11 @@
   transition: border-color 0.18s ease, color 0.18s ease,
     background 0.18s ease, box-shadow 0.18s ease;
 }
+/* .plain li 是 flex column：描述文字要包成一个 flex item，里面的 .ev-in 才会按行内排 */
+#about .plain .plain-txt {
+  display: block;
+  min-width: 0;
+}
 #about .plain .ev-in {
   cursor: help;
   border-bottom: 1px dotted rgba(40, 70, 150, 0.45);

@@ -10,6 +10,12 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.18.2 — 2026-12-25 · 修复「认证与方法」列表被 flex 拆行：PSM II / WBS 拆解 / DoD 质量门禁回到行内
+
+- 1.3.18.0 给技能加的 .ev-in 直接放在 .plain li（flex column）里，被当成独立 flex item 换行：认证那行「Professional Scrum Master II（PSM II）」、项目管理那行的「WBS 拆解」「DoD 质量门禁」各占一行，整列显得散
+- 把「认证」「项目管理」两条的描述部分包进 <span class="plain-txt">，brief.css 加 `.plain .plain-txt { display: block; min-width: 0; }`，.ev-in 回到行内流，虚线提示与联动逻辑不变
+- 复核：两条恢复为「标签 1 行 + 描述 2 行」、高 65px（与 分析 / 工具 两条一致）；其余版式、交互与首屏完整长图截图不受影响
+
 ## 1.3.18.1 — 2026-12-16 · 移除首屏「按目标岗位聚焦」视角切换行
 
 - 用户截图指名去掉首屏 .hh-lens 那一行（「按目标岗位聚焦：全部 / AI 产品与项目管理 / 工程与数字化统筹 / 数据分析与运营」四颗胶囊）→ index.html 删除 #hh-lens 整块；首屏恢复为 .hh-edge → .hh-intro 直接衔接（间距 14px）

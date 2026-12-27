@@ -10,6 +10,15 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.20.0 — 2026-12-27 · 素材库新增「照片库」分库（/library/photos/），准备存放活动照片
+
+- data/library.json 新增库条目：slug「photos」、name「照片库」、mark「PH」、color「#8A4F5E」、desc「活动照片与现场记录，按活动归档。」、items 为空数组；排在图片库与视频库之间；不设 ai 字段（活动照片不是 AI 生成）
+- 新增页面 library/photos/index.html：从图片库模板复制并改为 data-platform="photos"、title「照片库 · 素材库 · 黄晖铖」、meta / h1 / 描述对应替换；复用 app.js 的素材渲染、分类筛选与隐藏内容锁逻辑；当前 0 条时显示「这个库还在整理 · 素材会陆续放进来。」
+- 素材库总览（/library/）自动多出「照片库」卡片（待补充），共 6 张库卡；副标题改为「按平台与媒介分库归档的素材，每个库有自己的链接，可以直接发给别人。」
+- 首页素材库的「整理归档中」提示自动出现「照片库」（现为：照片库 · Antigravity · Google Flow）；首页已填充库卡片仍为 3 张，总素材数 72 不变（空库 0 项）
+- 以后加活动照片：在 library/photos/ 下建活动目录放图（建议 WebP），到 data/library.json 的 photos.items 里加 {title, category, type: "image", file, date}，category 填活动名即可自动出现分类筛选；需要密码锁的条目加 hidden: true；第一张图入册后首页素材库会出现照片库卡片并显示张数
+- 验证：本地 /library/photos/ 渲染无报错，空状态文案出现、无醒动锁栏；/library/ 6 张卡含照片库；首页 pending 含照片库；12 个页面页脚统一 v1.3.20.0，线上核对
+
 ## 1.3.19.0 — 2026-12-25 · 新增「方法论资产（方法印）」首页板块与《复杂项目全周期风险与多方协同 SOP》独立详情页
 
 - 首页「核心作品」下方新增「方法论资产（方法印）」板块（#method，METHODOLOGY · METHOD SEAL，副标题「将一线复杂交付与 PMO 实战经验沉淀为可复用的标准件。」），复用核心作品横向双栏卡片（hh-alt 背景 + 顶部细线分隔）

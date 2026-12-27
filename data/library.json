@@ -582,6 +582,14 @@
       ]
     },
     {
+      "slug": "photos",
+      "name": "照片库",
+      "mark": "PH",
+      "color": "#8A4F5E",
+      "desc": "活动照片与现场记录，按活动归档。",
+      "items": []
+    },
+    {
       "slug": "video",
       "name": "视频库",
       "mark": "V",

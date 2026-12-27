@@ -10,6 +10,15 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.20.1 — 2026-12-27 · 照片库首批 9 张活动返图上架（CP33），统一加「鸢鸣江」水印
+
+- 新增 library/photos/cp33/01.webp–09.webp 共 9 张（源为该文件夹 cp33_1–cp33_9.jpeg，1790×2240 / 2048×2048 保持原尺寸），统一转 WebP quality 84，单张 189–361 KB，9 张合计约 2.4 MB
+- 水印「鸢鸣江」：初版满版斜向平铺被指出「不用那么多，挡住脸了」，改为每张仅在右下角压一枚——白色字 + 深色细描边 + 轻投影（浅色地面与深色服装上都清晰），字号约短边 4.2%，不遮挡人物与脸部
+- data/library.json 的 photos.items 写入 9 条：title「CP33 返图 01」…「CP33 返图 09」、category「CP33」、type image、file library/photos/cp33/xx.webp、date 2026-12-27；以后新增活动按同样格式追加，多活动后会自动出现分类筛选按钮
+- 照片库页面 /library/photos/ 现在 9 项素材，方形缩略图居中裁切正常；素材库总览「照片库」变为 9 项素材；首页素材库新增照片库卡片（PH 标记 · 9 项 · 图片 9），「整理归档中」只剩 Antigravity 与 Google Flow
+- 首页统计随素材变化：总素材 72 → 81，视频 21 → 22（此前远端新上传的乐乐雪夜短片），图片 50 → 59；index.html 静态占位数字同步改为 81 / 22 / 59，避免脚本加载前闪旧数
+- 验证：本地打开 /library/photos/ 见 9 张 + CP33 返图 01–09；首页 runtime 统计 total=81 / video=22 / image=59，库卡片 4 张且照片库 9 项；12 个页面页脚统一 v1.3.20.1
+
 ## 1.3.20.0 — 2026-12-27 · 素材库新增「照片库」分库（/library/photos/），准备存放活动照片
 
 - data/library.json 新增库条目：slug「photos」、name「照片库」、mark「PH」、color「#8A4F5E」、desc「活动照片与现场记录，按活动归档。」、items 为空数组；排在图片库与视频库之间；不设 ai 字段（活动照片不是 AI 生成）

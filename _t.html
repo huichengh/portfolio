@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<iframe id="f" src="/index.html" style="width:1300px;height:900px;border:0"></iframe>
+<pre id="out">pending</pre>
+<script>
+var f=document.getElementById('f'), started=false, n=0;
+var iv=setInterval(function(){
+  n++; var d=f.contentDocument;
+  if(!started && d && d.getElementById('hh-match-open')){ started=true; clearInterval(iv);
+    setTimeout(function(){
+      var st=[].map.call(d.querySelectorAll('[data-stat]'),function(e){return e.dataset.stat+'='+e.textContent}).filter(function(v,i,a){return a.indexOf(v)===i});
+      var libs=[].map.call(d.querySelectorAll('#libraries .hh-lib'),function(c){return c.querySelector('.hh-lib-title').textContent.replace(/\s+/g,' ').trim()+':'+c.querySelector('.hh-lib-meta').textContent.replace(/\s+/g,' ').trim()});
+      var pend=d.querySelector('#lib-pending').textContent.replace(/\s+/g,' ').trim();
+      document.getElementById('out').textContent='stats '+st.join(',')+'\nlibs '+libs.join(' || ')+'\npending '+pend;
+    }, 1600);
+  }
+}, 100);
+</script>

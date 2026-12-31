@@ -13,6 +13,7 @@
     "全部",
     "AI 应用",
     "学习工具",
+    "游戏 Demo",
     "实验作品"
   ],
   "projects": [
@@ -103,6 +104,35 @@
       ],
       "note": "源码 · 参赛期间暂不公开",
       "icon": "works/icons/shuizhizi.webp"
+    },
+    {
+      "slug": "terralostfrontline",
+      "num": "04",
+      "title": "泰拉失落战线 TerraLostFrontline",
+      "kicker": "游戏 Demo / Unity 2D",
+      "category": "游戏 Demo",
+      "year": "2026",
+      "summary": "Unity 6.7 LTS · URP 2D 制作的 2.5D 横版像素动作肉鸽 Demo：主城与多阶段房间、10 名可操作干员、123 件藏品、支援部署与四分支 117 级工程部技术树。像素素材自绘、音频程序化生成，网页版支持键盘直接试玩。",
+      "stack": [
+        "Unity 6.7",
+        "C#",
+        "URP 2D",
+        "Pixel Art",
+        "WebGL"
+      ],
+      "links": [
+        {
+          "label": "在线试玩",
+          "url": "https://huichengh.github.io/TerraLostFrontline/",
+          "solid": true
+        },
+        {
+          "label": "操作说明",
+          "url": "https://huichengh.github.io/TerraLostFrontline/#controls"
+        }
+      ],
+      "note": "v0.44.0 · 非官方同人练习 · 源码暂未公开",
+      "cover": "works/terralostfrontline/cover.webp"
     }
   ]
 }

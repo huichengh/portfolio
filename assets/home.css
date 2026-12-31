@@ -1051,6 +1051,12 @@ body.home {
   justify-content: space-between;
   gap: 20px;
 }
+.hh-case-visual.has-cover {
+  background-color: #0a1426;
+  background-image: linear-gradient(90deg, rgba(7, 14, 28, 0.92) 0%, rgba(7, 14, 28, 0.68) 58%, rgba(7, 14, 28, 0.28) 100%), linear-gradient(0deg, rgba(7, 14, 28, 0.72), transparent 45%), var(--hh-case-cover);
+  background-size: cover;
+  background-position: center;
+}
 .hh-case-main {
   display: flex;
   align-items: center;

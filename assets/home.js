@@ -365,6 +365,14 @@
         note: "省赛二等奖",
       };
     }
+    if (slug.includes("terralost")) {
+      return {
+        tag: "游戏 Demo / Unity 2D",
+        pipe: ["主城与多阶段房间", "10 名干员 · 30 个技能", "123 件藏品 · 支援部署", "117 级工程部技术树"],
+        stats: [["v0.44.0", "WebGL 试玩"], ["34.61", "MB 包体"], ["自绘", "像素与音频"]],
+        cover: p.cover || "",
+      };
+    }
 
     return {
       tag: p.kicker || "作品",
@@ -407,9 +415,12 @@
         const award = p.award
           ? `<span class="hh-award-chip">${esc(p.award)}</span>`
           : "";
+        const visualStyle = v.cover
+          ? ` style="--hh-case-cover:url('${esc(new URL(BASE + v.cover, location.href).href)}')"`
+          : "";
         return `
         <article class="hh-case hh-glass" data-cat="${esc(p.category)}">
-          <div class="hh-case-visual">
+          <div class="hh-case-visual${v.cover ? " has-cover" : ""}"${visualStyle}>
             <p class="hh-case-tag">${esc(p.num)} / ${esc(p.kicker || "")}</p>
             <div class="hh-case-main">
               <ol class="hh-case-pipe">${pipe}</ol>

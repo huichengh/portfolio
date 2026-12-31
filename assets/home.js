@@ -355,16 +355,19 @@
     if (slug.includes("hohai") || slug.includes("campus")) {
       return {
         tag: "AI 应用 / 智慧校园",
-        pipe: ["食堂", "自习", "校巴", "共创"],
-        stats: [["18", "功能页"], ["3", "端身份"], ["11", "数据表"]],
+        pipe: ["食堂 · 自习 · 校巴 · 地图", "课表 · 成绩 · 考研 · 集市", "三端身份 · 教师 / 后勤", "双轨引擎 · 本地秒开"],
+        stats: [["3", "校区"], ["3", "端身份"], ["2.0.1", "Howave"]],
+        cover: p.cover || "",
+        coverMod: "has-cover--soft",
       };
     }
     if (slug.includes("suguo")) {
       return {
-        tag: "AI 应用 / 零售",
-        pipe: ["品类", "小类", "SKU 选品", "货架优化"],
-        stats: [["三级", "对比"], ["Apriori", "关联"], ["ABC", "分类"]],
-        note: "省赛二等奖",
+        tag: "AI 应用 / 零售选品",
+        pipe: ["三级比较 · 关联陈列", "ABC 分类 · 货架优化", "需求预测 · 千店千面", "AI 助手 · 三级审批"],
+        stats: [["14", "页面"], ["57", "接口"], ["75", "自动化测试"]],
+        cover: p.cover || "",
+        coverMod: "has-cover--soft",
       };
     }
     if (slug.includes("terralost")) {

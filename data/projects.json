@@ -55,16 +55,17 @@
       "slug": "suguo-ai",
       "num": "02",
       "title": "苏果智选",
-      "kicker": "AI 应用 / 零售",
+      "kicker": "AI 应用 / 零售选品",
       "category": "AI 应用",
       "year": "2026",
       "award": "江苏省研究生 AI 赋能企业管理大赛 · 二等奖",
-      "summary": "以华润苏果江宁黄金海岸广场店为样本构建智能选品模型：通过品类—小类—SKU 三级穿透分析、Apriori 关联规则挖掘与 ABC 分类法，辅助门店陈列与库存结构优化。",
+      "summary": "AI 社区商超智能选品与品类优化平台：品类—小类—SKU 三级比较、Apriori 关联陈列、ABC 分类与货架优化、需求预测与千店千面，16 个工具的 AI 选品助手贯穿分析；演示数据基于公开行业数据构造，不代替人工决策。",
       "stack": [
         "Python",
         "FastAPI",
         "React",
-        "Apriori"
+        "Apriori",
+        "ABC 分类"
       ],
       "links": [
         {
@@ -81,7 +82,8 @@
           "url": "works/awards/jiangsu-ai-2026-second.jpg"
         }
       ],
-      "icon": "works/icons/suguo.svg"
+      "icon": "works/icons/suguo.svg",
+      "cover": "works/suguo-ai/cover.webp"
     },
     {
       "slug": "hohai-campus-platform",
@@ -90,7 +92,7 @@
       "kicker": "AI 应用 / 智慧校园",
       "category": "AI 应用",
       "year": "2026",
-      "summary": "面向河海大学江宁、西康路、常州三校区的 AI 智慧校园应用：融合高频效率看板与社区众包激励（浪花积分），接入校园自助 IoT 预留接口与 AI 助手，打通多端协同与后勤服务闭环。",
+      "summary": "面向河海大学江宁、西康路、常州三校区的 AI 智慧校园平台 Howave：食堂自选、自习余位、校巴拼车、互动地图、课业成长与集市福利等高频场景，覆盖学生、教师、后勤三端身份，本地优先与云端镜像双轨运行。",
       "stack": [
         "React 18",
         "TypeScript",
@@ -109,7 +111,8 @@
         }
       ],
       "note": "源码 · 参赛期间暂不公开",
-      "icon": "works/icons/shuizhizi.webp"
+      "icon": "works/icons/shuizhizi.webp",
+      "cover": "works/hohai-campus-platform/cover.webp"
     },
     {
       "slug": "terralostfrontline",

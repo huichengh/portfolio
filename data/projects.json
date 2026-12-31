@@ -48,7 +48,8 @@
           "url": "https://github.com/huichengh/smartpark-ai-prototype"
         }
       ],
-      "cover": "works/smartpark-ai-prototype/cover.webp"
+      "cover": "works/smartpark-ai-prototype/cover.webp",
+      "icon": "works/icons/smartpark.svg"
     },
     {
       "slug": "suguo-ai",

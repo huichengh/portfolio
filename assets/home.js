@@ -345,9 +345,11 @@
     const slug = p.slug || "";
     if (slug.includes("smartpark")) {
       return {
-        tag: "研究原型 / AI Agent",
-        pipe: ["立项", "风控", "材料", "结算"],
-        stats: [["17", "业务域"], ["15", "角色 RBAC"], ["198", "权限"]],
+        tag: "AI 应用 / 园区运营平台",
+        pipe: ["4 园区 · 23 页面", "7 组 21 菜单 · 207 权限点", "经营测算 · 续租风险 · 人工审批", "空间 · 招商 · 合同 · 项目 · 物业"],
+        stats: [["v1.2.0", "ParkOS"], ["12", "AI 子智能体"], ["68", "数据表"]],
+        cover: p.cover || "",
+        coverMod: "has-cover--split",
       };
     }
     if (slug.includes("hohai") || slug.includes("campus")) {
@@ -431,7 +433,7 @@
           : "";
         return `
         <article class="hh-case hh-glass" data-cat="${esc(p.category)}">
-          <div class="hh-case-visual${v.cover ? " has-cover" : ""}"${visualStyle}>
+          <div class="hh-case-visual${v.cover ? " has-cover" : ""}${v.coverMod ? " " + v.coverMod : ""}"${visualStyle}>
             <p class="hh-case-tag">${esc(p.num)} / ${esc(p.kicker || "")}</p>
             <div class="hh-case-main">
               <ol class="hh-case-pipe">${pipe}</ol>

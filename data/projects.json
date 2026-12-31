@@ -20,30 +20,35 @@
     {
       "slug": "smartpark-ai-prototype",
       "num": "01",
-      "title": "园智汇",
-      "kicker": "研究原型 / AI Agent",
+      "title": "园智汇 ParkOS",
+      "kicker": "AI 应用 / 园区运营平台",
       "category": "AI 应用",
       "year": "2026",
-      "summary": "将产业园区供电迁改全流程解构为可交互的多角色 AI Agent 系统：实现立项、进度、风控、材料进场至结算的业务闭环，明确 15 类角色权责与单据流转。",
+      "summary": "AI 驱动的多园区智慧运营管理平台（v1.2.0）：4 个模拟园区、23 个页面、207 个权限点，覆盖空间资产、招商运营、合同财务、项目管理与物业运维；经营测算与续租风险由规则引擎产出，高风险动作强制人工审批，在线预览为只读交互快照。",
       "stack": [
         "Python",
         "FastAPI",
-        "React",
+        "React 18",
+        "TypeScript",
         "SQLite",
         "RBAC"
       ],
       "links": [
         {
-          "label": "在线体验",
-          "url": "https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN",
+          "label": "在线预览 v1.2.0",
+          "url": "https://huichengh.github.io/smartpark-ai-prototype/",
           "solid": true
+        },
+        {
+          "label": "原在线演示",
+          "url": "https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN"
         },
         {
           "label": "源码",
           "url": "https://github.com/huichengh/smartpark-ai-prototype"
         }
       ],
-      "icon": "works/icons/smartpark.svg"
+      "cover": "works/smartpark-ai-prototype/cover.webp"
     },
     {
       "slug": "suguo-ai",

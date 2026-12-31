@@ -133,6 +133,36 @@
       ],
       "note": "v0.44.0 · 非官方同人练习 · 源码暂未公开",
       "cover": "works/terralostfrontline/cover.webp"
+    },
+    {
+      "slug": "fawn-english-buddy",
+      "num": "05",
+      "title": "Fawn 英语陪伴宠物",
+      "kicker": "学习工具 / 桌面宠物",
+      "category": "学习工具",
+      "year": "2026",
+      "summary": "纯英语对话的发光鹿水母学习宠物：说或打英文才触发动作、升级与换装，覆盖零基础对话、情景角色扮演、跟读纠音、雅思口语与四六级／托福／托业题库。v1.0.0 提供 Tauri v2 透明置顶 Windows 桌面宠物与 Web/PWA 跨端版本，API 密钥仅存本机。",
+      "stack": [
+        "Tauri v2",
+        "Rust",
+        "Web / PWA",
+        "语音识别",
+        "BYOK AI"
+      ],
+      "links": [
+        {
+          "label": "在线体验",
+          "url": "https://huichengh.github.io/fawn-english-buddy/",
+          "solid": true
+        },
+        {
+          "label": "Windows 安装包",
+          "url": "works/fawn-english-buddy/Fawn-English-Buddy_1.0.0_x64-setup.exe",
+          "download": "Fawn-English-Buddy_1.0.0_x64-setup.exe"
+        }
+      ],
+      "note": "v1.0.0 · 透明置顶桌面宠物 · 密钥仅存本地",
+      "cover": "works/fawn-english-buddy/cover.webp"
     }
   ]
 }

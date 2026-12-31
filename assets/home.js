@@ -373,6 +373,14 @@
         cover: p.cover || "",
       };
     }
+    if (slug.includes("fawn")) {
+      return {
+        tag: "学习工具 / 桌面宠物",
+        pipe: ["100% 纯英文 · 说英语才触发动作", "5 种学习模式 · A0 到雅思", "8 件词汇解锁装扮 · 5 段进化", "Windows 桌面宠物 + Web/PWA"],
+        stats: [["v1.0.0", "Tauri v2"], ["2.97", "MB 安装包"], ["BYOK", "密钥留本机"]],
+        cover: p.cover || "",
+      };
+    }
 
     return {
       tag: p.kicker || "作品",
@@ -402,7 +410,10 @@
           .filter((l) => l.url)
           .map((l) => {
             const href = /^https?:|^mailto:/i.test(l.url) ? l.url : BASE + l.url;
-            return `<a class="hh-btn${l.solid ? " hh-btn--primary" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(l.label)}${l.solid ? " ↗" : ""}</a>`;
+            const attr = l.download
+              ? ` download="${esc(l.download)}"`
+              : ` target="_blank" rel="noopener"`;
+            return `<a class="hh-btn${l.solid ? " hh-btn--primary" : ""}" href="${esc(href)}"${attr}>${esc(l.label)}${l.solid ? " ↗" : ""}</a>`;
           })
           .join("");
         const stack = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("");

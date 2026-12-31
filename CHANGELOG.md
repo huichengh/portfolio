@@ -10,6 +10,12 @@
 
 本文件与网站「更新记录」页（/changelog/，数据在 data/changelog.json）内容一致。每次改动同时更新 data/changelog.json、本文件、VERSION、各页面页脚版本号，并打同名 git tag。
 
+## 1.3.23.0 — 2026-12-31 · 核心作品 · 新增「Fawn 英语陪伴宠物」（Web/PWA + Windows 桌面端）
+
+- 首页「核心作品」新增第 5 张卡片「Fawn 英语陪伴宠物」（学习工具分类）：纯英语对话的鹿水母桌面宠物，五类学习模式、词汇解锁装扮与 Windows Tauri v2 透明置顶桌面端，提供在线 Web/PWA 与 Windows 安装包（v1.0.0，2.97 MB）两个入口。
+- 作品卡片链接支持 download 属性，本地安装包点击直接下载；封面由线上界面截取合成，转为 18 KB WebP。
+- 13 个页面页脚同步 v1.3.23.0。
+
 ## 1.3.22.0 — 2026-12-31 · 核心作品 · 新增《泰拉失落战线 TerraLostFrontline》游戏 Demo
 
 - 首页「核心作品」新增第 4 张卡片「泰拉失落战线 TerraLostFrontline」（游戏 Demo 分类）：Unity 6.7 LTS · URP 2D 横版像素动作肉鸽，含在线试玩（v0.44.0 WebGL）与操作说明入口，标注非官方同人练习、源码暂未公开。

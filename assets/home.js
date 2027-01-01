@@ -186,9 +186,12 @@
     });
   }
 
-  // 隐藏素材：data/library.json 里 hidden: true 的条目，不统计、不进轮播/卡片
+  // 隐藏素材：data/library.json 里 hidden: true 的条目，不进轮播/卡片；整库 hidden: true 的库不在首页展示
   const visibleItems = (items) => (items || []).filter((it) => !it.hidden);
-  const visibleLibs = (libs) => (libs || []).map((l) => ({ ...l, items: visibleItems(l.items) }));
+  const visibleLibs = (libs) =>
+    (libs || [])
+      .filter((l) => !l.hidden)
+      .map((l) => ({ ...l, items: visibleItems(l.items) }));
 
   /* ---------- 统计数字 ---------- */
 
@@ -467,6 +470,7 @@
   function renderLibs(libs) {
     const box = $("#libraries");
     if (!box) return;
+    libs = libs.filter((l) => !l.hidden);
     const filled = libs.filter((l) => (l.items || []).length);
     const empty = libs.filter((l) => !(l.items || []).length);
 

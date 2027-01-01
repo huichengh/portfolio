@@ -60,7 +60,10 @@ function visibleItems(items) {
   return (items || []).filter((it) => !it.hidden || open);
 }
 function visibleLibs(libs) {
-  return (libs || []).map((lib) => ({ ...lib, items: visibleItems(lib.items) }));
+  const open = vaultOpen();
+  return (libs || [])
+    .filter((lib) => !lib.hidden || open)
+    .map((lib) => ({ ...lib, items: visibleItems(lib.items) }));
 }
 
 /* ---------- 作品 ---------- */
@@ -210,12 +213,14 @@ async function initLibraryIndex() {
   if (!grid) return;
   const data = await loadJSON("data/library.json");
   const unlocked = vaultOpen();
-  grid.innerHTML = (data.libraries || [])
+  grid.innerHTML = visibleLibs(data.libraries)
     .map((lib) => {
       const items = visibleItems(lib.items);
       const n = items.length;
       const hc = hiddenCount(lib);
-      const lockTag = hc
+      const lockTag = lib.hidden
+        ? `<span class="lib-lock${unlocked ? " is-open" : ""}">${unlocked ? "🔓" : "🔒"} ${unlocked ? "已解锁 · " : ""}隐藏库</span>`
+        : hc
         ? `<span class="lib-lock${unlocked ? " is-open" : ""}">${unlocked ? "🔓" : "🔒"} ${unlocked ? "已解锁 " : "隐藏 "}${hc} 项</span>`
         : "";
       const thumbs = [...new Set(items.map(thumbOf).filter(Boolean))].slice(0, 3);
@@ -358,7 +363,7 @@ function askVault() {
   }, 40);
 }
 
-function makeVaultBar(hc) {
+function makeVaultBar(hc, hint) {
   if (!hc) return null;
   const open = vaultOpen();
   const bar = document.createElement("div");
@@ -370,7 +375,7 @@ function makeVaultBar(hc) {
       <em>${
         open
           ? "带 🔒 角标的就是隐藏素材；只在这个标签页有效，关掉或点右边就重新锁上。"
-          : "本人写真、路上女生、男友视角这些不公开的素材，输入密码才能看。"
+          : hint || "本人写真、路上女生、男友视角这些不公开的素材，输入密码才能看。"
       }</em>
     </span>
     <button class="vault-btn" type="button">${open ? "重新锁上" : "输入密码查看"}</button>`;
@@ -400,8 +405,9 @@ async function initLibraryPage() {
     return;
   }
 
-  const lib = { ...raw, items: visibleItems(raw.items) };
-  const hc = hiddenCount(raw);
+  const lockedLib = Boolean(raw.hidden) && !vaultOpen();
+  const lib = { ...raw, items: lockedLib ? [] : visibleItems(raw.items) };
+  const hc = lockedLib ? (raw.items || []).length : hiddenCount(raw);
 
   document.title = `${lib.name} · 素材库 · 黄晖铖`;
   titleEl.textContent = lib.name;
@@ -415,12 +421,18 @@ async function initLibraryPage() {
   }
 
   // 有隐藏素材就先放一条锁栏：锁定态提示「隐藏内容 N 项」，解锁后变「已解锁」
-  const vaultBar = makeVaultBar(hc);
+  const vaultBar = makeVaultBar(hc, lockedLib ? "这个库暂时隐藏，输入密码后才能查看。" : "");
   if (vaultBar) grid.before(vaultBar);
 
   const items = lib.items || [];
   if (items.length === 0) {
-    grid.outerHTML = `
+    grid.outerHTML = lockedLib
+      ? `
+      <div class="empty">
+        <strong>这个库暂时隐藏</strong>
+        输入密码后才能查看。
+      </div>`
+      : `
       <div class="empty">
         <strong>这个库还在整理</strong>
         素材会陆续放进来。

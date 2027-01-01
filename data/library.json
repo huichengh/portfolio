@@ -698,10 +698,34 @@
           "date": "2027-01-01"
         },
         {
+          "title": "观心十六相 · C01 司度相·端矩·铁面尺枢（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c01-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
+          "title": "观心十六相 · C02 守望相·抱薪·长夜温薪（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c02-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
           "title": "观心十六相 · C03 调鼎相·和光·同尘茶主（三视图）",
           "category": "观心十六相",
           "type": "image",
           "file": "library/characters/guanxin/guanxin-c03-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
+          "title": "观心十六相 · C04 逐愿相·扶摇·破雾孤鸢（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c04-sanshitu.webp",
           "date": "2027-01-01",
           "fit": "contain"
         },

@@ -448,7 +448,7 @@ async function initLibraryPage() {
   const start = cats.includes(hashCat) ? hashCat : "全部";
 
   // 只有一类时不显示分类按钮
-  if (cats.length > 1) {
+  if (cats.length > 1 || raw.showCatBar) {
     const bar = document.createElement("div");
     bar.className = "filters";
     bar.setAttribute("aria-label", "按分类筛选");

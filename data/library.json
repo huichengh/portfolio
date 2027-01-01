@@ -654,6 +654,31 @@
       ]
     },
     {
+      "slug": "characters",
+      "name": "人物资产库",
+      "mark": "OC",
+      "color": "#5A4B8C",
+      "desc": "原创人物设定与角色立绘，按系列归档。",
+      "note": "本库人物为原创设定，图片统一加「鸢鸣江」水印。",
+      "showCatBar": true,
+      "items": [
+        {
+          "title": "观心十六相 · 01",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-01.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · 02",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-02.webp",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
       "slug": "video",
       "name": "视频库",
       "mark": "V",

@@ -690,6 +690,12 @@ p {
   height: 100%;
   object-fit: cover;
 }
+.asset-media.is-contain {
+  background: #05060a;
+}
+.asset-media.is-contain img {
+  object-fit: contain;
+}
 .asset-cap {
   padding: 12px 14px;
   font-size: 13.5px;
@@ -702,9 +708,11 @@ p {
 .asset-title {
   color: var(--ink);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
 }
 .asset-date {
   flex: none;

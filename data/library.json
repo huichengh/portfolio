@@ -659,43 +659,59 @@
       "mark": "OC",
       "color": "#5A4B8C",
       "desc": "原创人物设定与角色立绘，按系列归档。",
-      "note": "本库人物为原创设定，图片统一加「鸢鸣江」水印。",
+      "note": "本库人物为原创设定，图片统一加斜向平铺「鸢鸣江」水印。",
       "showCatBar": true,
       "items": [
         {
           "title": "观心十六相 · 01 立绘",
           "category": "观心十六相",
           "type": "image",
-          "file": "library/characters/guanxin/guanxin-01-litu.webp",
+          "file": "library/characters/guanxin/guanxin-01-litu-v2.webp",
           "date": "2027-01-01"
         },
         {
           "title": "观心十六相 · 02 立绘",
           "category": "观心十六相",
           "type": "image",
-          "file": "library/characters/guanxin/guanxin-02-litu.webp",
+          "file": "library/characters/guanxin/guanxin-02-litu-v2.webp",
           "date": "2027-01-01"
         },
         {
           "title": "观心十六相 · 03 侧身图",
           "category": "观心十六相",
           "type": "image",
-          "file": "library/characters/guanxin/guanxin-03.webp",
+          "file": "library/characters/guanxin/guanxin-03-v2.webp",
           "date": "2027-01-01"
         },
         {
           "title": "观心十六相 · 04 侧身图",
           "category": "观心十六相",
           "type": "image",
-          "file": "library/characters/guanxin/guanxin-04.webp",
+          "file": "library/characters/guanxin/guanxin-04-v2.webp",
           "date": "2027-01-01"
         },
         {
           "title": "观心十六相 · 05 侧身图",
           "category": "观心十六相",
           "type": "image",
-          "file": "library/characters/guanxin/guanxin-05.webp",
+          "file": "library/characters/guanxin/guanxin-05-v2.webp",
           "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C05 指麾相·天枢·铁令统帅（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c05-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
+          "title": "观心十六相 · C09 辩才相·破妄·掀桌狂客（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c09-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
         }
       ]
     },

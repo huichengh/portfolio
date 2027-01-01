@@ -268,8 +268,8 @@ function assetCard(item, ai) {
 
   const href = item.url || src || "#";
   return `
-    <a class="asset" href="${esc(href)}" target="_blank" rel="noopener">
-      <div class="asset-media">${media}${badge}${dur}</div>
+    <a class="asset" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(item.title)}">
+      <div class="asset-media${item.fit === "contain" ? " is-contain" : ""}">${media}${badge}${dur}</div>
       <div class="asset-cap">
         <span class="asset-title">${esc(item.title)}</span>
         ${item.date ? `<span class="asset-date">${esc(item.date)}</span>` : ""}

@@ -675,6 +675,27 @@
           "type": "image",
           "file": "library/characters/guanxin/guanxin-02.webp",
           "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · 03 侧身图",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-03.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · 04 侧身图",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-04.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · 05 侧身图",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-05.webp",
+          "date": "2027-01-01"
         }
       ]
     },

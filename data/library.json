@@ -706,6 +706,27 @@
           "fit": "contain"
         },
         {
+          "title": "观心十六相 · C05 特写立绘",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c05-texie.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C05 正面全身",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c05-zhengmian.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C05 侧面全身",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c05-cemian.webp",
+          "date": "2027-01-01"
+        },
+        {
           "title": "观心十六相 · C09 辩才相·破妄·掀桌狂客（三视图）",
           "category": "观心十六相",
           "type": "image",
@@ -720,6 +741,27 @@
           "file": "library/characters/guanxin/guanxin-c13-sanshitu.webp",
           "date": "2027-01-01",
           "fit": "contain"
+        },
+        {
+          "title": "观心十六相 · C13 特写立绘",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c13-texie.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C13 正面全身",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c13-zhengmian.webp",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C13 侧面全身",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c13-cemian.webp",
+          "date": "2027-01-01"
         }
       ]
     },

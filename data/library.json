@@ -698,6 +698,14 @@
           "date": "2027-01-01"
         },
         {
+          "title": "观心十六相 · C03 调鼎相·和光·同尘茶主（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c03-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
           "title": "观心十六相 · C05 指麾相·天枢·铁令统帅（三视图）",
           "category": "观心十六相",
           "type": "image",
@@ -762,6 +770,22 @@
           "type": "image",
           "file": "library/characters/guanxin/guanxin-c13-cemian.webp",
           "date": "2027-01-01"
+        },
+        {
+          "title": "观心十六相 · C15 觉世相·问津·无风渡客（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c15-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
+        },
+        {
+          "title": "观心十六相 · C16 析理相·格物·穷理拆阵人（三视图）",
+          "category": "观心十六相",
+          "type": "image",
+          "file": "library/characters/guanxin/guanxin-c16-sanshitu.webp",
+          "date": "2027-01-01",
+          "fit": "contain"
         }
       ]
     },

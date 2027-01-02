@@ -165,6 +165,31 @@
           </div>
         </div>
       </div>`);
+    // 作品列表异步替换占位元素，初次从简历打开 #method 时需重新对齐一次。
+    const projects = $("#projects");
+    if (location.hash === "#method" && projects) {
+      const listeners = new AbortController();
+      const observer = new MutationObserver(align);
+      function stop() {
+        observer.disconnect();
+        listeners.abort();
+      }
+      function align() {
+        if ($(".hh-skel-case", projects)) return;
+        observer.disconnect();
+        requestAnimationFrame(() => {
+          if (!listeners.signal.aborted && location.hash === "#method") {
+            section.scrollIntoView({ block: "start", behavior: "instant" });
+          }
+          stop();
+        });
+      }
+      for (const type of ["wheel", "pointerdown", "keydown", "touchstart", "hashchange"]) {
+        window.addEventListener(type, stop, { passive: true, signal: listeners.signal });
+      }
+      observer.observe(projects, { childList: true });
+      align();
+    }
     const nav = $(".hh-links");
     if (nav && !$('a[href="#method"]', nav)) {
       $('a[href="#work"]', nav)?.insertAdjacentHTML("afterend", '<a href="#method">方法论</a>');
@@ -184,7 +209,7 @@
     const note = $(".brief-foot");
     if (note) note.textContent = "可在作品集中查看工程复盘、模拟数据和周会演练。";
     const version = $("footer .ver");
-    if (version && version.textContent.trim() === "v1.3.24.9") version.textContent = "v1.3.25.0";
+    if (version && version.textContent.trim() === "v1.3.24.9") version.textContent = "v1.3.25.1";
   }
 
   projectDelivery();

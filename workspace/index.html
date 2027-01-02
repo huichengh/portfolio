@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
@@ -23,7 +23,7 @@
         <div class="intro">
           <div class="eyebrow">PERSONAL WORKSPACE</div>
           <h1>个人工作台</h1>
-          <p>从一个问题出发，把做过的事整理成下一次能用的经验。</p>
+          <p>每天只做三件事。练好表达，积累英语，推进一个求职机会。</p>
           <img src="books.svg" alt="" width="300" height="190" />
         </div>
         <form id="login">
@@ -72,7 +72,7 @@
           <div class="eyebrow">WORKSPACES</div>
           <h2>选择工作空间</h2>
           <button id="enter">
-            <strong>个人知识库</strong><span>工作台与行动清单　→</span>
+            <strong>个人知识库</strong><span>今日计划与项目档案　→</span>
           </button>
           <button class="plain lock">退出登录</button>
         </section>
@@ -89,8 +89,8 @@
           ><input
             type="search"
             id="query"
-            aria-label="搜索知识、项目与笔记"
-            placeholder="搜索知识、项目与笔记"
+            aria-label="搜索项目、岗位与笔记"
+            placeholder="搜索项目、岗位与笔记"
           /><kbd>Ctrl K</kbd></label
         >
         <button id="add" class="primary">＋ <span>新建</span></button>
@@ -109,6 +109,7 @@
             <div id="sub"></div>
           </div>
           <div id="guide" hidden></div>
+          <div id="controls" hidden></div>
           <div id="weeks"></div>
           <div class="tools">
             <span id="count"></span>
@@ -125,13 +126,18 @@
       </main>
     </div>
     <dialog id="modal">
+      <datalist id="projectNames"></datalist>
       <form id="editor">
         <h2>新建行动卡</h2>
         <label>标题<input name="title" maxlength="70" required /></label>
         <div class="pair">
           <label>知识分支<select name="group"></select></label
           ><label
-            >所属项目<input name="project" maxlength="30" required
+            >所属项目<input
+              name="project"
+              list="projectNames"
+              maxlength="70"
+              required
           /></label>
         </div>
         <label>要解决的问题<input name="why" maxlength="220" required /></label>
@@ -152,7 +158,7 @@
       <section id="manage">
         <h2>资料与备份</h2>
         <p>
-          进度、收藏和笔记仅保存在这个浏览器。请在清理数据或换设备前下载备份，在新浏览器首次登录时选择备份并输入原密码。
+          项目档案、岗位、练习与笔记仅保存在这个浏览器。请在清理数据或换设备前下载备份，在新浏览器首次登录时选择备份并输入原密码。
         </p>
         <button id="backup" class="primary">下载加密备份</button>
         <h3>更新工作清单</h3>
@@ -176,6 +182,7 @@
         <div class="actions"><button class="plain cancel">关闭</button></div>
       </section>
     </dialog>
+    <dialog id="recordBox"><form id="recordForm"></form></dialog>
     <div id="toast" hidden role="alert"></div>
   </body>
 </html>

@@ -995,3 +995,168 @@ dialog::backdrop,
 #guide details[open] summary svg {
   transform: rotate(90deg);
 }
+#controls,
+.practice,
+.counter {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#controls {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#controls button {
+  border-radius: 10px;
+  padding: 8px 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#controls .picked {
+  background: #e7efff;
+  color: var(--blue);
+  font-weight: 600;
+}
+#controls select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  font-size: 13px;
+}
+#cards {
+  padding-top: 10px;
+}
+#cards .daily {
+  padding: 19px 12px;
+  gap: 12px;
+  align-items: center;
+}
+.daily .rowtext > strong {
+  margin: 5px 0 1px;
+  font-size: 16px;
+  white-space: normal;
+}
+.daily .rowtext > small:first-child {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+.hint {
+  max-width: 100%;
+}
+#sidebar summary {
+  margin-top: 15px;
+}
+#sidebar .caption {
+  margin-top: 16px;
+}
+#sidebar .directory {
+  margin-top: 12px;
+}
+.coach {
+  border-radius: 14px;
+  background: #f5f8ff;
+  padding: 15px;
+  margin: 14px 0;
+}
+.coach summary,
+#recordForm summary {
+  margin: 10px 0;
+  color: var(--blue);
+  font-size: 14px;
+}
+.coach .practice {
+  justify-content: flex-start;
+  margin: 8px 0;
+}
+.coach .plain {
+  background: white;
+  border: 1px solid var(--line);
+}
+.coach button,
+.dbottom button {
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.coach b {
+  font-size: 20px;
+}
+.coach small,
+#recinfo,
+.counter,
+.template {
+  font-size: 12px;
+  color: var(--muted);
+}
+#spell {
+  flex: 1;
+  min-width: 86px;
+}
+#listen {
+  display: block;
+  max-width: 100%;
+  height: 38px;
+  margin: 10px 0;
+}
+.block {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.counter {
+  padding: 5px 12px;
+}
+.linked {
+  display: block;
+  background: var(--pale);
+  text-align: left;
+  border-radius: 10px;
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+}
+#recordBox {
+  width: min(550px, 95vw);
+}
+#recordBox .actions {
+  position: sticky;
+  bottom: -26px;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  z-index: 1;
+}
+#duplicate {
+  color: #9c2538;
+}
+#detail .paper > .link,
+#detail .paper > button[data-new] {
+  display: inline-block;
+  margin-top: 13px;
+}
+#detail .paper a {
+  overflow-wrap: anywhere;
+}
+#detail .dbottom {
+  flex-wrap: wrap;
+}
+@media (max-width: 520px) {
+  #controls button {
+    padding: 6px 8px;
+  }
+  #cards .daily {
+    padding: 13px 9px;
+  }
+  .daily .rowtext > strong {
+    font-size: 15px;
+  }
+  #recordBox {
+    padding: 18px;
+  }
+  #recordBox .actions {
+    bottom: -18px;
+  }
+  .bar .primary {
+    font-size: 12px;
+  }
+}

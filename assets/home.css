@@ -2232,3 +2232,49 @@ html.hh-splash-off .hh-splash {
 }
 
 
+
+/* Keep the workspace entry reachable outside the scrolling mobile links. */
+.hh-nav .hh-links { margin-left: auto; overflow-x: auto; min-width: 0; white-space: nowrap; }
+.hh-nav .hh-brand { flex-shrink: 0; }
+.hh-nav .hh-login {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--hh-deep-grad);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.hh-nav .hh-login:hover { background: var(--hh-blue); }
+@media (max-width: 1070px) {
+  .hh-nav .wrap { gap: 10px; }
+  .hh-nav .hh-links a { padding-inline: 7px; }
+  .hh-nav .hh-brand-text em { display: none; }
+}
+@media (max-width: 720px) {
+  .hh-nav .hh-login { padding: 6px 10px; font-size: 13px; }
+  .hh-nav .hh-login svg { display: none; }
+  .hh-nav .hh-links a { padding-inline: 5px; }
+}
+@media (max-width: 600px) {
+  .hh-nav .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 8px 3px;
+    row-gap: 2px;
+  }
+  .hh-nav .hh-links {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    padding: 0;
+    gap: 0;
+  }
+  .hh-nav .hh-links a { padding: 6px 2px; }
+  .hh-nav .hh-links .hh-pill { display: none; }
+  .hh-nav .hh-login { padding: 5px 12px; }
+}

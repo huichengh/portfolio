@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>个人工作台 · 黄晖铖</title>
+    <link rel="stylesheet" href="desk.css" />
+    <script type="module" src="desk.js"></script>
+  </head>
+  <body>
+    <div id="gate">
+      <header>
+        <a class="brand" href="../"><b>H</b>黄晖铖 <small>/ PORTFOLIO</small></a
+        ><a href="../" class="back">← 返回作品集</a>
+      </header>
+      <main class="landing">
+        <div class="intro">
+          <div class="eyebrow">PERSONAL WORKSPACE</div>
+          <h1>个人工作台</h1>
+          <p>从一个问题出发，把做过的事整理成下一次能用的经验。</p>
+          <img src="books.svg" alt="" width="300" height="190" />
+        </div>
+        <form id="login">
+          <div class="eyebrow">PRIVATE ACCESS</div>
+          <h2 id="welcome">登录</h2>
+          <div id="setup" hidden>
+            <p>
+              首次使用，登录 GitHub 后<a
+                class="link"
+                href="https://github.com/huichengh/second-brain/blob/main/work/desk.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >打开私库中的 desk.md ↗</a
+              >，点击文件右上方的下载按钮，再选择该文件。
+            </p>
+            <label class="file"
+              >工作清单或加密备份<input
+                required
+                type="file"
+                id="source"
+                accept=".md,.json"
+            /></label>
+          </div>
+          <label
+            ><span id="pwlabel">本机密码</span
+            ><input
+              type="password"
+              id="password"
+              required
+              maxlength="256"
+              autocomplete="current-password"
+              placeholder="请输入本机密码"
+          /></label>
+          <label id="repeat" hidden
+            >确认密码<input
+              type="password"
+              id="again"
+              maxlength="256"
+              autocomplete="new-password"
+          /></label>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="primary">登录</button>
+          <p id="privacy"></p>
+        </form>
+        <section id="choose" hidden>
+          <div class="eyebrow">WORKSPACES</div>
+          <h2>选择工作空间</h2>
+          <button id="enter">
+            <strong>个人知识库</strong><span>工作台与行动清单　→</span>
+          </button>
+          <button class="plain lock">退出登录</button>
+        </section>
+      </main>
+    </div>
+    <div id="app" hidden>
+      <aside id="sidebar"></aside>
+      <div id="veil" hidden></div>
+      <header class="bar">
+        <button class="icon mobile" id="menu" aria-label="打开导航"></button>
+        <div class="crumb">工作台 <span> / </span><b id="section"></b></div>
+        <label class="search"
+          ><span id="glass"></span
+          ><input
+            type="search"
+            id="query"
+            aria-label="搜索知识、项目与笔记"
+            placeholder="搜索知识、项目与笔记"
+          /><kbd>Ctrl K</kbd></label
+        >
+        <button id="add" class="primary">＋ <span>新建</span></button>
+        <button
+          class="icon lock"
+          id="logout"
+          title="退出登录"
+          aria-label="退出登录"
+        ></button>
+      </header>
+      <main class="panes">
+        <section class="queue">
+          <div class="lead">
+            <div class="eyebrow" id="eyeline"></div>
+            <h1 id="heading"></h1>
+            <div id="sub"></div>
+          </div>
+          <div id="guide" hidden></div>
+          <div id="weeks"></div>
+          <div class="tools">
+            <span id="count"></span>
+            <select id="filter" aria-label="按状态筛选">
+              <option value="all">全部状态</option>
+              <option value="todo">待完成</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div id="cards"></div>
+        </section>
+        <article id="detail" tabindex="-1"></article>
+      </main>
+    </div>
+    <dialog id="modal">
+      <form id="editor">
+        <h2>新建行动卡</h2>
+        <label>标题<input name="title" maxlength="70" required /></label>
+        <div class="pair">
+          <label>知识分支<select name="group"></select></label
+          ><label
+            >所属项目<input name="project" maxlength="30" required
+          /></label>
+        </div>
+        <label>要解决的问题<input name="why" maxlength="220" required /></label>
+        <label
+          >行动清单（每行一步）<textarea
+            name="steps"
+            maxlength="1300"
+            required
+            rows="4"
+          ></textarea>
+        </label>
+        <label>验收标准<input name="accept" maxlength="260" required /></label>
+        <div class="actions">
+          <button type="button" class="plain cancel">取消</button
+          ><button class="primary">保存行动卡</button>
+        </div>
+      </form>
+      <section id="manage">
+        <h2>资料与备份</h2>
+        <p>
+          进度、收藏和笔记仅保存在这个浏览器。请在清理数据或换设备前下载备份，在新浏览器首次登录时选择备份并输入原密码。
+        </p>
+        <button id="backup" class="primary">下载加密备份</button>
+        <h3>更新工作清单</h3>
+        <p>
+          从<a
+            class="link"
+            href="https://github.com/huichengh/second-brain/blob/main/work/desk.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >私有仓库 ↗</a
+          >下载最新
+          desk.md。相同编号会更新说明，保留笔记和匹配的勾选项。旧卡不会被删除。
+        </p>
+        <input
+          id="refresh"
+          aria-label="更新工作清单"
+          type="file"
+          accept=".md"
+        />
+        <p id="message" role="status"></p>
+        <div class="actions"><button class="plain cancel">关闭</button></div>
+      </section>
+    </dialog>
+    <div id="toast" hidden role="alert"></div>
+  </body>
+</html>

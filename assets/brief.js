@@ -158,42 +158,37 @@
           <li><b>按证据确认结果</b><p>方案定了，还要查现场是否清障、谁复核、哪些作业获准。项目组在主体进场前完成了清障。</p></li>
         </ol>
         <div class="hh-method-use">
-          <div><h3>项目周会与行动台账</h3><p>试着补交一张附图，看看还有哪些事需要追。也可以从空白台账开始，整理自己的周报。</p></div>
+          <div><h3>这次变更能进本周版本吗？</h3><p>给 AI 周报助手加一项需求。试算人力和云成本，验证缺少来源、等待复核和复核通过三种情况，再决定能否提交发布审批。</p></div>
+          <div class="hh-case-links">
+            <a class="hh-btn hh-btn--primary" href="delivery.html">试做发布决策 →</a>
+            <a class="hh-btn" href="sop.html#digital">数字化交付 SOP</a>
+          </div>
+        </div>
+        <div class="hh-method-use">
+          <div><h3>项目周会与行动台账</h3><p>补交附图后，清障任务还要追多久？用台账跟踪在办时长，生成周报，或把未完成的事项导出为 Jira 导入草稿。</p></div>
           <div class="hh-case-links">
             <a class="hh-btn hh-btn--primary" href="weekly.html">打开台账 →</a>
             <a class="hh-btn" href="weekly.html" download="项目周会与行动台账.html">下载离线版</a>
           </div>
         </div>
       </div>`);
-    // 作品列表异步替换占位元素，初次从简历打开 #method 时需重新对齐一次。
-    const projects = $("#projects");
-    if (location.hash === "#method" && projects) {
-      const listeners = new AbortController();
-      const observer = new MutationObserver(align);
-      function stop() {
-        observer.disconnect();
-        listeners.abort();
-      }
-      function align() {
-        if ($(".hh-skel-case", projects)) return;
-        observer.disconnect();
-        requestAnimationFrame(() => {
-          if (!listeners.signal.aborted && location.hash === "#method") {
-            section.scrollIntoView({ block: "start", behavior: "instant" });
-          }
-          stop();
-        });
-      }
-      for (const type of ["wheel", "pointerdown", "keydown", "touchstart", "hashchange"]) {
-        window.addEventListener(type, stop, { passive: true, signal: listeners.signal });
-      }
-      observer.observe(projects, { childList: true });
-      align();
+    // 首页内容与导航同步调序，保留旧的 #work 和 #method 深链。
+    const work = $("#work");
+    if (work && work.parentNode === section.parentNode) {
+      work.before(section);
+      const heading = $("#work-h", work);
+      if (heading) heading.textContent = "项目经历";
     }
     const nav = $(".hh-links");
-    if (nav && !$('a[href="#method"]', nav)) {
-      $('a[href="#work"]', nav)?.insertAdjacentHTML("afterend", '<a href="#method">方法论</a>');
+    const projectsLink = nav && $('a[href="#work"]', nav);
+    if (projectsLink) {
+      projectsLink.textContent = "项目经历";
+      const methodLink = $('a[href="#method"]', nav);
+      if (methodLink) projectsLink.before(methodLink);
+      else projectsLink.insertAdjacentHTML("beforebegin", '<a href="#method">方法论</a>');
     }
+    const sopLabel = $(".hh-case-tag", section);
+    if (sopLabel) sopLabel.textContent = "SOP V2.0 · 数字化交付增补 V2.1";
     const replay = $('a[href="pmo.html#replay"]', section);
     if (replay) {
       replay.href = "pmo.html#rules";
@@ -209,7 +204,7 @@
     const note = $(".brief-foot");
     if (note) note.textContent = "可在作品集中查看工程复盘、模拟数据和周会演练。";
     const version = $("footer .ver");
-    if (version && version.textContent.trim() === "v1.3.24.9") version.textContent = "v1.3.25.1";
+    if (version && version.textContent.trim() === "v1.3.24.9") version.textContent = "v1.3.26.0";
   }
 
   projectDelivery();
@@ -224,7 +219,7 @@
     eng:
       "黄晖铖，河海大学 2027 届项目管理方向硕士，持 PSM II。从建设单位视角跟进 7 个政府投资项目。校园道路改造中，现场核查红线外杆线隐患，协调供电单位并提交书面建议，推动纳入专项迁改。项目组在主体进场前完成清障。",
     pmo:
-      "黄晖铖，河海大学 2027 届硕士，具备甲方项目管理和数据分析经验。将 7 个政府投资项目中的协作经验整理为 7 阶段交付手册、18 项核查清单和 5 张表单。另以 7 个模拟项目验证 6 项指标，建立周会行动台账，支持逾期跟踪、复核和周报导出。",
+      "黄晖铖，河海大学 2027 届硕士，具备甲方项目管理和数据分析经验。将 7 个政府投资项目中的协作经验整理为 7 阶段交付手册、18 项核查清单和 5 张表单。用 7 个模拟项目验证 6 项指标，制作可导出 Jira CSV 的行动台账，并设计变更估算、验收与发布审批演练。",
   };
 
   const briefDlg = $("#brief-dialog");

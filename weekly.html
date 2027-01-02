@@ -108,7 +108,7 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
 <body>
 <header><div class="wrap">
   <a class="brand" href="https://huichengh.github.io/portfolio/#method" target="_blank" rel="noopener"><span>H</span>黄晖铖</a>
-  <nav class="tools"><a href="https://huichengh.github.io/portfolio/sop.html#review" target="_blank" rel="noopener">交付手册</a><a href="https://huichengh.github.io/portfolio/pmo.html#rules" target="_blank" rel="noopener">案例原型</a><a href="#how">使用说明</a></nav>
+  <nav class="tools"><a href="https://huichengh.github.io/portfolio/sop.html#review" target="_blank" rel="noopener">交付手册</a><a href="https://huichengh.github.io/portfolio/pmo.html#rules" target="_blank" rel="noopener">案例原型</a><a href="https://huichengh.github.io/portfolio/delivery.html" target="_blank" rel="noopener">发布决策</a><a href="#how">使用说明</a></nav>
 </div></header>
 <main class="wrap">
   <div class="mast row">
@@ -131,6 +131,12 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
       <div><dt>未完成</dt><dd id="active"></dd></div><div><dt>逾期未结</dt><dd id="late" class="risk"></dd></div>
       <div><dt>待复核</dt><dd id="review"></dd></div><div><dt>已验收</dt><dd id="done" class="ok"></dd></div>
     </dl>
+    <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+      <strong>工作流动情况</strong>
+      <p id="flow" role="status"></p>
+      <p class="sub" id="oldest"></p>
+      <p class="sub">按全部事项统计，含截至日及前 6 天。日期按自然日相减，当天完成记 0 天。<a href="#flowhelp">查看计算规则 ↓</a></p>
+    </div>
     <div class="listhead row">
       <h2>行动清单</h2>
       <div class="tools" id="filters" aria-label="筛选行动清单">
@@ -140,7 +146,7 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
     </div>
     <table aria-label="本次事项"><thead><tr><th>事项与验收标准</th><th>负责人 / 期限</th><th>进展</th><th>下一步或验收依据</th><th>操作</th></tr></thead><tbody id="items"></tbody></table>
     <p class="empty sub" id="empty" hidden></p>
-    <div class="row end"><span class="sub" id="savehint">数据仅留在本页。刷新前请保存 JSON 备份，下次导入续用。</span><div class="tools"><button id="csv">导出 CSV</button><button id="backup">保存备份</button></div></div>
+    <div class="row end"><span class="sub" id="savehint">数据仅留在本页。刷新前请保存 JSON 备份，下次导入续用。</span><div class="tools"><button id="jira">导出 Jira 草稿</button><button id="csv">导出 CSV</button><button id="backup">保存备份</button></div></div>
   </section>
   <section class="panel" id="paper">
     <div class="row"><div><h2>周报草稿</h2><p class="sub">汇总全部事项。已验收列出含截至日的最近 7 天记录，其他状态按当前台账统计。</p></div><div class="tools"><button id="print">打印 / PDF</button><button id="copy" class="main">复制周报</button></div></div>
@@ -157,12 +163,21 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
       <p>可直接发给经办人的示例消息为“附图已收。还缺现场处置记录，请在今天 15 点前确认复查人和时间。若取不到记录，请说明影响并给出备选安排。”</p>
       <p>台账只记录决定。实际作业授权由项目有权人按既有流程签发，其他事项通过验收不会自动改变授权结果。</p>
     </details>
+    <details id="flowhelp"><summary>读懂在制品、工作项年龄、吞吐量和周期时间</summary>
+      <p>开始即经办人实际接手，结束即复核通过。本台账只登记已接手的行动项。在制品（WIP）含进行中、待决策和待复核。工作项年龄从接手算到截至日，优先核实最久的一项，等待决定的时间也计入。</p>
+      <p>吞吐量是最近 7 天验收条数。周期时间从接手算到验收，周报列出这批事项的平均值和有效样本数。旧备份可继续导入，缺接手日期的记录只计入数量，时长显示已知范围。示例接手日为演练设定。</p>
+      <p>连续两周在制品增加、验收变少时，先看最久事项是等人、等材料还是等决策，和团队商定谁来消除阻碍，再决定要不要接新任务。<a href="https://kanbanguides.org/the-kanban-guide/" target="_blank" rel="noopener">Kanban Guide ↗</a></p>
+    </details>
+    <details><summary>将待办带入 Jira</summary>
+      <p>先核对项目与截至日，再点“导出 Jira 草稿”。只导出未完成项。到测试空间的 CSV 导入页，把 Summary 映射为摘要、Description 映射为描述，按目标空间补齐其他必填字段。经办人、原期限和当前进度放在描述里，导入后按团队账号和工作流配置。</p>
+      <p>文件没有已有工作项的键，重复导入可能重复建单。首次先试一行，记录返回的键再核对数量。<a href="https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/" target="_blank" rel="noopener">Jira 导入说明 ↗</a></p>
+    </details>
     <details><summary>交接和复盘，怎样验证流程确实有用</summary>
       <p>保存一份注明日期的 JSON 备份用于续填，CSV 用于查看和分发。两种文件都是明文。周报以当前状态为准，回看往期请导入当期备份。状态变更后仍可在 CSV 中查看原期限和上次决策请求。</p>
       <p>让同事独立处理一条普通任务和一条缺件任务。记录他在哪一步需要追问。选同一组事项，对比改进前后从收到材料到生成可用周报的分钟数、漏项数和误关数，保留日期、样本量和原始记录。</p>
     </details>
   </section>
-  <footer><span>黄晖铖　项目管理工具　v1.3.25.1</span><a href="#project">回到台账 ↑</a></footer>
+  <footer><span>黄晖铖　项目管理工具　v1.3.26.0</span><a href="#project">回到台账 ↑</a></footer>
 </main>
 <dialog id="editor" aria-labelledby="title">
   <form id="form" autocomplete="off">
@@ -171,6 +186,7 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
       <label class="full">事项名称<input name="task" required maxlength="110" placeholder="用一个动作写清交付物"></label>
       <label>负责人<input name="owner" required maxlength="48" placeholder="直接经办人"></label>
       <label>原定期限<input name="due" type="date" required min="1000-01-01" max="9999-12-31"></label>
+      <label class="full">实际接手日（选填，计算在办时长与周期）<input type="date" name="started" min="1000-01-01"></label>
       <label class="full">验收标准<input name="criteria" maxlength="220" required placeholder="谁需要核对哪些内容才算完成"></label>
       <label>当前状态<select name="stage"><option>进行中</option><option>待决策</option><option>待复核</option><option>已验收</option></select></label>
       <label>复核人<input name="reviewer" maxlength="48" required placeholder="核对结果的人或岗位"></label>
@@ -189,7 +205,7 @@ form .end{position:sticky;bottom:0;padding:12px 0 3px;background:white;border-to
 'use strict';
 const $ = id => document.getElementById(id);
 const form = $('form'), field = name => form.elements.namedItem(name);
-const keys = ['task','owner','due','criteria','stage','reviewer','action','decision','proof','closed'];
+const keys = ['task','owner','due','criteria','stage','reviewer','action','decision','proof','closed','started'];
 const stages = Array.from(field('stage').options, o => o.value);
 const today = () => {
   const d = new Date();
@@ -197,11 +213,11 @@ const today = () => {
 };
 function example() {
   return {version:1, demo:true, project:'P02　校园周边道路改造', date:'2026-12-25', rows:[
-    {task:'R04　核实杆线清障结果',owner:'项目经理',due:'2026-12-22',stage:'待决策',reviewer:'现场复核人',
+    {started:'2026-12-18',task:'R04　核实杆线清障结果',owner:'项目经理',due:'2026-12-22',stage:'待决策',reviewer:'现场复核人',
      criteria:'核实点位与现场处置记录，取得复查结论。',action:'红灯。今天向权属方索取现场记录，确认复查时间。',decision:'请分管负责人今天 15 点前协调复查人员。建议优先安排该点位复查，避免影响后续作业。',proof:'',closed:''},
-    {task:'C03　补齐变更附图',owner:'设计接口人',due:'2026-12-25',stage:'进行中',reviewer:'设计负责人',
+    {started:'2026-12-23',task:'C03　补齐变更附图',owner:'设计接口人',due:'2026-12-25',stage:'进行中',reviewer:'设计负责人',
      criteria:'四项材料齐全，附图版本和适用点位经复核。',action:'今天补交变更附图，并核对与 K06 是否涉及同一处杆线。',decision:'',proof:'已收现场影像、联系单和通知单',closed:''},
-    {task:'K06　重新提交开工核验',owner:'报审经办人',due:'2026-12-28',stage:'进行中',reviewer:'授权审批人',
+    {started:'2026-12-24',task:'K06　重新提交开工核验',owner:'报审经办人',due:'2026-12-28',stage:'进行中',reviewer:'授权审批人',
      criteria:'取得适用范围明确的正式核验结论。',action:'G4 仍为退补。12 月 28 日前汇总材料和现场复查结果，提请有权人决定。',decision:'',proof:'K06 退补记录',closed:''}
   ]};
 }
@@ -212,9 +228,10 @@ let db = example(), view='all', edited=false, current=-1, timer;
 const late = r => !accepted(r) && r.due < db.date;
 const checks={all:()=>true,late,hold:r=>r.stage==='待决策',review:r=>r.stage==='待复核',done:accepted};
 function invalid(row, date) {
-  if (!row || !keys.every(k=>typeof row[k]==='string' && row[k].length <= (field(k).maxLength>0 ? field(k).maxLength : 10))) return '字段格式或长度有误';
+  if (!row || !keys.every(k=> (k==='started' && row[k]===undefined) || typeof row[k]==='string' && row[k].length <= (field(k).maxLength>0 ? field(k).maxLength : 10))) return '字段格式或长度有误';
   if (!['task','owner','reviewer','criteria'].every(k=>row[k].trim()) || !stages.includes(row.stage) || !validDate(row.due)) return '请核对名称、负责人、期限、标准和复核人';
   if (accepted(row) && !(row.proof.trim() && validDate(row.closed) && row.closed<=date)) return '请填写验收依据和不晚于周报截至日的复核日期';
+  if (row.started && (!validDate(row.started) || row.started>(accepted(row)?row.closed:date))) return '接手日期不得晚于截至日或验收日期';
   if (!accepted(row) && (!row.action.trim() || row.closed)) return '待办事项需注明下一步，不能带有验收日期';
   if (checks.hold(row) && !row.decision.trim()) return '请填写决策人、时限和建议';
   return '';
@@ -231,12 +248,24 @@ function timing(row) {
   const n=diff(db.date,row.due);
   return n>0?'逾期 '+n+' 天':n===0?'今日到期':'还有 '+(-n)+' 天';
 }
+function flow(rows){
+  const open=rows.filter(r=>!accepted(r)), known=open.filter(r=>r.started).sort((a,b)=>a.started.localeCompare(b.started));
+  const recent=rows.filter(r=>accepted(r)&&diff(db.date,r.closed)<7);
+  const timed=recent.filter(r=>r.started);
+  const oldest=known[0];
+  const avg=timed.length?(timed.reduce((sum,r)=>sum+diff(r.closed,r.started),0)/timed.length).toFixed(1)+' 天':'暂无样本';
+  return [
+    '在制品 '+open.length+' 项　最长已知在办 '+(oldest?diff(db.date,oldest.started)+' 天':'—')+'　近 7 天吞吐 '+recent.length+' 项　平均周期 '+avg+'（有效 '+timed.length+'/'+recent.length+'）',
+    (oldest?'最早接手的是「'+oldest.task+'」，由'+oldest.owner+'于 '+oldest.started+' 接手。':'')+(known.length<open.length?'还有 '+(open.length-known.length)+' 项待补接手日。':'')
+  ].filter(Boolean);
+}
 function report(rows) {
   const done = rows.filter(accepted), pending=rows.filter(r=>!accepted(r)), urgent=pending.filter(late);
   const recent=done.filter(r=>diff(db.date,r.closed)<7);
   const holds=rows.filter(checks.hold), review=rows.filter(checks.review);
   const parts=[(db.demo?'【模拟演练】':'')+(db.project.trim()||'未命名项目')+'　周报（截至 '+db.date+'）',
     '未完成 '+pending.length+' 项，其中逾期 '+urgent.length+' 项。待决策 '+holds.length+' 项，待复核 '+review.length+' 项，近 7 天验收 '+recent.length+' 项。'];
+  parts.push(...flow(rows));
   function group(title,list,description) {
     if (list.length) parts.push('',title,...list.map((r,i)=>(i+1)+'. '+r.task+'（'+r.owner+'，原定 '+r.due+'，'+timing(r)+'）\n   '+description(r)));
   }
@@ -260,7 +289,7 @@ function render() {
     const tr=line($('items'),'tr','');
     const cell=()=>line(tr,'td','');
     const name=cell();line(name,'strong',r.task);line(name,'small',r.criteria);
-    const owner=cell();line(owner,'div',r.owner);line(owner,'small',r.due);
+    const owner=cell();line(owner,'div',r.owner);line(owner,'small',r.due);if(r.started)line(owner,'small',accepted(r)?'周期 '+diff(r.closed,r.started)+' 天':'在办 '+diff(db.date,r.started)+' 天');
     const status=cell();line(status,'span',r.stage,'badge '+(accepted(r)?'ok':checks.hold(r)?'warn':''));line(status,'small',timing(r),late(r)?'risk':'');
     const next=cell();line(next,'div',accepted(r)?r.proof:r.action);
     if(checks.hold(r))line(next,'small',r.decision);
@@ -269,6 +298,8 @@ function render() {
   }
   $('empty').hidden=$('items').childElementCount>0;
   $('empty').textContent=rows.length?'当前筛选下没有事项。':'暂无事项。先填写项目名称，再新增一项周会决定。';
+  const [stats,oldest]=flow(rows);
+  $('flow').textContent=stats;$('oldest').textContent=oldest||'';
   $('report').textContent=report(rows);
   $('savehint').textContent=(edited?'有未备份的改动。':'')+'数据仅留在本页。刷新前请保存 JSON 备份，下次导入续用。';
 }
@@ -281,8 +312,8 @@ const replaceOK=()=>!edited || confirm('本页有未备份的改动。确定用�
 $('project').oninput=()=>{db.project=$('project').value;changed()};
 $('asof').onchange=()=>{
   const d=$('asof').value;
-  if(!validDate(d)||db.rows.some(r=>accepted(r)&&r.closed>d)){
-    $('asof').value=db.date;notify('日期须有效，且不能早于已有验收日期。');return;
+  if(!validDate(d)||db.rows.some(r=>(accepted(r)&&r.closed>d)||r.started>d)){
+    $('asof').value=db.date;notify('日期须有效，且不能早于接手或验收日期。');return;
   }
   db.date=d;changed();
 };
@@ -301,7 +332,7 @@ function syncFields() {
     $(key+'Box').hidden=!visible;
     field(key).disabled=!visible; field(key).required=visible;
   }
-  field('closed').max=db.date; field('proof').required=done;
+  field('started').max=db.date;field('closed').max=db.date; field('proof').required=done;
   $('proofLabel').textContent=done?'验收依据（必填）':'已有材料或记录编号（选填）';
 }
 function openItem(i) {
@@ -336,19 +367,34 @@ $('file').onchange=async()=>{
   try {
     const input=JSON.parse(await f.text());
     if(input?.version!==1 || typeof input.demo!=='boolean' || typeof input.project!=='string' || input.project.length>90 || !validDate(input.date) || !Array.isArray(input.rows) || input.rows.some(r=>invalid(r,input.date))) throw Error();
-    const data={version:1,project:input.project,demo:input.demo,date:input.date,rows:input.rows.map(r=>Object.fromEntries(keys.map(k=>[k,r[k]])))};
+    const data={version:1,project:input.project,demo:input.demo,date:input.date,rows:input.rows.map(r=>Object.fromEntries(keys.map(k=>[k,r[k]??''])))};
     if(replaceOK()){setDB(data);notify('已导入 '+data.rows.length+' 条事项。')}
   } catch { notify('备份格式或字段有误。请选本工具导出的 JSON，当前记录已保留。') }
 };
-$('csv').onclick=()=>{
+function csvFile(lines,ext='csv'){
   const quote=value=>{
     let text=String(value);
     if(/^[\s\u0000-\u001F]*[=+@\-＝＋＠－]/.test(text))text="'"+text;
     return '"'+text.replace(/"/g,'""')+'"';
   };
-  const lines=[['数据类型','项目','截至日期','事项','负责人','原定期限','验收标准','状态','复核人','下一步','待决策','材料或验收依据','验收日期','期限情况'],
+  download('\uFEFF'+lines.map(line=>line.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8',ext);
+}
+$('csv').onclick=()=>{
+  const lines=[['数据类型','项目','截至日期','事项','负责人','原定期限','验收标准','状态','复核人','下一步','待决策','材料或验收依据','验收日期','接手日期','期限情况'],
     ...db.rows.map(r=>[db.demo?'模拟演练':'工作记录',db.project,db.date,...keys.map(k=>r[k]),timing(r)])];
-  download('\uFEFF'+lines.map(line=>line.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8','csv');
+  csvFile(lines);
+};
+$('jira').onclick=()=>{
+  const open=db.rows.filter(r=>!accepted(r));
+  if(!open.length){notify('没有需要建单的未完成事项。');return}
+  const lines=open.map(r=>[(db.demo?'【模拟】':'')+r.task.replace(/[\r\n]+/g,' '),[
+    '所属项目　'+(db.project.trim()||'未命名')+'　截至 '+db.date,
+    '经办　'+r.owner+'　接手 '+(r.started||'待补')+'　原期限 '+r.due+'　'+r.stage,
+    '验收标准　'+r.criteria+'　复核人　'+r.reviewer,
+    '下一步　'+r.action,checks.hold(r)?'待决定　'+r.decision:'',r.proof?'依据　'+r.proof:''
+  ].filter(Boolean).join('\n')]);
+  csvFile([['Summary','Description'],...lines],'jira.csv');
+  notify('已生成 '+lines.length+' 条待办草稿。请先核对目标空间，避免重复建单。');
 };
 $('print').onclick=()=>window.print();
 $('copy').onclick=async()=>{

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173575">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>数字化交付演练 · 变更评估与发布决策 · 黄晖铖</title>
+<meta name="description" content="模拟 AI 周报助手的变更评估、原型走查、发布审批与效果复核，支持本地操作和决策记录导出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23284696'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#10234d;--blue:#254ba5;--ink:#192f52;--sub:#536888;--line:#dae3f2;--bg:#f3f6fc;--green:#116555}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1140px;margin:auto;padding:0 26px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{min-height:64px;font-size:14px;padding-block:10px}
+.tools{justify-content:flex-start;gap:8px}
+header .tools{gap:20px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font-weight:700;color:var(--ink)}
+.brand span{display:inline-block;text-align:center;width:29px;line-height:29px;background:var(--navy);border-radius:8px;color:white;margin-right:10px}
+button,input,textarea,select{font:inherit;color:var(--ink);background:white;border:1px solid #cbd7e9;padding:8px 12px;border-radius:8px;max-width:100%;min-width:0}
+button{font-weight:600;font-size:14px;cursor:pointer;line-height:1.55}
+button:hover,button[aria-pressed=true]{background:#eaf0fe;color:var(--blue);border-color:#a8bee9}
+button.main{color:white;border-color:var(--blue);background:var(--blue)}
+button.main:hover{background:#183786}
+:focus-visible{outline:3px solid #6194ec;outline-offset:3px}
+button.link{color:var(--blue);padding:6px 8px;border-color:transparent;background:transparent}
+button.link:hover{text-decoration:underline}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+h1{font-size:clamp(26px,3vw,35px);letter-spacing:-.03em;color:var(--navy);line-height:1.35}
+h2{font-size:20px;line-height:1.4;color:var(--navy)}
+.mast{padding:32px 0 22px;gap:16px}
+.kicker{color:var(--blue);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.12em;margin:0 0 6px}
+.sub,small,footer{font-size:13px;line-height:1.7;color:var(--sub)}
+.mast .sub,.intro p{margin-top:6px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;padding:24px;box-shadow:0 4px 14px #21396404}
+main.wrap{max-width:1120px}
+h1{margin:8px 0}h2{margin:0 0 8px}h3{font-size:16px}p+p{margin-top:6px}
+button:disabled{cursor:not-allowed;color:#55677f;background:#edf1f8;border-color:#e1e7f0}
+.layout{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(290px,1fr);gap:20px;align-items:start}
+aside{position:sticky;top:12px}
+label{font-size:13px;font-weight:600;display:block;min-width:0}
+.inputs,.pairs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.inputs input{display:block;width:100%;font-size:16px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.choices button{min-width:0;padding:14px 6px;text-align:center}
+.choices span,.choices small{display:block}.choices span{font-size:16px;margin-bottom:3px}
+.choices button[aria-pressed=true]{background:#eaf1ff;box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue)}
+.dark{background:#122956;border:none;color:white;box-shadow:0 14px 28px #10234d14}
+.dark .kicker,.dark .sub{color:#c0d4ff}.dark h2{color:white;font-size:24px}.dark .tools{margin-top:18px}
+.dark button.main{color:#10234d;background:#e3edff}.dark button{background:transparent;color:white;border-color:#6a87b9}
+.pairs{font-size:13px;color:#c0d4ff;border-block:1px solid #48638e;padding:15px 0}
+.pairs strong{color:white;font-size:21px;display:block;font-variant-numeric:tabular-nums}
+strong.warn{color:#ffc58e}strong.pass{color:#84e5c3}
+#next{font-size:14px;margin-top:12px}#stage{font-weight:600}
+.path{background:#f1f6ff;border-radius:12px;padding:16px;margin:14px 0}
+.path p{margin-top:8px}.path .tools{margin-top:10px}
+ol{padding-left:22px;font-size:14px}li{margin-bottom:6px}
+.check{display:flex;gap:10px;margin:12px 0;align-items:start;font-size:14px;font-weight:500}
+input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px;margin:3px 0 0;flex:none}
+summary{color:var(--blue);font-weight:600;cursor:pointer}details{padding:13px 0;border-top:1px solid var(--line);font-size:14px}details p{margin-top:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{font-family:inherit;font-size:14px;line-height:1.85}
+footer{padding:0 0 24px}section{scroll-margin:18px}
+#notice{margin-top:8px}#notice:empty{display:none}.muted{color:#586c89}
+#mapping a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.layout{display:flex;flex-direction:column;gap:0}.layout>*,aside{width:100%}aside{position:static;order:-1}.dark{padding:18px}.pairs{padding:9px 0;margin:10px 0}.dark .tools{margin-top:12px}.mast{padding:22px 0 14px}.wrap{padding-inline:15px}.panel{padding:18px}.choices span{font-size:14px}.choices small{font-size:12px}.choices button{padding:10px 3px}.choices{gap:6px}header .tools{gap:12px}.inputs{gap:10px}}
+@media print{@page{margin:18mm}body,.panel{background:#fff;color:#121e33}header,.layout,footer,.mast,#mapping,#record .tools,#notice{display:none!important}.panel,main.wrap{padding:0;border:0;box-shadow:none}pre{font-size:11pt}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="https://huichengh.github.io/portfolio/#method"><span>H</span>黄晖铖</a>
+<nav class="tools"><a href="https://huichengh.github.io/portfolio/sop.html#digital">七阶段 SOP</a><a href="https://huichengh.github.io/portfolio/weekly.html">周会台账</a><a href="#mapping">工具配置</a><a href="#record">决策单</a></nav>
+</div></header>
+<main class="wrap">
+<div class="mast row"><div><p class="kicker">PMO　 /　 CHANGE REQUEST　·　CR-07</p>
+<h1>这次变更能进本周版本吗？</h1>
+<p>周三，业务希望周五的 AI 周报助手能自动归纳风险。距离交付只剩两天，原定任务照常进行。</p>
+<p class="sub">模拟案例 · 在本地调整人日和预算。刷新重置，无外部系统连接、实际审批或云资源开销。</p></div>
+<button id="reset">重置演练</button></div>
+<noscript>请启用 JavaScript 后操作，页面下方也提供工具实施说明。</noscript>
+<div class="layout">
+<div>
+<section class="panel" id="scope"><p class="kicker">01　/　F0 · F2</p><h2>先看本周能承诺多少</h2>
+<p>保留现有周报功能。全量覆盖 7 个项目，试点只覆盖 P02，两者都只生成草稿。延期则保留手工摘要，下一轮再评估。</p>
+<div class="choices" role="group" aria-label="选择变更方案">
+<button id="full" aria-pressed="true"><span>全量交付</span><small>+4 人日 · ¥240</small></button>
+<button id="pilot" aria-pressed="false"><span>单项目试点</span><small>+2 人日 · ¥80</small></button>
+<button id="defer" aria-pressed="false"><span>本周延期</span><small>+0 人日 · ¥0</small></button>
+</div>
+<div class="inputs">
+<label>本周剩余可用人日<input id="capacity" value="8" type="number" min="0" max="100000" step=".5"></label>
+<label>原承诺还需人日<input id="booked" value="6" type="number" min="0" max="100000" step=".5"></label>
+<label>本月云预算（元）<input id="budget" value="1200" type="number" min="0" max="100000000" step="1"></label>
+<label>原月末预测（元）<input id="forecast" value="1050" type="number" min="0" max="100000000" step="1"></label>
+<label>本方案新增人日<input id="effort" value="4" type="number" min="0" max="100000" step=".5"></label>
+<label>本月新增云费用（元）<input id="cost" value="240" type="number" min="0" max="100000000" step="1"></label>
+</div>
+<p class="sub">原预测包含当月已发生费用和原计划剩余预测。新增费用只算当月增量，不含人力成本。人日按 0.5 递增，费用取整元。变更范围或输入后须重新核验。</p>
+<label class="check"><input id="decision" type="checkbox">业务负责人已确认范围，资源负责人已确认人员档期（模拟 D-07）</label>
+<p id="scopeHint" role="status"></p>
+</section>
+<section class="panel" id="walk"><p class="kicker">02　/　F1 · 验收用例</p><h2>什么时候允许摘要进入草稿？</h2>
+<p>周报助手提取了一条信息。依次切换三种输入，检查页面是否把“方案确认”误写成“清障完成”。</p>
+<div class="path">
+<strong>R04　杆线清障</strong>
+<p class="sub">原始记录写明迁改方案已定，现场结果尚待复核。</p>
+<div class="tools"><button id="missing" aria-pressed="false">缺少来源</button><button id="pending" aria-pressed="false">尚未复核</button><button id="verified" aria-pressed="false">复核通过</button></div>
+<div role="status"><p id="state">先选一种输入。</p><p class="sub" id="why"></p></div>
+</div>
+<p id="coverage" class="sub"></p>
+<label class="check"><input type="checkbox" id="uat">业务验收人已核对三条路径与原始记录，未发现越权展示或错误销项（模拟 UAT-07）</label>
+<p class="sub">这里只批准摘要措辞。现场处置情况仍待复核，系统不改变 R04 状态，也不对外发报。</p>
+</section>
+<section class="panel" id="release"><p class="kicker">03　/　F3 · 发布决定</p><h2>验收通过后，还缺哪项授权？</h2>
+<label class="check"><input type="checkbox" id="rollback">运维已验证关闭摘要后可恢复手工周报，并指定值守人（模拟 RB-07）</label>
+<label class="check"><input type="checkbox" id="window">发布负责人已核对生产环境、候选版本 RC-07、周五窗口和试用范围（模拟 ENV-07）</label>
+<div class="tools"><button class="main" id="approve">记录模拟批准</button><button id="reject">退回修改</button></div>
+<p id="guard" class="sub" role="status" style="margin-top:10px"></p>
+<p class="sub">模拟授权人独立作决定。修改范围或投入会清空旧的核验和决定，取消前置条件也会撤销本次批准。正式工作需在授权系统留痕。</p>
+</section>
+<section class="panel" id="review"><p class="kicker">04　/　F4 · 效果复核</p><h2>省了时间，是否值得推广？</h2>
+<p>假设已经完成试用，拿同一批周报做配对复盘。两种方式都计入人工复核和返工。下方独立试算，不能作为发布依据。</p>
+<div class="inputs">
+<label>同批样本数（份）<input id="count" type="number" min="1" max="10000" value="5"></label>
+<label>关键错漏（条）<input id="errors" type="number" min="0" max="100000" value="1"></label>
+<label>手工总分钟<input id="manual" type="number" min="1" max="10000000" value="150"></label>
+<label>辅助总分钟<input id="assisted" type="number" min="0" max="10000000" value="100"></label>
+</div>
+<div class="path" id="outcome" role="status"></div>
+<p class="sub">演练约定至少 5 份、关键错漏为零且总耗时下降至少 20% 才进入扩大试点评审。实际阈值在启动时由业务负责人确认。</p>
+</section>
+</div>
+<aside>
+<div class="panel dark" aria-live="polite"><p class="kicker">CR-07　 /　 即时评估</p><h2 id="verdict">正在试算</h2>
+<div class="pairs"><div>本周人力<strong id="days"></strong><span id="dayDelta"></span></div><div>月末云成本预测<strong id="money"></strong><span id="cashDelta"></span></div></div>
+<p id="stage"></p><p id="next"></p><div class="tools"><button id="suggest" class="main">改为单项目试点</button><button id="jump">查看决策单 ↓</button></div>
+</div>
+<section class="panel"><h3>给周会主持人的提示</h3><ol><li>先找到最紧的约束。人日刚好用完时，临时返工由谁承担？</li><li>让业务负责人在全量、试点和延期之间作明确选择，记录受影响的人。</li><li>验收看功能是否满足约定，发布审批看本次变更是否获准进入生产。</li></ol><a href="#mapping">对照 Jira、Axure 和 Azure 配置 ↓</a></section>
+</aside>
+</div>
+<section class="panel" id="record"><div class="row"><h2>CR-07　变更与发布决策单</h2><div class="tools"><button id="print">打印 / PDF</button><button id="copy">复制决策单</button><button class="main" id="export">导出 Jira 草稿</button></div></div>
+<pre id="memo" class="path"></pre><p id="notice" role="status" class="sub"></p>
+<p class="sub">导出当前推荐动作一条，字段为 Summary 和 Description。草稿中保留方案、验收条件及待办。真实工作请按空间要求补齐必填项，避免重复导入。</p></section>
+<section class="panel" id="mapping"><p class="kicker">IMPLEMENTATION NOTES</p><h2>从演练到团队配置</h2>
+<details open><summary>Jira　谁处理、谁验收、哪些事项阻塞发布</summary>
+<p>以 CR-07 为追踪编号，用一个变更工作项关联验收与发布任务。摘要写交付物，描述保留价值假设、受影响范围、原计划、变更量、验收标准和证据索引。将待审批、进行中、待复核、已完成映射到团队工作流。退回重开时记录原因、责任人、再交时间和原期限。</p>
+<p>先在测试空间导入 CSV，将 Summary 和 Description 映射到摘要及描述。核对后再补经办人、实际期限与依赖关系。待办导出没有工作项键，往返更新请用已核对的 Jira 键。<a target="_blank" rel="noopener" href="https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/">官方 CSV 字段映射 ↗</a></p></details>
+<details><summary>Axure RP　用一个动态面板复现三条验收路径</summary>
+<p>建立两个复选框“来源可查”和“人工已复核”，一个“生成草稿”按钮，以及四态动态面板 Result，初始为空。给按钮的 Click or Tap 事件添加顺序互斥的条件，使用 Set Panel State 切换结果。</p>
+<p>AC-01　若来源不可查，先切到“退补”，哪怕误勾复核也不写入。AC-02　否则若人工复核未完成，切到“待复核”。AC-03　其余情况切到“已写入草稿”，保留 R04 引用。任一输入有变动先清空旧结果，再运行判断。</p>
+<p>交给测试同事时，附页面版本、操作路径、输入、预期结果、实际结果和截图编号。<a href="https://docs.axure.com/axure-rp/reference/conditional-logic/" target="_blank" rel="noopener">条件逻辑 ↗</a>　<a href="https://docs.axure.com/axure-rp/reference/dynamic-panels/" target="_blank" rel="noopener">动态面板 ↗</a></p></details>
+<details><summary>Microsoft Azure　把预算预警和发布审批分开</summary>
+<p>在 Azure Cost Management 中选择一致的订阅或资源组、月份与币种，分别跟踪实际成本和预测成本。在本例中，预测超过预算时请成本负责人复核调用量、单价与剩余天数，协商缩小范围或追加预算。预算告警本身不会停用资源。</p>
+<p>如团队另用 Azure DevOps，可由环境资源管理员在 Azure Pipelines 生产环境设置 Approvals and checks。关联变更单、验收与回退记录，在部署阶段前由指定人核准。批准后仍要核对实际部署和运行结果。</p>
+<p><a href="https://learn.microsoft.com/zh-cn/azure/cost-management-billing/costs/tutorial-acm-create-budgets" target="_blank" rel="noopener">预算预警 ↗</a>　<a href="https://learn.microsoft.com/zh-cn/azure/devops/pipelines/process/approvals?view=azure-devops" target="_blank" rel="noopener">部署审批 ↗</a></p></details>
+</section>
+<footer><span>黄晖铖　·　PMO 数字化交付演练　v1.3.26.0</span><a href="#scope">回到方案选择 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const plans={full:'全量交付',pilot:'单项目试点',defer:'本周延期'};
+const base={capacity:8,booked:6,budget:1200,forecast:1050};
+const follow={count:5,errors:1,manual:150,assisted:100};
+const inputs=[...Object.keys(base),'effort','cost'];
+const gates=['decision','uat','rollback','window'];
+const paths={
+  missing:[false,true,'AC-01','缺来源'],
+  pending:[true,false,'AC-02','待复核'],
+  verified:[true,true,'AC-03','已复核']
+};
+let plan='full', estimates, walked=new Set(), result='', route='';
+function values(keys){
+  const data={};
+  for(const k of keys){
+    const el=$(k), n=Number(el.value);
+    if(!el.value.trim()||!Number.isFinite(n)||n<Number(el.min)||n>Number(el.max)||!Number.isInteger(n/Number(el.step||1)))return null;
+    data[k]=n;
+  }
+  return data;
+}
+function estimate(v){
+  if(!v)return null;
+  const days=v.booked+v.effort,money=v.forecast+v.cost;
+  return {...v,days,money,free:v.capacity-days,left:v.budget-money,fits:days<=v.capacity&&money<=v.budget};
+}
+function checkSource(source,reviewed){
+  if(!source)return ['退补 · 暂不写入','缺少可追溯的来源。即使误勾人工复核也要退回补证。'];
+  if(!reviewed)return ['待人工复核 · 暂不写入','已找到 R04。请复核人对照原始记录，确认摘要没有夸大进度。'];
+  return ['写入内部草稿 · 保留来源','【R04】迁改方案已确认，现场清障结果待复核。'];
+}
+function effect(v){
+  if(!v)return '请核对样本和分钟数。样本数与手工总分钟须为正整数，其他值为非负整数。';
+  const ratio=(v.manual-v.assisted)/v.manual;
+  const prefix='共 '+v.count+' 份，平均每份从 '+(v.manual/v.count).toFixed(1)+' 分钟变为 '+(v.assisted/v.count).toFixed(1)+' 分钟。总耗时'+(ratio<0?'增加':'减少')+Math.abs(ratio*100).toFixed(1)+'%，关键错漏 '+v.errors+' 条。';
+  return prefix+(v.errors?'暂缓扩大。先复查错漏原因并重新验收。':v.count<5?'样本不足，继续观察。':ratio<0.2?'节省时间未达目标，先检查复核和返工耗时。':'达到演练目标，可提交扩大试点评审。');
+}
+function resetChecks(){
+  result='';route='';walked.clear();
+  for(const id of gates)$(id).checked=false;
+}
+function choose(key){
+  if(plan===key)return;
+  plan=key;
+  $('effort').value=estimates[plan][0];$('cost').value=estimates[plan][1];
+  resetChecks();render();
+}
+function reset(){
+  estimates={full:[4,240],pilot:[2,80],defer:[0,0]};
+  for(const [key,n] of Object.entries({...base,...follow}))$(key).value=n;
+  plan='';choose('full');
+}
+function display(id,txt){$(id).textContent=txt}
+function delta(n,unit){return (n<0?'缺口 ':n===0?'余量 ':'剩余 ')+Math.abs(n)+unit}
+function render(){
+  const e=estimate(values(inputs)), deferred=plan==='defer', ready=!!e&&e.fits&&!deferred;
+  const done=walked.size===3;
+  for(const k of Object.keys(plans)){
+    $(k).setAttribute('aria-pressed',String(plan===k));
+    const m=estimates[k];
+    $(k).querySelector('small').textContent='+'+(m[0]===''?'待核':m[0])+' 人日 · ¥'+(m[1]===''?'待核':m[1]);
+  }
+  $('effort').disabled=$('cost').disabled=deferred;
+  for(const id of gates){
+    const no=!ready||(id==='uat'&&!done);
+    $(id).disabled=no||result==='退回修改';if(no)$(id).checked=false;
+  }
+  for(const id of Object.keys(paths)){
+    $(id).disabled=deferred;
+    $(id).setAttribute('aria-pressed',String(id===route));
+  }
+  const [state,why]=route?checkSource(...paths[route]):[deferred?'本期保留手工摘要。':'先选一种输入。',''];
+  display('state',state);display('why',why);
+  const tests=Object.entries(paths).filter(([k])=>walked.has(k)).map(([,v])=>v[2]).join('、')||'暂无';
+  display('coverage','已走查 '+walked.size+' / 3　'+tests);
+  const missing=[];
+  if(!$('decision').checked)missing.push('范围与档期确认');
+  if(!done)missing.push('走查剩余 '+(3-walked.size)+' 个场景');
+  if(!$('uat').checked)missing.push('业务验收');
+  if(!$('rollback').checked)missing.push('回退验证');
+  if(!$('window').checked)missing.push('生产窗口核对');
+  const can=ready&&!missing.length;
+  if(!can&&result!=='退回修改')result='';
+  $('approve').disabled=$('reject').disabled=!can||!!result;
+  if(result==='退回修改')$('reject').disabled=false;
+  display('reject',result==='退回修改'?'开始重新核验':'退回修改');
+  const pilot=estimates.pilot;
+  const alt=!!e&&plan==='full'&&!e.fits&&pilot.every(x=>x!==''&&Number.isFinite(Number(x))&&Number(x)>=0)&&Number.isInteger(pilot[0]*2)&&Number.isInteger(+pilot[1])&&e.booked+(+pilot[0])<=e.capacity&&e.forecast+(+pilot[1])<=e.budget;
+  $('suggest').hidden=!alt;
+  display('days',e?e.days+' / '+e.capacity:'—');display('money',e?'¥'+e.money:'—');
+  display('dayDelta',e?delta(e.free,' 人日'):'请核对输入');
+  display('cashDelta',e?(e.left<0?'超预算 ¥'+(-e.left):'剩余 ¥'+e.left):'请核对输入');
+  $('money').className=e?e.left<0?'warn':'pass':'';
+  $('days').className=e?e.free<=0?'warn':'pass':'';
+  let title,step,next;
+  if(!e){title='估算待补';step='无法比较';next='请检查是否缺值、负数或超限。人日按半天计，费用按整元计。'}
+  else if(!e.fits){
+    title=deferred?'原计划也有缺口':'本周无法按此方案交付';
+    step=[e.free<0?'缺 '+(-e.free)+' 人日':'',e.left<0?'超预算 '+(-e.left)+' 元':''].filter(Boolean).join('，');
+    next=alt?'建议先评估 P02 试点，再核对人员档期。':e.booked>e.capacity||e.forecast>e.budget?'请资源或预算负责人先处理原计划缺口。':'请缩小范围、延期，或取得追加资源的批准再复算。';
+  } else if(deferred){title='沿用原计划';step='本周不发布摘要';next='由产品负责人保留 CR-07，记录延期影响，下一轮重新评估。'}
+  else if(result){title=result;step=result==='模拟批准'?'仅限 RC-07 · 周五窗口':'暂停本次发布';
+    next=result==='模拟批准'?'运维核对实际部署和回退能力，业务负责人跟踪效果。':'授权人要求补充试用范围证明。产品负责人补证后重新核验。'}
+  else if(can){title='可提交发布审批';step='待授权人决定';next='已满足本例前置条件，仍需授权人独立决定是否批准。'}
+  else{title='人力和预算可覆盖';step='尚缺 '+missing.length+' 项';next='下一步，'+missing[0]+'。'+(e.free===0?'人日已用完，出现返工需重新排期。':'')}
+  display('verdict',title);display('stage',step);display('next',next);
+  display('scopeHint',plans[plan]+' · '+title+'。'+(e?step+'。'+delta(e.free,' 人日')+'，月末预测 '+e.money+' 元。':'')+(e&&e.free===0?'本周无机动人日。':'')+(!ready?next:''));
+  display('guard',!ready?title+'。'+next:result?result+'。'+next:can?'前置条件齐全，等待授权人决定。':'暂不允许批准。还需完成以下事项。'+missing.join('、')+'。');
+  const post=effect(values(Object.keys(follow)));
+  display('outcome',post);
+  const proof=gates.filter(id=>$(id).checked).map(id=>({decision:'D-07',uat:'UAT-07',rollback:'RB-07',window:'ENV-07'})[id]).join('、')||'尚无';
+  const decision=[
+    '【模拟】CR-07　AI 周报助手 · 风险摘要　｜　'+plans[plan],
+    '范围　'+({full:'全部 7 个项目',pilot:'仅 P02',defer:'本期不新增功能'})[plan]+'，禁止自动外发或修改现场状态。',
+    e?'人日　原承诺 '+e.booked+' + 新增 '+e.effort+' = '+e.days+'，可用 '+e.capacity+'，'+delta(e.free,' 人日')+'。':'估算　待核对',
+    e?'云费用　原月末预测 '+e.forecast+' + 新增 '+e.cost+' = '+e.money+' 元，预算 '+e.budget+' 元，'+delta(e.left,' 元')+'。':'',
+    '判断　'+title+'。'+step+'。'+(ready&&e.free===0?'用满本周可用人日，返工须重排。':''),
+    '走查　'+tests+'。缺来源退补，未复核不得写入，通过仅入内部草稿。',
+    '模拟凭证　'+proof+'。'+(ready&&!can?'待办　'+missing.join('、')+'。':''),
+    '发布决定　'+(result||'未批准')+'。'+next,
+    '责任　业务负责人确认范围，运维负责周五窗口、监测与回退，发布授权人独立决定。'
+  ].filter(Boolean).join('\n');
+  display('memo',decision+'\n\nF4 另行试算（假设试点后）　'+post);
+  $('export').disabled=!e;
+  $('export').onclick=()=>{if(e)exportDraft('【模拟】CR-07 '+plans[plan]+' · '+step,decision)};
+  display('notice','');
+}
+function exportDraft(subject,description){
+  const q=s=>'"'+s.replace(/"/g,'""')+'"';
+  const file=new Blob(['\uFEFFSummary,Description\r\n'+q(subject)+','+q(description)+'\r\n'],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='CR-07-Jira.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  display('notice','已生成 1 条 CSV 草稿，未发送至 Jira。');
+}
+for(const id of Object.keys(plans))$(id).onclick=()=>choose(id);
+for(const id of inputs)$(id).oninput=()=>{
+  estimates[plan]=[$('effort').value,$('cost').value];resetChecks();render();
+};
+for(const id of Object.keys(follow))$(id).oninput=render;
+for(const id of gates)$(id).onchange=()=>{if(result!=='退回修改')result='';render()};
+for(const id of Object.keys(paths))$(id).onclick=()=>{
+  if(plan==='defer')return;
+  route=id;walked.add(id);render();
+};
+$('approve').onclick=()=>{if(!$('approve').disabled){result='模拟批准';render()}};
+$('reject').onclick=()=>{
+  if($('reject').disabled)return;
+  if(result==='退回修改')resetChecks();else result='退回修改';
+  render();
+};
+$('reset').onclick=reset;
+$('suggest').onclick=()=>choose('pilot');
+$('jump').onclick=()=>$('record').scrollIntoView();
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('memo').textContent);display('notice','已复制决策单。')}
+  catch{const r=document.createRange();r.selectNodeContents($('memo'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);display('notice','已选中决策单，请手动复制。')}
+};
+reset();
+</script>
+</body>
+</html>

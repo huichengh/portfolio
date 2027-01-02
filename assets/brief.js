@@ -1,7 +1,7 @@
 /* ============================================================
    brief.js — 面向 HR / 面试官的三个轻量交互（无外部依赖）
    1) 岗位视角快切（#hh-lens）：联动原型控制台 Tab + 高亮技能药丸
-   2) 30 秒速览 / 转发摘要（#brief-dialog）：三档推荐语 + 一键复制
+   2) 30 秒速览 / 转发摘要（#brief-dialog）：四档推荐语 + 一键复制
    3) 运用工具 → 实战印证联动条（#ev-bar + [data-ev]）
    ============================================================ */
 
@@ -140,15 +140,66 @@
     });
   });
 
+  /* 首页的项目管理案例与速览共用同一套演练入口。静态手册在无 JS 时仍可用。 */
+  function projectDelivery() {
+    const section = $("#method");
+    if (!section || $(".hh-method", section)) return;
+    const intro = $(".hh-head", section);
+    if (!intro) return;
+    $(".hh-eyebrow", intro).textContent = "PROJECT DELIVERY";
+    $("#method-h", intro).textContent = "我的项目管理方法";
+    $("p:last-child", intro).textContent =
+      "校园周边道路改造时，我发现开挖可能影响红线外的一根电杆。只按合同清单核对工程量，很容易漏掉这个隐患。遇到这类问题，我分三步处理。";
+    intro.insertAdjacentHTML("afterend", `
+      <div class="hh-method">
+        <ol>
+          <li><b>查清影响范围</b><p>把杆线位置、施工边界和开挖影响范围标在同一张图上，标清哪些点位需要复核。</p></li>
+          <li><b>找到能做决定的人</b><p>向权属单位核实迁改条件，附现场照片书面汇报，推动明确实施和监管责任。</p></li>
+          <li><b>按证据确认结果</b><p>方案定了，还要查现场是否清障、谁复核、哪些作业获准。项目组在主体进场前完成了清障。</p></li>
+        </ol>
+        <div class="hh-method-use">
+          <div><h3>项目周会与行动台账</h3><p>试着补交一张附图，看看还有哪些事需要追。也可以从空白台账开始，整理自己的周报。</p></div>
+          <div class="hh-case-links">
+            <a class="hh-btn hh-btn--primary" href="weekly.html">打开台账 →</a>
+            <a class="hh-btn" href="weekly.html" download="项目周会与行动台账.html">下载离线版</a>
+          </div>
+        </div>
+      </div>`);
+    const nav = $(".hh-links");
+    if (nav && !$('a[href="#method"]', nav)) {
+      $('a[href="#work"]', nav)?.insertAdjacentHTML("afterend", '<a href="#method">方法论</a>');
+    }
+    const replay = $('a[href="pmo.html#replay"]', section);
+    if (replay) {
+      replay.href = "pmo.html#rules";
+      replay.textContent = "试算补交附图";
+      const body = replay.closest(".hh-case-body");
+      if (body) $("p", body).textContent =
+        "我用 SQL 汇总 7 个模拟项目的进度、风险、变更和核验记录。5 条逾期风险中只有 1 条是红灯，另有 1 条红灯尚未到期。如果周会只看逾期清单，就会漏掉它。";
+    }
+    const tags = $(".brief-reco-tabs");
+    if (tags && !$('[data-reco="pmo"]', tags)) {
+      tags.insertAdjacentHTML("beforeend", '<button class="brief-reco-tab" type="button" role="tab" data-reco="pmo" aria-selected="false">PMO 与分析</button>');
+    }
+    const note = $(".brief-foot");
+    if (note) note.textContent = "可在作品集中查看工程复盘、模拟数据和周会演练。";
+    const version = $("footer .ver");
+    if (version && version.textContent.trim() === "v1.3.24.9") version.textContent = "v1.3.25.0";
+  }
+
+  projectDelivery();
+
   /* ---------- 2. 30 秒速览 / 转发摘要 ---------- */
 
   const RECOS = {
     general:
-      "推荐黄晖铖：河海大学工商管理硕士（项目管理方向）2027 届，本科计算机。2024.05–2025.07 任国企甲方项目管理专员，完整推进 7 个政府投资项目从申报到竣工结算；现独立构建多角色 AI Agent 原型「园智汇」（17 业务域 / 15 角色 / 207 权限 / 8 道质量门禁）与苏果智选，持 PSM II，兼具项目管理、AI 原型与 AIGC 视觉能力，可提前实习。",
+      "黄晖铖，河海大学工商管理硕士（项目管理方向）2027 届，计算机本科，持 PSM II。曾在国企建设单位跟进 7 个政府投资项目，负责评审、会议决议跟踪和档案管理。读研后将项目经验整理为交付手册和 PMO 演练工具，参与的苏果智选项目获江苏省研究生 AI 赋能管理大赛二等奖。",
     ai:
-      "推荐黄晖铖（AI 产品 / 项目管理方向）：2027 届河海大学工商管理硕士（项目管理方向），本科计算机。14 个月国企甲方项目管理，完整推进 7 个政府投资项目；独立完成「园智汇」AI Agent 原型（17 业务域、15 角色 RBAC、207 项权限、8 道 DoD 门禁）与苏果智选，熟悉 Python / FastAPI / React、需求拆解与质量门禁，持 PSM II，可提前实习，2027.06 毕业。",
+      "黄晖铖，河海大学 2027 届硕士，计算机本科，有国企建设单位项目经验。主导园智汇原型的需求拆解、排期与验收设计，梳理 15 类角色与 207 个权限点。围绕变更退补设计交互演练，分别核对资料完整性、现场结果和审批权限，保留人工复核环节。",
     eng:
-      "推荐黄晖铖（工程与数字化统筹方向）：河海大学工商管理硕士（项目管理方向）2027 届，本科计算机。2024.05–2025.07 于海丰县投资控股集团任项目管理专员（业主方），全周期统筹 7 个政府投资项目（电力迁改、垦造水田等），牵头评审、图纸会审、验收与结算闭环；现把工程业务流做成 AI 原型「园智汇」，具备腾讯云部署与域名备案实操，持 PSM II、华为云云享专家，2027.06 毕业。",
+      "黄晖铖，河海大学 2027 届项目管理方向硕士，持 PSM II。从建设单位视角跟进 7 个政府投资项目。校园道路改造中，现场核查红线外杆线隐患，协调供电单位并提交书面建议，推动纳入专项迁改。项目组在主体进场前完成清障。",
+    pmo:
+      "黄晖铖，河海大学 2027 届硕士，具备甲方项目管理和数据分析经验。将 7 个政府投资项目中的协作经验整理为 7 阶段交付手册、18 项核查清单和 5 张表单。另以 7 个模拟项目验证 6 项指标，建立周会行动台账，支持逾期跟踪、复核和周报导出。",
   };
 
   const briefDlg = $("#brief-dialog");
